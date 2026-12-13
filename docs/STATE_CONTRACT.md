@@ -9,6 +9,12 @@ The same parameters are used on `/`, `/shortlist` and `/products/<id>`. Internal
 | Parameter | Meaning | Values and validation |
 |---|---|---|
 | `v` | Contract version; its presence marks the URL as **explicit** state | `1` |
+| `look` | Opening design only | `a` for coast, `b` for question first |
+| `way` | Applied method or initial version | `env`, `task`, `measure`, `v2` |
+| `explore` | Environment screen or topic | `themes`, `blue`, `green`, `all`, `coasts`, `ocean`, `ice`, `quality`, `conservation`, `forest`, `land`, `farms`, `degradation`. A confirmed study or purpose takes precedence. |
+| `application` | Optional topic refinement | One ID from the current collection, e.g. `explore=forest&application=loss`. Omitted for All. Unrelated IDs are ignored. |
+| `guide` | Method being previewed on Discover | Same values as `way`. Keeps the currently applied study intact until confirmation. |
+| `study` | Versioned public study key | Schema 1. Fixed IDs only, validated by `domain/pilot.ts`. The public purpose and filters remain independently readable. |
 | `q` | Search text (product and mission names) | ≤ 200 characters; control characters removed |
 | `fam` | Measurement family | `sr`, `st`, `sar`, `ar`, `ntl`, or `sr-sar` (optical and radar together, set by the purpose entry); absent = all families |
 | `scope` | Catalogue/assessment scope | `assessed` (default, omitted), `all`, `in-progress`, `not-assessed` |
@@ -45,6 +51,12 @@ Example: `/shortlist?v=1&fam=sr&rev=req:5&res=pref:30&sl=landsat-c2-sr,sentinel2
 - **Purpose privacy.** `pu` and `gv` carry only fixed IDs and a version. Experience level, region, period, purpose descriptions, notes and check outcomes stay in the session. A recipient of a link sees the public purpose sentence and a note that private details are not shared.
 - A link reproduces selections and criteria. It does not reproduce an immutable historical catalogue, and it does not guarantee live availability.
 
+### Pilot behaviour
+
+The [2027 pilot](purpose-journey/PILOT-2027.md) defaults to the coast opening and environment route. An explicit version link may open its own entry. Version controls alone do not count as screening criteria. Host parameters are retained during navigation and excluded from canonical share links and restored queries. The method selector opens a draft and committing it pushes a results entry. Applying a different opening changes only `look`. Undo preserves current shortlist, comparison columns, field choices and design.
+
+The study key records the framework priority, topic, case, focus, task, output, continuity, validation, constraint, signal and limit choices in fixed order. The resolved filter values remain authoritative if edited after application. No free-text answer is included. For an environment topic with no defined study, a canonical key such as `way=env&study=1.blue.ice` opens the catalogue with the topic name and an explicit suitability warning. These links carry no purpose or inferred measurement family. Invalid priority and topic combinations are rejected. The original purpose key still drives shared checks. A version mismatch leaves the underlying filters available.
+
 ### History
 
 - **Ongoing edits** use `replaceState`: criterion values (debounced), modes, family, scope, filters, shortlist and comparison changes, and comparison field choices. Text typing commits after a pause, so no history entry is created per keystroke.
@@ -59,6 +71,7 @@ Example: `/shortlist?v=1&fam=sr&rev=req:5&res=pref:30&sl=landsat-c2-sr,sentinel2
 | `notes` | Per product ID: `rationale`, `openChecks`, the criteria fingerprint at last edit, and `updatedAt`. A changed fingerprint shows **Review rationale: criteria changed**. The fingerprint includes the public purpose key, so changing the purpose also flags rationale. |
 | `investigationNote` | Free text, labelled **Does not filter results**. |
 | `disclosure` | Remembered open/closed state of disclosures and result sections. Where nothing is remembered, the self-described experience level supplies the default. |
+| `pilotDraft`, `draftLimits` | Unapplied study IDs and explicit criterion edits. The latter are revalidated through the existing criterion parser and never included in a copied link until applied. |
 | `lastQuery` | Last explicit public query string, for same-tab restoration. |
 | `appliedCustomProfileId` | Custom profile last applied. It is cleared when a link from elsewhere is opened. |
 | `profileDraft` | Unsaved profile name and description. This keeps the draft when a name is rejected or the page reloads. |

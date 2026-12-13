@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { advice, role,methods } from '$lib/domain/pilot';
 	import { buildComparison, OPTIONAL_GROUPS } from '$lib/domain/comparison';
 	import { guidanceStatus, outputNote, purposeSentence } from '$lib/domain/purpose';
 	import type { Product } from '$lib/domain/types';
@@ -72,6 +73,16 @@
 					{/each}
 				</tr>
 			</thead>
+			{#if store.study}
+				{@const {method,answers}=store.study}
+				{@const a=advice(method,answers)}
+				<tbody>
+					<tr class="group-row"><th scope="colgroup" colspan={products.length+1}>{methods[method]} · {a.priority} {a.check}</th></tr>
+					<tr><th scope="row">Pilot interpretation · unreviewed</th>
+						{#each products as p}<td>{role(method,answers,p).join(' · ')} {#if method==='measure'}{store.presentProduct(p).reasons.map(r=>r.text).join(' ')||'No limits supplied. Check the reported values below.'}{:else}{store.presentProduct(p).headline}{/if}</td>{/each}
+					</tr>
+				</tbody>
+			{/if}
 			{#each groups as group (group.id)}
 				<tbody>
 					<tr class="group-row">

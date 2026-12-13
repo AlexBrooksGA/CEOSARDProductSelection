@@ -24,7 +24,7 @@
 	let unresolvedCompared = $derived(explorer.compare.filter((id) => !store.productsById[id]));
 	let criteria = $derived(activeCriteria(explorer.criteria));
 	let copyStatus = $state('');
-	let shareUrl = $derived(`${page.url.origin}/shortlist?${store.query}`);
+	let shareUrl = $derived(`${page.url.origin}${page.url.pathname}?${store.query}`);
 	let longUrl = $derived(shareUrl.length > SHARE_URL_SOFT_LIMIT);
 	let anyUnresolvedMim = $derived(explorer.shortlist.some((id) => id.startsWith('mim-product:') && !store.productsById[id]));
 

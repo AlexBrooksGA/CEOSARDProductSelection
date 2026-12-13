@@ -24,7 +24,7 @@ await build({
 const { default: worker } = await import(pathToFileURL(outfile));
 const env = { ASSETS: { fetch: async () => new Response('asset', { headers: { 'content-type': 'text/css' } }) } };
 const ctx = { waitUntil: () => {} };
-for (const [path, expectedStatus] of [['/', 200], ['/shortlist', 200], ['/api/mim/status', 200], ['/route-does-not-exist', 404], ['/_app/immutable/test.css', 200]]) {
+for (const [path, expectedStatus] of [['/', 200], ['/?host=preview&v=1&look=b&way=task', 200], ['/?host=preview&v=1&fam=sr-sar&pu=water~water~change&gv=2', 200], ['/shortlist', 200], ['/api/mim/status', 200], ['/route-does-not-exist', 404], ['/_app/immutable/test.css', 200]]) {
   const response = await worker.fetch(new Request(`https://test.example${path}`), env, ctx);
   assert.equal(response.status, expectedStatus, path);
   const body = await response.text();

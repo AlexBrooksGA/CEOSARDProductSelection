@@ -7,7 +7,10 @@
 	import { SCOPE_LABELS } from '$lib/domain/profiles';
 	import type { CriterionName } from '$lib/domain/types';
 	import { app } from '$lib/state/app.svelte';
+	import { collectionOrder } from '$lib/domain/collections';
+ import { splitByRole } from '$lib/domain/pilot';
 	import ProductCard from './ProductCard.svelte';
+
 
 	const store = app();
 	let explorer = $derived(store.explorer);
@@ -52,18 +55,37 @@
 	});
 	let mimTotal = $derived(presented.sections.reduce((sum, section) => sum + section.items.filter((item: PresentedResult) => item.result.product.source_type === MIM_SOURCE_TYPE).length, 0));
 	let empty = $derived(presented.counts.total === 0);
-	let noneMeeting = $derived(presented.mode === 'requirements' && presented.counts.meetRequired === 0 && presented.counts.total > 0);
+	let alternatives = $derived(store.alternatives);
+ let noneMeeting = $derived(presented.mode === 'requirements' && presented.counts.meetRequired === 0 && presented.counts.total > 0);
 
 	function sectionCount(section: ResultSection): number {
 		return presented.sections.find((s) => s.key === section.key)?.items.length ?? 0;
 	}
 </script>
 
+{#snippet records(items:PresentedResult[],reasons:boolean)}
+	{#if store.study}
+		{#each splitByRole(store.study.method,store.study.answers,items) as group}
+			<div class="stack-tight">
+				<h3>{group.name} <span class="count mono">{group.items.length}</span></h3>
+				<p class="hint">{[...group.reasons].join(' ')}</p>
+				<div class="grid">{#each group.items as item (item.result.product.id)}<ProductCard {item} showReasons={reasons}/>{/each}</div>
+			</div>
+		{/each}
+	{:else}
+		{@const display=store.collection&&presented.mode==='browse'?collectionOrder(items,store.collection):items}
+ <div class="grid">{#each display as item (item.result.product.id)}<ProductCard {item} showReasons={reasons}/>{/each}</div>
+	{/if}
+{/snippet}
+
 <div class="results stack">
-	<div class="summary-strip">
-		<div class="spread">
+	{#if store.collection && presented.mode==='browse'&&!chips.length && explorer.scope==='CEOS-ARD assessed only'&&!explorer.includeMim}
+ <h2 id="results-heading" tabindex="-1" class="visually-hidden">Candidate datasets</h2>
+ {:else}
+ <div class="summary-strip" class:concise={!!store.collection}>
+		<div class="spread" class:visually-hidden={store.collection && explorer.scope==='CEOS-ARD assessed only' && !explorer.includeMim}>
 			<h2 id="results-heading" tabindex="-1">
-				{presented.mode === 'browse' ? 'Browse products' : 'Results'}
+				{alternatives.length ? 'Matching products' : presented.mode === 'browse' ? 'Browse products' : 'Results'}
 				<span class="count mono">{presented.counts.total} {presented.counts.total === 1 ? 'product' : 'products'}</span>
 			</h2>
 			<span class="badge neutral">{SCOPE_LABELS[explorer.scope]}{explorer.includeMim ? ' · MIM included' : ''}</span>
@@ -74,8 +96,8 @@
 				<span><strong>{presented.counts.outsideRequired}</strong> reported outside a requirement</span>
 				<span><strong>{presented.counts.needsEvidence}</strong> need evidence</span>
 			</p>
-		{:else}
-			<p class="counts" aria-live="polite"><span>{presented.mode === 'browse' ? 'No screening criteria are active.' : 'Only preferences are active; no product is excluded.'}</span></p>
+		{:else if !store.collection}
+ <p class="counts" aria-live="polite"><span>{presented.mode === 'browse' ? 'No screening criteria are active.' : 'Only preferences are active; no product is excluded.'}</span></p>
 		{/if}
 		{#if chips.length}
 			<ul class="chips" aria-label="Active restrictions">
@@ -84,24 +106,33 @@
 				{/each}
 			</ul>
 		{/if}
-		{#if explorer.scope !== 'All statuses'}
+		{#if explorer.scope !== 'All statuses' && (!store.collection || explorer.scope !== 'CEOS-ARD assessed only')}
 			<p class="small secondary">Scope: {SCOPE_LABELS[explorer.scope]}. <button type="button" class="button plain small" onclick={() => store.patch((d) => void (d.scope = 'All statuses'), 'push')}>Broaden to all available statuses</button></p>
 		{/if}
-		{#if presented.orderingNote}<p class="hint">{presented.orderingNote}</p>{/if}
+		{#if presented.orderingNote}<p class="hint">{store.study?'Within each measurement group, preferences order records. ':''}{presented.orderingNote}</p>{/if}
 	</div>
 
-	{#if empty}
-		<div class="notice warn" role="status">
-			<p><strong>No products match the current settings.</strong> Your criteria are kept so you can adjust them.</p>
+	{/if}
+ {#if empty && !store.collection}
+		<div class={store.study && alternatives.length ? "stack-tight" : "notice warn"} role="status">
+			{#if !store.study || !alternatives.length}<p><strong>No products match the current settings.</strong> Your criteria are kept so you can adjust them.</p>{/if}
 			<div class="row">
 				{#if explorer.search.trim()}<button type="button" class="button small" onclick={() => store.patch((d) => void (d.search = ''))}>Remove search “{explorer.search.trim()}”</button>{/if}
 				{#if explorer.family !== ALL_FAMILIES}<button type="button" class="button small" onclick={() => store.patch((d) => void (d.family = ALL_FAMILIES))}>Show all families</button>{/if}
-				{#if explorer.scope !== 'All statuses'}<button type="button" class="button small" onclick={() => store.patch((d) => void (d.scope = 'All statuses'), 'push')}>Broaden scope</button>{/if}
+				{#if explorer.scope !== 'All statuses' && (!store.collection || explorer.scope !== 'CEOS-ARD assessed only')}<button type="button" class="button small" onclick={() => store.patch((d) => void (d.scope = 'All statuses'), 'push')}>Broaden scope</button>{/if}
 				{#if explorer.hideUnknown}<button type="button" class="button small" onclick={() => store.patch((d) => void (d.hideUnknown = false))}>Show records with unreported values</button>{/if}
 				<button type="button" class="button small" onclick={() => store.clearCriteria()}>Clear criteria</button>
 			</div>
 		</div>
 	{/if}
+
+ {#if alternatives.length}
+ <section class="stack-tight" aria-labelledby="catalogue-others">
+ <h3 id="catalogue-others" tabindex="-1">Other catalogue products <span class="count mono">{alternatives.length}</span></h3>
+ {#if store.collection}<p class="secondary">These datasets are available to inspect and compare. They fall outside this selection.</p>{:else}<p class="small secondary">These assessed datasets are outside your current filters. You can open, shortlist and compare them. Their suitability for this study is unverified.</p>{/if}
+ <div class="grid">{#each alternatives as item (item.result.product.id)}<ProductCard {item} showReasons={false}/>{/each}</div>
+ </section>
+ {/if}
 
 	{#each visibleSections as section (section.key)}
 		{#if section.collapsible}
@@ -114,8 +145,8 @@
 					{/if}
 				</div>
 				<p class="hint">{section.description}</p>
-				<div id="list-{section.key}" class="grid" hidden={!open}>
-					{#if open}{#each section.items as item (item.result.product.id)}<ProductCard {item} showReasons />{/each}{/if}
+				<div id="list-{section.key}" hidden={!open}>
+					{#if open}{@render records(section.items,true)}{/if}
 				</div>
 			</section>
 		{:else}
@@ -127,9 +158,7 @@
 				{#if noneMeeting && section.key === 'meet-required'}
 					<p class="notice">No product meets every Required criterion with reported values. Candidates outside a requirement or needing evidence are counted below — open them to review, or change a Required criterion to Preferred.</p>
 				{/if}
-				<div class="grid">
-					{#each section.items as item (item.result.product.id)}<ProductCard {item} showReasons={presented.mode !== 'browse'} />{/each}
-				</div>
+				{@render records(section.items,presented.mode !== 'browse')}
 			</section>
 		{/if}
 	{/each}
@@ -146,6 +175,7 @@
 </div>
 
 <style>
+ #catalogue-others{scroll-margin-top:calc(var(--nav-height) + 48px);}
 	.summary-strip {
 		display: grid;
 		gap: 8px;
@@ -154,7 +184,8 @@
 		border: 1px solid var(--line);
 		border-radius: var(--radius-control);
 	}
-	.count {
+	.summary-strip.concise{padding:0;border:0;background:none}
+ .count {
 		font-size: 0.85rem;
 		font-weight: 400;
 		color: var(--text-muted);

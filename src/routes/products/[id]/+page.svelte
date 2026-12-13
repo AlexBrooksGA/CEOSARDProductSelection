@@ -74,7 +74,7 @@
 	}
 	let cameFromResults = $state(false);
 	afterNavigate(({ from }) => {
-		cameFromResults = from?.url.pathname === '/';
+		cameFromResults = from?.url?.pathname === '/';
 	});
 
 	let checkedDates = $derived([...new Set(Object.values(prov ?? {}).map((row) => row.date_checked))].sort());
@@ -245,7 +245,7 @@
 		</div>
 
 		{#if data.cqasSeries.length || data.cqasAlerts.length}<CqasMonitoring series={data.cqasSeries} alerts={data.cqasAlerts} />{/if}
-		{#if data.cqasV3Reports.length}<CqasV3Section reports={data.cqasV3Reports} />{/if}
+		{#if data.cqasV3Reports.length}<CqasV3Section monitoringHref={store.href('/monitoring')} reports={data.cqasV3Reports} />{/if}
 		{#if cqas && !data.cqasV3Reports.length}{#key product.id}<CqasSection report={cqas} {product} />{/key}{/if}
 
 		<section class="panel stack" aria-labelledby="links-heading">

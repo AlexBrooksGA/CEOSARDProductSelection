@@ -5,8 +5,12 @@
 	import '@fontsource/space-mono/700.css';
 	import '../app.css';
 	import { onMount } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
+	import { hasMeaningfulState } from '$lib/state/url';
 	import { page } from '$app/state';
-	import SiteHeader from '$lib/components/SiteHeader.svelte';
+	import { entryStage } from '$lib/domain/collections';
+import Versions from '$lib/components/purpose/Versions.svelte';
+import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import { AppStore, setAppStore } from '$lib/state/app.svelte';
 
 	let { data, children } = $props();
@@ -15,6 +19,12 @@
 	// svelte-ignore state_referenced_locally
 	const store = setAppStore(new AppStore(data));
 
+	afterNavigate(({type})=>{
+		if(type==='popstate'){
+			store.switchReturn=null;
+			store.journeyOpen=Boolean(store.explorer.guide)||entryStage(store.explorer.explore)||!hasMeaningfulState(store.parsed);
+		}
+	});
 	onMount(() => {
 		void store.hydrate().then(() => (document.body.dataset.hydrated = 'true'));
 	});
@@ -41,6 +51,7 @@
 </main>
 <footer class="site-footer">
 	<div class="frame small secondary stack-tight">
+		{#if page.route.id === '/' && import.meta.env.VITE_TRY_VERSIONS !== 'off'}<div><Versions /></div>{/if}
 		<p>
 			This explorer supports dataset discovery, shortlisting and comparison. A CEOS-ARD assessment describes conformance with a Product Family Specification; it does not certify
 			suitability for a particular application or recommend one provider over another. Built-in profiles are illustrative starting points, not official CEOS requirements.

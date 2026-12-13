@@ -9,16 +9,28 @@
 import type { CqasSummary } from '$lib/domain/cqas';
 import type { MimSource, MimSummary, ProductVisual } from '$lib/domain/mim';
 import { getContext, setContext } from 'svelte';
+import { base } from '$app/paths';
+import { decode, discoveryTopic, encode, proposeStudy, type Study, type Way, type Method } from '$lib/domain/pilot';
+import { candidates, collectionFor, entryStage, application } from '$lib/domain/collections';
+import { KNOWN_PARAMS } from './url';
 import { goto } from '$app/navigation';
 import { page } from '$app/state';
 import { deduplicateProducts } from '$lib/domain/catalogue';
 import { criteriaFingerprint } from '$lib/domain/criteria';
-import { clearCriteria, matchingCriteria, toFilterState, type ExplorerState } from '$lib/domain/explorer';
+import { NEUTRAL_STATE, type ActiveSetting, clearCriteria, matchingCriteria, toFilterState, type ExplorerState } from '$lib/domain/explorer';
 import { MIM_SOURCE_TYPE } from '$lib/domain/facts';
 import { exclusions, metadataFilter, type Exclusion } from '$lib/domain/filters';
 import { groupAndSort } from '$lib/domain/matching';
 import { presentResults, presentResult, type PresentedResult } from '$lib/domain/presentation';
-import { buildCustomProfile, customInputFromState, newCustomProfileId, previewProfile, profileModified, profileNameError, type CustomProfileInput } from '$lib/domain/profiles';
+import {
+	buildCustomProfile,
+	customInputFromState,
+	newCustomProfileId,
+	previewProfile,
+	profileModified,
+	profileNameError,
+	type CustomProfileInput
+} from '$lib/domain/profiles';
 import { addToCompare, addToShortlist, removeFromCompare, removeFromShortlist, type Selection } from '$lib/domain/selection';
 import {
 	answersFromKey,
@@ -117,7 +129,8 @@ export class AppStore {
 		this.notFound = payload.notFound;
 		this.mimStatus = payload.mim;
 		// Server rendering and first paint: the entry journey shows only on a URL without meaningful state.
-		this.journeyOpen = !hasMeaningfulState(parseUrlState(page.url.searchParams));
+		const initial = parseUrlState(page.url.searchParams);
+		this.journeyOpen = !!initial.state.guide || entryStage(initial.state.explore) || !hasMeaningfulState(initial);
 	}
 
 	// ------------------------------------------------------------ public URL state
@@ -128,7 +141,7 @@ export class AppStore {
 	/** Navigate to a new public state. `replace` for ongoing edits, `push` for deliberate actions. */
 	async setExplorer(next: ExplorerState, history: History = 'replace', path = page.url.pathname): Promise<void> {
 		const query = queryString(next);
-		const target = `${path}?${query}`;
+		const target = this.navigation(path, query);
 		if (target === `${page.url.pathname}${page.url.search}`) return;
 		await goto(target, { replaceState: history === 'replace', keepFocus: true, noScroll: true });
 	}
@@ -142,7 +155,154 @@ export class AppStore {
 	/** Query string for internal links so navigation never loses context. */
 	query = $derived(queryString(this.explorer));
 	href(path: string): string {
-		return `${path}?${this.query}`;
+		return this.navigation(path, this.query);
+	}
+
+	// Always stay under the host mount. Passthrough values belong to navigation only.
+	navigation(path: string, query: string) {
+		const params = new URLSearchParams(query);
+		for (const [k, v] of page.url.searchParams) if (!KNOWN_PARAMS.has(k)) params.append(k, v);
+		const mount = import.meta.env.SSR ? '' : base;
+		const local = mount && !path.startsWith(mount + '/') ? mount + path : path;
+		return local + '?' + params;
+	}
+
+	collection = $derived(collectionFor(this.explorer.explore));
+	async explore(stage:string,interest?:string) {
+		this.switchReturn=null;
+		this.undo=null;
+		await this.patch(d=>{
+			d.way='env';
+			delete d.guide;
+			delete d.study;
+			d.purpose=null;
+			d.guidanceVersion=null;
+			d.explore=stage;
+			d.application=interest;
+		},'push');
+		this.journeyOpen=entryStage(stage);
+		window.scrollTo(0,0);
+	}
+	way = $derived(this.explorer.guide ?? this.explorer.way ?? (this.explorer.purpose ? 'v2' : 'env'));
+	discovery = $derived(!this.explorer.purpose && this.explorer.study ? discoveryTopic(decode(this.explorer.study)) : undefined);
+	study = $derived.by(() =>
+		this.explorer.study && this.explorer.way && this.explorer.way !== 'v2' && this.purposeContext?.kind === 'ok'
+			? { method: this.explorer.way, answers: decode(this.explorer.study) }
+			: null
+	);
+	pilotDraft = $derived(decode(this.session.pilotDraft));
+	saveStudy(s: Study) {
+		this.updateSession((data) => (data.pilotDraft = encode(s)));
+	}
+	// Only explicit pending edits go here. Suggested bands never replace them.
+	draftLimits = $derived(parseUrlState(new URLSearchParams(this.session.draftLimits)).state.criteria);
+	setDraftLimit(name: keyof ExplorerState['criteria'], setting: ActiveSetting) {
+		const criteria = { ...this.draftLimits, [name]: setting };
+		this.updateSession((data) => (data.draftLimits = queryString({ ...NEUTRAL_STATE, criteria })));
+	}
+	studyPlan(method: Method, s: Study) {
+		const plan = proposeStudy(method, s, this.explorer, GUIDANCE, this.purposeAnswers ?? this.draft);
+		Object.assign(plan.next.criteria, this.draftLimits);
+		return plan;
+	}
+	switchReturn = $state<{ guide?: Way; open: boolean; draft: string; limits: string } | null>(null);
+	async undoSwitch() {
+		const before = this.switchReturn;
+		if (!before) return;
+		this.switchReturn = null;
+		this.updateSession((data) => {
+			data.pilotDraft = before.draft;
+			data.draftLimits = before.limits;
+		});
+		await this.patch((d) => {
+			d.guide = before.guide;
+		}, 'push');
+		this.journeyOpen = before.open;
+		this.announce('Restored the previous method and answers.');
+	}
+	async begin(way: Way, restart = false) {
+		this.switchReturn =
+			way !== this.way && !restart ? { guide: this.explorer.guide, open: this.journeyOpen, draft: this.session.pilotDraft, limits: this.session.draftLimits } : null;
+		if (restart || !this.journeyOpen) this.updateSession((data) => (data.draftLimits = ''));
+		if (restart) {
+			this.saveStudy({});
+			const notes = this.draft.notes;
+			this.resetDraft();
+			if (notes) this.updateDraft({ notes });
+		} else if (!this.journeyOpen) {
+			if(this.collection){
+ const c=this.collection;
+ const subject=application(c,this.explorer.application)?.subject;
+ this.saveStudy({...this.pilotDraft,priority:c.priority,topic:c.id,...(subject?{subject}:{})});
+ }
+ else if (this.discovery) this.saveStudy({...this.pilotDraft,...decode(this.explorer.study)});
+else if (this.study) this.saveStudy(this.study.answers);
+			else if (this.purposeAnswers) {
+				const a = this.purposeAnswers;
+				const subject = a.need === 'water-colour' ? 'aquatic' : a.theme === 'forests' && a.need === 'vegetation' ? 'forest' : undefined;
+				const prior = this.pilotDraft;
+				const same = prior.subject && purposeKey(proposeStudy('env', prior, this.explorer, GUIDANCE, a).answers) === purposeKey(a);
+				this.saveStudy(same ? prior : { subject, task: a.use === 'change' ? 'monitor' : a.use === 'look' ? undefined : (a.use ?? undefined) });
+			}
+		}
+		if (this.way === 'v2' && this.journeyOpen && way !== 'v2' && !restart) {
+			const a = this.draft;
+			const task = a.use === 'change' ? 'monitor' : a.use === 'look' ? undefined : a.use;
+			this.saveStudy({ ...this.pilotDraft, task: this.pilotDraft.task ?? task ?? undefined });
+			if (a.resolution) this.setDraftLimit('spatial_resolution_m', a.resolution);
+			if (a.revisit) this.setDraftLimit('revisit_days', a.revisit);
+		}
+		if (way === 'v2' && !restart) {
+			const s = this.pilotDraft;
+			if (s.subject && !discoveryTopic(s)) {
+				const { answers } = proposeStudy('env', s, this.explorer, GUIDANCE, this.draft);
+				this.updateDraft({ theme: answers.theme, need: answers.need, use: answers.use });
+			}
+		}
+		if (way === 'v2') {
+			const settings = currentJourneySettings({ ...this.explorer, criteria: { ...this.explorer.criteria, ...this.draftLimits } });
+			const coverage = GUIDANCE.regions.find((r) => r.coverage === settings.geographic_coverage?.value);
+			this.updateDraft({
+				resolution: settings.spatial_resolution_m ?? this.draft.resolution,
+				revisit: settings.revisit_days ?? this.draft.revisit,
+				region: coverage?.id ?? this.draft.region
+			});
+		}
+		await this.patch((d) => {
+			d.guide = way;
+		}, 'push');
+		this.journeyOpen = true;
+		window.scrollTo(0, 0);
+		this.announce('Review your study. Existing criteria, shortlist, comparison and notes are retained.');
+	}
+	async applyStudy(method: Method, s: Study) {
+		const { answers, next } = this.studyPlan(method, s);
+		const previous = { ...this.explorer };
+		delete previous.guide;
+		this.undo = { query: queryString(previous), label: 'Applied study', path: '/', purposeBefore: $state.snapshot(this.session.purpose.applied) };
+		this.updateSession((data) => {
+			data.purpose.applied = next.purpose ? {
+				answers,
+				key: next.purpose,
+				guidanceVersion: GUIDANCE.version,
+				mappingVersion: GUIDANCE.mapping_version,
+				appliedAt: new Date().toISOString(),
+				settings: currentJourneySettings(next)
+			} : null;
+			data.appliedCustomProfileId = null;
+			data.pilotDraft = encode(s);
+		});
+		await this.setExplorer(next, 'push', '/');
+		this.switchReturn = null;
+		this.journeyOpen = false;
+		this.announce(next.purpose?'Study applied. Compare the measurement groups and unresolved checks.':'Showing catalogue products. Suitability for this topic is unverified.');
+	}
+	async relax(name: keyof ExplorerState['criteria']) {
+		this.undo = { query: this.query, label: 'Relaxed requirement', path: '/' };
+		await this.patch((d) => {
+			const c = d.criteria[name];
+			if (c) c.mode = 'preferred';
+		}, 'push');
 	}
 
 	// ------------------------------------------------------------ derived domain results
@@ -152,13 +312,24 @@ export class AppStore {
 	available = $derived(this.explorer.includeMim ? this.allProducts : this.curated);
 	criteria = $derived(matchingCriteria(this.explorer));
 	/** Criteria plus purpose: a change to either flags existing rationale and checks for review. */
-	fingerprint = $derived(`${criteriaFingerprint(this.explorer.criteria)}|purpose=${this.explorer.purpose ?? ''}`);
+	fingerprint = $derived(`${criteriaFingerprint(this.explorer.criteria)}|purpose=${this.explorer.purpose ?? ''}${this.explorer.study ?? ''}${this.collection ? '|collection='+this.collection.id+'/'+(this.explorer.application??'') : ''}`);
 	filterState = $derived(toFilterState(this.explorer));
-	filtered = $derived(metadataFilter(this.available, this.filterState));
+	metadataProducts = $derived(metadataFilter(this.available, this.filterState));
+	filtered = $derived(this.collection ? candidates(this.metadataProducts,this.collection,this.explorer.application) : this.metadataProducts);
 	grouped = $derived(groupAndSort(this.filtered, { criteria: this.criteria }));
 	presented = $derived(presentResults(this.grouped, this.criteria));
-	presentedById = $derived(
-		Object.fromEntries(this.presented.sections.flatMap((section) => section.items.map((item) => [item.result.product.id, { item, section: section.key }]))) as Record<string, { item: PresentedResult; section: string }>
+	// Keep out-of-filter discovery cards separate from matches, counts and study recommendations.
+ alternatives = $derived.by(() => {
+ if (this.filtered.length || !(this.explorer.purpose || this.discovery || this.collection)) return [];
+ const criteria = matchingCriteria(NEUTRAL_STATE);
+ const catalogue = metadataFilter(this.curated, toFilterState(NEUTRAL_STATE));
+ return presentResults(groupAndSort(catalogue, { criteria }), criteria).sections.flatMap((section) => section.items);
+ });
+ presentedById = $derived(
+		Object.fromEntries(this.presented.sections.flatMap((section) => section.items.map((item) => [item.result.product.id, { item, section: section.key }]))) as Record<
+			string,
+			{ item: PresentedResult; section: string }
+		>
 	);
 	mimHiddenByFilters = $derived(this.explorer.includeMim ? this.mimProducts.filter((product) => !this.filtered.includes(product)).length : 0);
 	providers = $derived([...new Set(this.available.map((p) => p.provider).filter((p): p is string => Boolean(p)))].sort());
@@ -177,6 +348,8 @@ export class AppStore {
 	outsideReasons(product: Product): Exclusion[] | null {
 		if (this.filtered.includes(product)) return null;
 		const reasons = exclusions(product, this.filterState);
+		if(this.collection && !candidates([product],this.collection,this.explorer.application).length)
+			reasons.push({kind:'family',reason:'Outside the selected application or collection for '+this.collection.title+'.'});
 		if (!this.explorer.includeMim && product.source_type === MIM_SOURCE_TYPE) {
 			reasons.unshift({ kind: 'source', reason: 'MIM records are not included in the current results.' });
 		}
@@ -237,7 +410,12 @@ export class AppStore {
 				s.purpose.applied = purposeBefore;
 			});
 		}
-		await goto(`${path}?${query}`, { keepFocus: true, noScroll: true });
+		const restored = parseUrlState(new URLSearchParams(query)).state;
+		restored.shortlist = this.explorer.shortlist;
+		restored.compare = this.explorer.compare;
+		restored.fields = this.explorer.fields;
+		restored.look = this.explorer.look;
+		await goto(this.navigation(path, queryString(restored)), { keepFocus: true, noScroll: true });
 		this.announce(`Undid: ${label}.`);
 	}
 
@@ -291,7 +469,11 @@ export class AppStore {
 
 	toggleCompare(id: string): Promise<boolean> {
 		if (this.explorer.compare.includes(id)) {
-			return this.applySelection({ ok: true, selection: removeFromCompare(this.selection, id), message: 'Removed the comparison column. The product stays on your shortlist.' });
+			return this.applySelection({
+				ok: true,
+				selection: removeFromCompare(this.selection, id),
+				message: 'Removed the comparison column. The product stays on your shortlist.'
+			});
 		}
 		return this.applySelection(addToCompare(this.selection, id));
 	}
@@ -358,7 +540,12 @@ export class AppStore {
 			}
 			if (!cachedOnly) this.announce(body.status.message);
 		} catch {
-			this.mimStatus = { ...this.mimStatus, state: this.mimProducts.length ? 'stale' : 'error', message: 'The explorer could not reach its own MIM endpoint. The curated catalogue remains available.', errorKind: 'unavailable' };
+			this.mimStatus = {
+				...this.mimStatus,
+				state: this.mimProducts.length ? 'stale' : 'error',
+				message: 'The explorer could not reach its own MIM endpoint. The curated catalogue remains available.',
+				errorKind: 'unavailable'
+			};
 			if (!cachedOnly) this.announce(this.mimStatus.message);
 		} finally {
 			this.mimBusy = false;
@@ -392,7 +579,9 @@ export class AppStore {
 		return Object.fromEntries(Object.entries(compact).map(([field, date]) => [field, { ...blank, field_name: field, confidence: 'not_found', date_checked: date }]));
 	}
 
-	provenanceMap = $derived(Object.fromEntries(this.allProducts.map((p) => [p.id, this.provenanceFor(p.id)]).filter(([, v]) => v)) as Record<string, Record<string, ProvenanceRow>>);
+	provenanceMap = $derived(
+		Object.fromEntries(this.allProducts.map((p) => [p.id, this.provenanceFor(p.id)]).filter(([, v]) => v)) as Record<string, Record<string, ProvenanceRow>>
+	);
 
 	// ------------------------------------------------------------ purpose journey
 	readonly guidance = GUIDANCE;
@@ -444,6 +633,10 @@ export class AppStore {
 
 	/** Open the journey to start or edit; the current shortlist, notes and filters are untouched. */
 	openJourney(): void {
+		if (this.way !== 'v2') {
+			void this.begin(this.way);
+			return;
+		}
 		const current = this.purposeAnswers;
 		if (current && this.session.purpose.applied?.key === this.explorer.purpose) this.draft = structuredClone($state.snapshot(current));
 		else if (current && !purposeKey(this.draft)) this.draft = structuredClone($state.snapshot(current));
@@ -451,6 +644,11 @@ export class AppStore {
 	}
 
 	closeJourney(): void {
+		this.switchReturn = null;
+		if (this.explorer.guide)
+			void this.patch((d) => {
+				delete d.guide;
+			}, 'push');
 		this.journeyOpen = false;
 	}
 
@@ -459,13 +657,13 @@ export class AppStore {
 		this.updateSession((s) => {
 			s.purpose.skipped = true;
 		});
-		this.journeyOpen = false;
+		this.closeJourney();
 		this.announce('Showing the catalogue. Your draft purpose is kept; use “Start with your purpose” to return.');
 	}
 
 	/** "Find candidate products": apply the reviewed settings exactly once (push history, Undo offered). */
 	async applyPurpose(): Promise<void> {
-		const before = this.query;
+		const before = queryString({ ...this.explorer, guide: undefined });
 		const purposeBefore = this.session.purpose.applied ? structuredClone($state.snapshot(this.session.purpose.applied)) : null;
 		const proposal = this.proposal;
 		const answers = structuredClone($state.snapshot(this.draft)) as PurposeAnswers;
@@ -483,13 +681,14 @@ export class AppStore {
 		});
 		this.undo = { query: before, label: 'Applied your purpose', path: '/', purposeBefore };
 		this.journeyOpen = false;
-		await this.setExplorer(proposal.next, 'push', '/');
+		this.switchReturn = null;
+		await this.setExplorer({ ...proposal.next, guide: undefined, study: undefined, explore:undefined, application:undefined, way: 'v2' }, 'push', '/');
 		this.announce('Applied your purpose. Showing candidate products; your filters are now editable. Undo is available.');
 	}
 
 	/** Remove the task context but keep filters, shortlist and notes. */
 	async clearPurpose(): Promise<void> {
-		const before = this.query;
+		const before = queryString({ ...this.explorer, guide: undefined });
 		const purposeBefore = this.session.purpose.applied ? structuredClone($state.snapshot(this.session.purpose.applied)) : null;
 		this.undo = { query: before, label: 'Cleared your purpose', path: page.url.pathname, purposeBefore };
 		this.updateSession((s) => {
@@ -497,6 +696,7 @@ export class AppStore {
 		});
 		await this.patch((draft) => {
 			draft.purpose = null;
+			delete draft.study;
 			draft.guidanceVersion = null;
 		}, 'push');
 		this.announce('Cleared your purpose. Filters, shortlist and notes are unchanged. Undo is available.');
@@ -539,12 +739,20 @@ export class AppStore {
 		const { data, issues } = this.adapter.read();
 		this.persistent = this.adapter.persistent;
 		const parsed = parseUrlState(page.url.searchParams);
-		if (parsed.explicit && page.url.searchParams.toString() !== data.lastQuery) {
+		const differentLink = parsed.explicit && queryString(parsed.state) !== data.lastQuery;
+		if (differentLink && parsed.state.way && !hasMeaningfulState(parsed) && !parsed.state.guide) {
+			// A version link starts at its own first question, including in a reused tab.
+			data.pilotDraft = '';
+			data.draftLimits = '';
+		}
+		if (differentLink) {
 			// A link from elsewhere: do not attribute it to a custom profile from this session.
 			data.appliedCustomProfileId = null;
 		}
 		this.session = data;
-		this.sessionIssues = this.adapter.persistent ? issues : [...issues, 'Browser session storage is unavailable, so profiles, notes and drafts will be lost when this page reloads. Use Copy selection summary to keep a record.'];
+		this.sessionIssues = this.adapter.persistent
+			? issues
+			: [...issues, 'Browser session storage is unavailable, so profiles, notes and drafts will be lost when this page reloads. Use Copy selection summary to keep a record.'];
 		this.hydrated = true;
 		this.persist();
 		if (data.theme) document.documentElement.dataset.theme = data.theme;
@@ -553,16 +761,19 @@ export class AppStore {
 		const restored = !parsed.explicit && data.lastQuery ? parseUrlState(new URLSearchParams(data.lastQuery)) : null;
 		const meaningful = hasMeaningfulState(parsed) || (restored ? hasMeaningfulState(restored) : false);
 		// Fresh visit only: never in front of meaningful links, restored sessions, a skip or an applied purpose.
-		this.journeyOpen = !meaningful && !data.purpose.skipped && !data.purpose.applied && data.customProfiles.length === 0;
+		const versionLink = differentLink && parsed.state.way;
+		this.journeyOpen =
+			Boolean(parsed.state.guide || restored?.state.guide || entryStage(parsed.state.explore ?? restored?.state.explore)) ||
+			(!meaningful && (Boolean(versionLink) || (!data.purpose.skipped && !data.purpose.applied && data.customProfiles.length === 0)));
 		if (!parsed.explicit && data.lastQuery) {
-			await goto(`${page.url.pathname}?${data.lastQuery}`, { replaceState: true, keepFocus: true, noScroll: true });
+			await goto(this.navigation(page.url.pathname, data.lastQuery), { replaceState: true, keepFocus: true, noScroll: true });
 		}
 	}
 
 	/** Record the current explicit public state for same-session restoration. */
 	rememberQuery(): void {
 		if (!this.hydrated || !this.parsed.explicit) return;
-		const query = page.url.searchParams.toString();
+		const query = this.query;
 		if (this.session.lastQuery !== query) {
 			this.session.lastQuery = query;
 			this.persist();

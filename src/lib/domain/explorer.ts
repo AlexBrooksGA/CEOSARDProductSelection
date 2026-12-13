@@ -12,6 +12,12 @@ export interface ActiveSetting {
 }
 
 export interface ExplorerState {
+	look?: 'a'|'b';
+	way?: import('./pilot').Way;
+	guide?: import('./pilot').Way;
+	study?: string;
+	explore?: string;
+	application?: string;
 	search: string;
 	family: string;
 	scope: CeosFilter;

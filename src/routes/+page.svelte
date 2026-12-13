@@ -1,12 +1,17 @@
 <script lang="ts">
+	import CollectionHeader from '$lib/components/purpose/CollectionHeader.svelte';
 	import CriteriaPanel from '$lib/components/CriteriaPanel.svelte';
 	import ProfilesDialog from '$lib/components/ProfilesDialog.svelte';
 	import ResultsList from '$lib/components/ResultsList.svelte';
+	import Opening from '$lib/components/purpose/Opening.svelte';
+	import Ways from '$lib/components/purpose/Ways.svelte';
+	import StudyResults from '$lib/components/purpose/StudyResults.svelte';
 	import PurposeJourney from '$lib/components/purpose/PurposeJourney.svelte';
 	import PurposeSummary from '$lib/components/purpose/PurposeSummary.svelte';
 	import { app } from '$lib/state/app.svelte';
 
 	const store = app();
+	let advanced = $state(false);
 	let profilesOpen = $state(false);
 	function focusResults() {
 		// Land on the purpose summary so the applied context and Undo are seen first, then the results.
@@ -17,7 +22,9 @@
 	let unresolved = $derived(store.explorer.shortlist.filter((id) => !store.productsById[id]));
 	// On narrow screens the criteria collapse so results come first; active restrictions stay visible above results.
 	let criteriaOpen = $derived(store.isOpen('narrow-criteria', false));
-	let activeCount = $derived(Object.keys(store.explorer.criteria).length + (store.explorer.search.trim() ? 1 : 0) + (store.explorer.family !== 'All product families' ? 1 : 0));
+	let activeCount = $derived(
+		Object.keys(store.explorer.criteria).length + (store.explorer.search.trim() ? 1 : 0) + (store.explorer.family !== 'All product families' ? 1 : 0)
+	);
 </script>
 
 <svelte:head>
@@ -25,51 +32,98 @@
 </svelte:head>
 
 {#if store.journeyOpen}
-	<PurposeJourney onapplied={focusResults} />
-{:else}
-<div class="frame page">
-	<header class="page-head">
-		<p class="eyebrow">Discover</p>
-		<h1>Find CEOS-ARD data products</h1>
-		<p class="lede">
-			Browse Earth observation data products assessed against a CEOS Analysis Ready Data (CEOS-ARD) Product Family Specification (PFS). Add optional screening criteria, open
-			details and evidence, and shortlist candidates to compare. Assessment does not certify suitability for your application.
-		</p>
-	</header>
-
-	{#if store.urlIssues.length}
-		<div class="notice warn" role="status">
-			<p><strong>Some link settings could not be used.</strong></p>
-			<ul>{#each store.urlIssues as issue (issue)}<li>{issue}</li>{/each}</ul>
-		</div>
+	{#if store.way === 'v2'}
+		<PurposeJourney onapplied={focusResults} />
+	{:else}
+		<Opening method={store.way} />
 	{/if}
+{:else}
+	{#if store.collection}<CollectionHeader collection={store.collection} bind:advanced />{/if}
+	<div class="frame page" class:collection={!!store.collection}>
+		{#if !store.collection}
+			<header class="page-head">
+				<div class="spread">
+					<button class="button plain" onclick={() => store.explore('themes')}>← All themes</button>
+					<Ways />
+				</div>
+				{#if store.discovery}
+					<h1 id="study-heading" tabindex="-1">{store.discovery}</h1>
+					<p class="lede">
+						Browse the catalogue and compare specifications. This pilot has no verified product recommendation for {store.discovery.toLowerCase()}. Check
+						each dataset’s measurement and coverage before use.
+					</p>
+					<div class="row">
+						<button class="button small" onclick={() => store.begin('env')}>Edit environment</button>
+						{#if store.undo}<button class="button small plain" onclick={() => store.undoLast()}>Undo</button>{/if}
+						<a class="small" href="https://database.eohandbook.com/" target="_blank" rel="noreferrer">Explore the CEOS Database ↗</a>
+					</div>
+				{:else if store.study}
+					<StudyResults />
+				{:else}
+					<h1>Find CEOS-ARD data products</h1>
+					<p class="lede">
+						Browse Earth observation data products assessed against a CEOS Analysis Ready Data (CEOS-ARD) Product Family Specification (PFS). Add optional
+						screening criteria, open details and evidence, and shortlist candidates to compare. Assessment does not certify suitability for your
+						application.
+					</p>
+				{/if}
+			</header>{/if}
 
-	<div class="discover">
-		<aside class="criteria panel" class:collapsed={!criteriaOpen} aria-label="Search and criteria">
-			<button type="button" class="button criteria-toggle" aria-expanded={criteriaOpen} aria-controls="criteria-body" onclick={() => store.setOpen('narrow-criteria', !criteriaOpen)}>
-				Search, criteria and profiles{activeCount ? ` (${activeCount} active)` : ''}
-			</button>
-			<div id="criteria-body" class="criteria-body">
-				<CriteriaPanel onopenprofiles={() => (profilesOpen = true)} />
+		{#if store.urlIssues.length}
+			<div class="notice warn" role="status">
+				<p><strong>Some link settings could not be used.</strong></p>
+				<ul>
+					{#each store.urlIssues as issue (issue)}<li>{issue}</li>{/each}
+				</ul>
 			</div>
-		</aside>
-		<section class="results-area" aria-labelledby="results-heading">
-			<PurposeSummary />
-			<ResultsList />
-			<div class="shortlist-bar panel-subtle spread">
-				<p>
-					<strong>{store.explorer.shortlist.length}</strong> on your shortlist{#if store.explorer.compare.length}, {store.explorer.compare.length} chosen to compare{/if}.
-					{#if unresolved.length}<span class="small secondary">{unresolved.length} shortlisted record(s) are not currently loaded.</span>{/if}
-				</p>
-				<a class="button primary" href={store.href('/shortlist')}>Shortlist &amp; compare</a>
-			</div>
-		</section>
+		{/if}
+
+		<div class="discover" class:wide={!!store.collection && !advanced}>
+			{#if !store.collection || advanced}
+				<aside class="criteria panel" class:collapsed={!store.collection && !criteriaOpen} aria-label="Search and criteria">
+					{#if !store.collection}
+						<button
+							type="button"
+							class="button criteria-toggle"
+							aria-expanded={criteriaOpen}
+							aria-controls="criteria-body"
+							onclick={() => store.setOpen('narrow-criteria', !criteriaOpen)}
+						>
+							Search, criteria and profiles{activeCount ? ` (${activeCount} active)` : ''}
+						</button>
+					{/if}
+					<div id="criteria-body" class="criteria-body">
+						<CriteriaPanel onopenprofiles={() => (profilesOpen = true)} />
+					</div>
+				</aside>{/if}
+			<section class="results-area" aria-labelledby="results-heading">
+				{#if !store.collection && !store.study && !store.discovery}<PurposeSummary />{/if}
+				<ResultsList />
+				<div class="shortlist-bar panel-subtle spread">
+					<p>
+						<strong>{store.explorer.shortlist.length}</strong> on your shortlist{#if store.explorer.compare.length}, {store.explorer.compare.length} chosen to
+							compare{/if}.
+						{#if unresolved.length}<span class="small secondary">{unresolved.length} shortlisted record(s) are not currently loaded.</span>{/if}
+					</p>
+					<a class="button primary" href={store.href('/shortlist')}>Shortlist &amp; compare</a>
+				</div>
+			</section>
+		</div>
 	</div>
-</div>
 {/if}
 <ProfilesDialog bind:open={profilesOpen} />
 
 <style>
+	.page.collection {
+		padding-top: 0;
+	}
+	.discover.wide {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	/* Preserve the original eyebrow baseline on the 8 px grid. */
+	.page-head > .spread {
+		min-height: calc(32px + 1.2 * 12px);
+	}
 	.discover {
 		display: grid;
 		grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);

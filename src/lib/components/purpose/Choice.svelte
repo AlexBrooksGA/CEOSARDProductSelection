@@ -13,6 +13,7 @@
 		placeholder,
 		onchange,
 		icon,
+		trigger,
 		describedby
 	}: {
 		/** Question shown as the visible label on narrow screens and as the accessible name. */
@@ -22,6 +23,7 @@
 		placeholder: string;
 		onchange: (id: string) => void;
 		icon?: Snippet<[T]>;
+		trigger?: Snippet<[boolean]>;
 		describedby?: string;
 	} = $props();
 
@@ -29,18 +31,23 @@
 	let open = $state(false);
 	let active = $state(0);
 	let alignRight = $state(false);
+	let offset = $state(0);
 	let root: HTMLElement | undefined = $state();
 	let button: HTMLButtonElement | undefined = $state();
 	let list: HTMLUListElement | undefined = $state();
 	let selected = $derived(options.find((option) => option.id === value) ?? null);
 
 	async function show() {
-		active = Math.max(0, options.findIndex((option) => option.id === value));
+		active = Math.max(
+			0,
+			options.findIndex((option) => option.id === value)
+		);
 		open = true;
 		await tick();
 		if (list && root) {
 			const right = root.getBoundingClientRect().left + list.offsetWidth;
-			alignRight = right > document.documentElement.clientWidth - 12;
+			alignRight = !trigger && right > document.documentElement.clientWidth - 12;
+			if (trigger) offset = Math.min(0, document.documentElement.clientWidth - 16 - right);
 		}
 		list?.focus({ preventScroll: true });
 		scrollActive();
@@ -99,7 +106,7 @@
 
 <svelte:window onpointerdown={onOutside} />
 
-<span class="choice" class:open bind:this={root}>
+<span class="choice" class:custom={!!trigger} class:open bind:this={root}>
 	<span class="choice-label" id="{uid}-label">{label}</span>
 	<button
 		type="button"
@@ -114,13 +121,18 @@
 		onclick={() => (open ? hide() : show())}
 		onkeydown={onButtonKey}
 	>
-		<span class="choice-value" class:placeholder={!selected}>{selected?.label ?? placeholder}</span>
-		<svg class="chevron" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+		{#if trigger}{@render trigger(open)}{:else}
+			<span class="choice-value" class:placeholder={!selected}>{selected?.label ?? placeholder}</span>
+			<svg class="chevron" width="12" height="8" viewBox="0 0 12 8" aria-hidden="true">
+				<path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+			</svg>
+		{/if}
 	</button>
 	{#if open}
 		<ul
 			class="menu"
 			class:align-right={alignRight}
+			style:left={trigger ? offset + 'px' : undefined}
 			role="listbox"
 			id="{uid}-list"
 			tabindex="-1"
@@ -135,13 +147,22 @@
 			{#each options as option, index (option.id)}
 				<!-- Keyboard selection is handled on the listbox via aria-activedescendant. -->
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
-				<li role="option" id="{uid}-opt-{index}" aria-selected={option.id === value} class:active={index === active} onpointermove={() => (active = index)} onclick={() => choose(index)}>
+				<li
+					role="option"
+					id="{uid}-opt-{index}"
+					aria-selected={option.id === value}
+					class:active={index === active}
+					onpointermove={() => (active = index)}
+					onclick={() => choose(index)}
+				>
 					{#if icon}<span class="option-icon">{@render icon(option)}</span>{/if}
 					<span class="option-text">
 						<span class="option-label">{option.label}</span>
 						{#if option.hint}<span class="option-hint">{option.hint}</span>{/if}
 					</span>
-					<svg class="tick" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					<svg class="tick" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+						<path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
 				</li>
 			{/each}
 		</ul>
@@ -331,6 +352,78 @@
 		.choice-button,
 		.chevron {
 			transition: none;
+		}
+	}
+	.custom .choice-label {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+	}
+	.custom .choice-button {
+		padding: 0;
+		margin: 0;
+		display: flex;
+		align-items: center;
+		border: none;
+		background: transparent;
+		min-height: 44px;
+		color: inherit;
+	}
+	.custom .menu {
+		width: min(410px, 100vw - 32px);
+		min-width: 0;
+		max-width: none;
+		right: auto;
+		background: var(--picker-bg);
+		border: 1px solid var(--picker-border);
+		padding: 7px;
+		top: calc(100% + 10px);
+		max-height: min(470px, 65svh);
+		box-shadow:
+			0 18px 48px #00152838,
+			0 3px 10px #00152817;
+	}
+	.custom [role='option'] {
+		padding: 14px 12px;
+		gap: 12px;
+	}
+	.custom [role='option'].active {
+		background: var(--picker-hover);
+	}
+	.custom [role='option'][aria-selected='true'] .option-label {
+		color: var(--pj-accent);
+	}
+	.custom .option-label {
+		font-weight: 600;
+	}
+	.custom .option-hint {
+		font-size: 14px;
+	}
+	.custom .option-icon {
+		width: 24px;
+		color: var(--pj-accent);
+	}
+	.custom .menu:focus-visible {
+		outline: none;
+	}
+	.custom .menu:focus-visible .active {
+		outline: 2px solid var(--pj-accent);
+		outline-offset: -2px;
+	}
+	@media (max-width: 767px) {
+		.custom {
+			display: block;
+			width: fit-content;
+			max-width: 100%;
+		}
+		.custom [role='option'] {
+			padding: 11px 9px;
+			gap: 9px;
+		}
+		.custom .option-hint {
+			font-size: 13px;
 		}
 	}
 </style>

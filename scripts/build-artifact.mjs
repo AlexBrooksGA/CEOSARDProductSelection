@@ -11,7 +11,7 @@
  *   and no Content Security Policy meta (the host sets its own).
  * The output's index.html is a single-page shell; navigation happens in the page.
  */
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,7 @@ const OUT = resolve(process.argv[2] ?? resolve(ROOT, 'artifact-build'));
 rmSync(WORK, { recursive: true, force: true });
 mkdirSync(WORK, { recursive: true });
 for (const entry of ['src', 'data', 'assets', 'static', 'package.json', 'tsconfig.json', 'vite.config.ts']) cpSync(resolve(ROOT, entry), resolve(WORK, entry), { recursive: true });
-symlinkSync(resolve(ROOT, 'node_modules'), resolve(WORK, 'node_modules'), 'dir');
+// Node resolves dependencies from the parent project. No privileged directory link is needed.
 
 const path = (relative) => resolve(WORK, relative);
 function patch(relative, pairs) {
@@ -114,10 +114,20 @@ export const load: PageLoad = ({ params }) => {
 `
 );
 
-// --- client store: base-prefixed links, provenance from the bundle
+// Carry the same reporting and monitoring state into the offline build.
+const monitor='src/routes/monitoring/+page.server.ts';
+writeFileSync(path('src/routes/monitoring/+page.ts'),readFileSync(path(monitor),'utf8').replace('$lib/server/catalogue','$lib/data/catalogue'));
+rmSync(path(monitor));
+patch('src/routes/products/[id]/+page.ts',[
+	["import { mimDetailsFor }","import { relatedQuality } from '$lib/domain/cqas-sidecars';\nimport { mimDetailsFor }"],
+	["cqasReport: null }","cqasReport: null, cqasSeries: [], cqasAlerts: [], cqasV3Reports: [] }"],
+	["return { id, valid: true",`const cqasSeries = 'data' in result ? result.data.cqasSeries[id] ?? [] : [];
+	const cqasV3Reports = 'data' in result ? result.data.cqasV3Reports[id] ?? [] : [];
+	const cqasAlerts = 'data' in result ? result.data.cqasAlerts.filter(a=>a.quality_alerts.some(q=>relatedQuality(q.series_id,cqasSeries,a))) : [];
+	return { cqasSeries, cqasAlerts, cqasV3Reports, id, valid: true`]
+]);
+// The store handles the runtime base for both links and programmatic navigation.
 patch('src/lib/state/app.svelte.ts', [
-	["import { goto } from '$app/navigation';", "import { goto } from '$app/navigation';\nimport { base } from '$app/paths';"],
-	['		return `${path}?${this.query}`;', '		return `${base}${path}?${this.query}`;'],
 	[
 		'const response = await fetch(`/api/provenance?ids=${encodeURIComponent(missing.join(\',\'))}`);',
 		"const bundle = ((globalThis as Record<string, unknown>).__ARTIFACT_PROVENANCE__ ?? {}) as Record<string, unknown>;\n\t\t\tconst response = new Response(JSON.stringify({ provenance: Object.fromEntries(missing.filter((id) => bundle[id]).map((id) => [id, bundle[id]])) }));"
@@ -127,7 +137,7 @@ patch('src/lib/components/purpose/depth-scene.ts', [
 	["export const IMAGE_BASE = '/images/purpose-journey';", "import { assets } from '$app/paths';\nexport const IMAGE_BASE = `${assets}/images/purpose-journey`;"]
 ]);
 patch('src/routes/products/[id]/+page.svelte', [
-	["		cameFromResults = from?.url.pathname === '/';", "		cameFromResults = from?.url.pathname === `${base}/`;"],
+	["		cameFromResults = from?.url?.pathname === '/';", "		cameFromResults = from?.url?.pathname === `${base}/`;"],
 	["	import { afterNavigate } from '$app/navigation';", "	import { afterNavigate } from '$app/navigation';\n\timport { base } from '$app/paths';"]
 ]);
 
@@ -168,8 +178,8 @@ export default {
 `
 );
 
-execFileSync('npx', ['svelte-kit', 'sync'], { cwd: WORK, stdio: 'inherit' });
-execFileSync('npx', ['vite', 'build'], { cwd: WORK, stdio: 'inherit', env: { ...process.env, MIMS_API_BASE_URL: 'off' } });
+execFileSync(process.execPath, [resolve(ROOT,'node_modules/@sveltejs/kit/svelte-kit.js'), 'sync'], { cwd: WORK, stdio: 'inherit' });
+execFileSync(process.execPath, [resolve(ROOT,'node_modules/vite/bin/vite.js'), 'build'], { cwd: WORK, stdio: 'inherit', env: { ...process.env, MIMS_API_BASE_URL: 'off' } });
 
 // --- copy out; make index.html a fragment the artifact host can wrap
 rmSync(OUT, { recursive: true, force: true });
@@ -184,10 +194,17 @@ const relative = (text) =>
 	text
 		.replaceAll('href="/app/', 'href="./app/')
 		.replaceAll('import("/app/', 'import("./app/')
-		.replaceAll('href="/favicon.svg"', 'href="./favicon.svg"')
+		.replaceAll('href="/favicon.svg"', 'href="data:image/svg+xml,'+encodeURIComponent(readFileSync(resolve(OUT,'favicon.svg'),'utf8'))+'"')
 		.replace(/base: ""/, 'base: new URL(".", location).pathname.slice(0, -1)');
-html = `<title>CEOS-ARD Product Explorer</title>\n${relative(head).replace(/<meta charset="utf-8" \/>|<meta name="viewport"[^>]*>|<title>[^<]*<\/title>/g, '').trim()}\n<div data-sveltekit-preload-data="hover" style="display: contents">${relative(body).trim()}</div>\n`;
+html = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CEOS-ARD Product Explorer</title>\n${relative(head).replace(/<meta charset="utf-8" \/>|<meta name="viewport"[^>]*>|<title>[^<]*<\/title>/g, '').trim()}\n<div data-sveltekit-preload-data="hover" style="display: contents">${relative(body).trim()}</div>\n`;
 if (/(href=|import\()"\/app\//.test(html) || html.includes('base: ""')) throw new Error('build-artifact: absolute paths remain in index.html');
+// Plain directory hosts have no SPA rewrite. Emit a shell at every bundled deep link.
+const catalogue=JSON.parse(readFileSync(resolve(ROOT,'data/ceos_ard_products.json'),'utf8'));
+for(const route of ['shortlist','monitoring',...(catalogue.products??catalogue).map(p=>'products/'+encodeURIComponent(p.id))]){
+	const prefix='../'.repeat(route.split('/').length);
+	mkdirSync(resolve(OUT,route),{recursive:true});
+	writeFileSync(resolve(OUT,route,'index.html'),html.replaceAll('"./app/', '"'+prefix+'app/').replace('new URL(".", location)', 'new URL("'+prefix+'", location)'));
+}
 writeFileSync(resolve(OUT, 'index.html'), html);
 if (!existsSync(resolve(OUT, 'app'))) throw new Error('build-artifact: no app/ output');
 console.log(`Artifact build written to ${OUT}`);

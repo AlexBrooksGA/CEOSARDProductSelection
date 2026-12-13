@@ -3,6 +3,8 @@
  * See docs/STATE_CONTRACT.md. Notes, drafts, custom-profile definitions, credentials and
  * upstream responses are never encoded here.
  */
+import { collectionFor,entryStage,application } from '$lib/domain/collections';
+import { isWay, decode, encode, unanswered, isDiscoveryCode, discoveryTopic } from '$lib/domain/pilot';
 import { COVERAGE_LEVELS, CRITERION_BY_NAME } from '$lib/domain/criteria';
 import { NEUTRAL_STATE, cloneState, type ExplorerState } from '$lib/domain/explorer';
 import { ALL_FAMILIES } from '$lib/domain/filters';
@@ -54,7 +56,32 @@ const CRITERION_PARAMS: Record<string, CriterionName> = {
 };
 const CRITERION_TO_PARAM = Object.fromEntries(Object.entries(CRITERION_PARAMS).map(([param, name]) => [name, param]));
 
-export const KNOWN_PARAMS = new Set(['v', 'q', 'fam', 'scope', 'mim', 'unk', 'prov', 'sensor', 'ops', 'src', 'sl', 'cmp', 'fields', 'p', 'pu', 'gv', 'cqas', ...Object.keys(CRITERION_PARAMS)]);
+export const KNOWN_PARAMS = new Set([
+	'v',
+	'q',
+	'fam',
+	'scope',
+	'mim',
+	'unk',
+	'prov',
+	'sensor',
+	'ops',
+	'src',
+	'sl',
+	'cmp',
+	'fields',
+	'p',
+	'pu',
+	'gv',
+	'cqas',
+	'look',
+	'way',
+	'guide',
+	'study',
+	'explore',
+	'application',
+	...Object.keys(CRITERION_PARAMS)
+]);
 export const PURPOSE_KEY_PATTERN = /^[a-z0-9-]{1,40}(~[a-z0-9-]{1,40}){0,2}$/;
 
 export interface ParsedUrlState {
@@ -76,7 +103,10 @@ function cleanText(value: string, max: number, label: string, issues: string[]):
 }
 
 function parseList(params: URLSearchParams, key: string, label: string, issues: string[]): string[] {
-	const values = params.getAll(key).map((value) => value.trim()).filter(Boolean);
+	const values = params
+		.getAll(key)
+		.map((value) => value.trim())
+		.filter(Boolean);
 	const unique = [...new Set(values)];
 	if (unique.length !== values.length) issues.push(`Duplicate ${label} values were ignored.`);
 	const bounded = unique.filter((value) => value.length <= LIMITS.listItem);
@@ -90,7 +120,10 @@ function parseList(params: URLSearchParams, key: string, label: string, issues: 
 
 function parseIds(raw: string | null, label: string, issues: string[]): string[] {
 	if (!raw) return [];
-	const values = raw.split(',').map((value) => value.trim()).filter(Boolean);
+	const values = raw
+		.split(',')
+		.map((value) => value.trim())
+		.filter(Boolean);
 	const valid = values.filter((value) => PRODUCT_ID_PATTERN.test(value));
 	if (valid.length !== values.length) issues.push(`Some ${label} identifiers were not valid product IDs and were ignored.`);
 	const unique = [...new Set(valid)];
@@ -111,7 +144,7 @@ export function parseUrlState(params: URLSearchParams): ParsedUrlState {
 	if (explicit && params.get('v') !== URL_VERSION) {
 		issues.push('This link uses an unsupported format version; settings were read where possible.');
 	}
-	const unknown = [...new Set([...params.keys()].filter((key) => !KNOWN_PARAMS.has(key)))];
+	const unknown = [...new Set([...params.keys()].filter((key) => !KNOWN_PARAMS.has(key) && !/^(host|embed|artifactId|theme|utm_.*)$/.test(key)))];
 	if (unknown.length) issues.push(`Unrecognised link settings were ignored: ${unknown.join(', ')}.`);
 
 	if (params.has('q')) state.search = cleanText(params.get('q') ?? '', LIMITS.search, 'Search', issues);
@@ -160,7 +193,9 @@ export function parseUrlState(params: URLSearchParams): ParsedUrlState {
 		} else {
 			const value = parseNumber(valueText);
 			if (value === null || value < definition.min || value > definition.max || (definition.integer && !Number.isInteger(value))) {
-				issues.push(`${definition.label}: the value must be ${definition.integer ? 'a whole number ' : ''}between ${definition.min} and ${definition.max} ${definition.unit}; the criterion was ignored.`);
+				issues.push(
+					`${definition.label}: the value must be ${definition.integer ? 'a whole number ' : ''}between ${definition.min} and ${definition.max} ${definition.unit}; the criterion was ignored.`
+				);
 				continue;
 			}
 			state.criteria[name] = { mode, value };
@@ -169,7 +204,9 @@ export function parseUrlState(params: URLSearchParams): ParsedUrlState {
 
 	const shortlist = parseIds(params.get('sl'), 'shortlist', issues);
 	if (shortlist.length > SHORTLIST_MAX) {
-		issues.push(`This link lists ${shortlist.length} shortlisted products; only ${SHORTLIST_MAX} are supported. The first ${SHORTLIST_MAX} were restored — ask the sender for the copied selection summary for the rest.`);
+		issues.push(
+			`This link lists ${shortlist.length} shortlisted products; only ${SHORTLIST_MAX} are supported. The first ${SHORTLIST_MAX} were restored — ask the sender for the copied selection summary for the rest.`
+		);
 	}
 	state.shortlist = shortlist.slice(0, SHORTLIST_MAX);
 	const compare = parseIds(params.get('cmp'), 'comparison', issues);
@@ -204,13 +241,37 @@ export function parseUrlState(params: URLSearchParams): ParsedUrlState {
 			state.guidanceVersion = version && /^[0-9A-Za-z.-]{1,20}$/.test(version) ? version : null;
 		} else issues.push('The purpose in this link was not recognised and was ignored; the criteria in the link were kept.');
 	}
+	const look = params.get('look'),
+		way = params.get('way'),
+		guide = params.get('guide');
+	if (look === 'a' || look === 'b') state.look = look;
+	if (isWay(way)) state.way = way;
+	if (isWay(guide)) state.guide = guide;
+	const study = params.get('study');
+	if (study) {
+		const s = decode(study);
+		if(way==='env' && !state.purpose && isDiscoveryCode(study))state.study=study;
+else if (state.purpose && isWay(way) && way !== 'v2' && s.subject && encode(s) === study && !unanswered(way, s) && !(way==='env' && discoveryTopic(s))) state.study = study;
+		else issues.push('Study version or answers unavailable. Your filters were kept.');
+	}
+	const explore=params.get('explore')??undefined;
+	if(explore && !state.purpose && !state.study){
+		const c=collectionFor(explore);
+		if(c || entryStage(explore) || explore==='all'){
+			state.explore=explore;
+			const selected=c && application(c,params.get('application')??undefined);
+			if(selected)state.application=selected.id;
+		}else issues.push('The linked collection is unavailable. Your filters were kept.');
+	}
 	return { state, explicit, issues };
 }
 
 /** True when the URL carries anything beyond the baseline version parameter. */
 export function hasMeaningfulState(parsed: ParsedUrlState): boolean {
-	// The C-QAS level of detail is a view preference, not explorer state.
-	return queryString({ ...parsed.state, cqasDetail: NEUTRAL_STATE.cqasDetail }) !== `v=${URL_VERSION}`;
+	// Topic-only studies need their method to serialise, even without filters.
+ if(parsed.state.study)return true;
+ // The C-QAS level of detail is a view preference, not explorer state.
+	return queryString({ ...parsed.state, look: undefined, way: undefined, guide: undefined, cqasDetail: NEUTRAL_STATE.cqasDetail }) !== `v=${URL_VERSION}`;
 }
 
 function formatValue(value: number): string {
@@ -223,6 +284,14 @@ function formatValue(value: number): string {
 export function serialiseUrlState(state: ExplorerState): URLSearchParams {
 	const params = new URLSearchParams();
 	params.set('v', URL_VERSION);
+	if (state.way) params.set('way', state.way);
+	if (state.look) params.set('look', state.look);
+	if (state.guide) params.set('guide', state.guide);
+	if(state.explore && !state.purpose && !state.study){
+		params.set('explore',state.explore);
+		if(state.application)params.set('application',state.application);
+	}
+	if (state.study && (state.purpose || (state.way==='env' && isDiscoveryCode(state.study)))) params.set('study', state.study);
 	if (state.search.trim()) params.set('q', state.search);
 	if (state.family !== ALL_FAMILIES && FAMILY_TO_CODE[state.family]) params.set('fam', FAMILY_TO_CODE[state.family]!);
 	if (state.scope !== NEUTRAL_STATE.scope) params.set('scope', SCOPE_TO_CODE[state.scope]!);

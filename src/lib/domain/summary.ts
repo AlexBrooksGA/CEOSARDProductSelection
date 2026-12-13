@@ -1,7 +1,10 @@
 /**
  * "Copy selection summary": a provisional, dated decision record — not a certificate.
  */
+import { advice, decode, methods, role, label, signal } from './pilot';
+import { cases, chair, sources } from './chair';
 import { activeCriteria, describeCriterion } from './criteria';
+import {collectionFor,application,rationale} from './collections';
 import type { ExplorerState } from './explorer';
 import { accessAction, assessmentLabel, revisitFact, spatialFact } from './facts';
 import { familyLabel } from './guidance';
@@ -64,9 +67,41 @@ export function buildSelectionSummary(input: SummaryInput): string {
 	const lines: string[] = [];
 	lines.push('CEOS-ARD Product Explorer — provisional selection summary');
 	lines.push(`Snapshot: ${input.snapshot.toISOString()}`);
-	lines.push('This is a provisional decision record, not an approval or quality certificate. CEOS-ARD assessment does not establish suitability for a particular application.');
+	lines.push(
+		'This is a provisional decision record, not an approval or quality certificate. CEOS-ARD assessment does not establish suitability for a particular application.'
+	);
 	lines.push(`Link (reproduces selections and criteria, not an immutable catalogue): ${input.shareUrl}`);
 	const purpose = input.purpose;
+	const collection=collectionFor(state.explore);
+	if (collection) lines.push(
+		'', methods.env + ' · ' + collection.theme + ' · ' + collection.title + ' · ' + (application(collection, state.application)?.name ?? 'All applications'),
+		'Illustrative pilot ' + chair.version + ' · unreviewed. Compare measurement type, site coverage and processing needs.',
+		...rationale(collection, state.application), collection.check,
+		'Specifications: ' + sources['CEOS Analysis Ready Data · Specifications']
+	);
+	if (state.way==='env' && state.study && !state.purpose) {
+ const s=decode(state.study);
+ lines.push('',methods.env+' · '+label('topic',s.topic!)+' · illustrative, unreviewed '+chair.version,'Catalogue browsing only. No verified measurement recommendation for this topic. Check application suitability independently.');
+ }else if (state.way && state.way !== 'v2' && state.study && purpose) {
+		const s = decode(state.study);
+		const a = advice(state.way, s);
+		lines.push(
+			'',
+			methods[state.way] + ' · ' + cases[s.subject!].name + ' · illustrative, unreviewed ' + chair.version,
+			'Measurement: ' + label('signal', signal(s)),
+			s.task ? 'Task: ' + label('task', s.task) : 'No task specified',
+			s.output ? 'Requested output: ' + label('output', s.output) + '. No finished layer has been verified.' : 'Review processing needs before interpreting observations.',
+			'Comparison priority: ' + a.priority,
+			'Unresolved checks: ' + a.check,
+			'Next: ' + a.action,
+			'Assumption: family matches are possible inputs. Provider claims and measured evidence need independent review.'
+		);
+		for (const id of state.shortlist) {
+			const product = input.products[id];
+			if (product) lines.push(product.product_name + ' — ' + role(state.way, s, product).join(' · '));
+		}
+		for (const [name, url] of Object.entries(sources)) lines.push(name + ' ' + url);
+	} else if (purpose) lines.push('Method: Original questions · v2');
 	if (purpose) {
 		lines.push('');
 		lines.push('Purpose (your context — not a CEOS suitability assessment)');
@@ -75,7 +110,9 @@ export function buildSelectionSummary(input: SummaryInput): string {
 		if (purpose.area.trim()) lines.push(`- Scale (orders by reported coverage; no area is searched or checked): ${purpose.area.trim()}`);
 		if (purpose.userNotes?.trim()) lines.push(`- Your notes: ${purpose.userNotes.trim()}`);
 		if (purpose.period.trim()) lines.push(`- Period (your context; not checked): ${purpose.period.trim()}`);
-		lines.push(`- Guidance: ${purpose.statusLabel}; guidance version ${purpose.guidance.version}, mapping version ${purpose.guidance.mapping_version}${purpose.source === 'link' ? '; purpose from a shared link (private details are not shared)' : ''}`);
+		lines.push(
+			`- Guidance: ${purpose.statusLabel}; guidance version ${purpose.guidance.version}, mapping version ${purpose.guidance.mapping_version}${purpose.source === 'link' ? '; purpose from a shared link (private details are not shared)' : ''}`
+		);
 		if (purpose.adjusted) lines.push('- Filters were adjusted after the purpose was applied.');
 		for (const assumption of purpose.assumptions) lines.push(`- Assumption: ${assumption}`);
 		for (const note of purpose.notes) lines.push(`- Note: ${note}`);
@@ -115,10 +152,14 @@ export function buildSelectionSummary(input: SummaryInput): string {
 			const assessment = assessmentLabel(product);
 			lines.push(`* ${product.product_name} [${product.id}]${state.compare.includes(id) ? ' (compared)' : ''}`);
 			lines.push(`  Provider: ${product.provider ?? 'Not reported'} · Family: ${familyLabel(product.product_family)}`);
-			lines.push(`  Assessment: ${assessment.text}${product.ceos_ard_pfs ? ` · PFS ${product.ceos_ard_pfs}` : ''}${product.approval_date ? ` · approved ${product.approval_date}` : ''}`);
+			lines.push(
+				`  Assessment: ${assessment.text}${product.ceos_ard_pfs ? ` · PFS ${product.ceos_ard_pfs}` : ''}${product.approval_date ? ` · approved ${product.approval_date}` : ''}`
+			);
 			const spatial = spatialFact(product);
 			const revisit = revisitFact(product);
-			lines.push(`  ${spatial.label}: ${spatial.value ?? spatial.missing?.text ?? 'Not established'} · ${revisit.label}: ${revisit.value ?? revisit.missing?.text ?? 'Not established'}`);
+			lines.push(
+				`  ${spatial.label}: ${spatial.value ?? spatial.missing?.text ?? 'Not established'} · ${revisit.label}: ${revisit.value ?? revisit.missing?.text ?? 'Not established'}`
+			);
 			const links = [
 				['Access', accessAction(product).url],
 				['Documentation', product.information_url],
@@ -126,7 +167,13 @@ export function buildSelectionSummary(input: SummaryInput): string {
 				['Peer review', product.peer_review_url]
 			].filter(([, url]) => url);
 			for (const [label, url] of links) lines.push(`  ${label}: ${url}`);
-			const dates = [...new Set(Object.values(input.provenance[id] ?? {}).map((row) => row.date_checked).filter(Boolean))].sort();
+			const dates = [
+				...new Set(
+					Object.values(input.provenance[id] ?? {})
+						.map((row) => row.date_checked)
+						.filter(Boolean)
+				)
+			].sort();
 			lines.push(`  Catalogue sources last checked: ${dates.length ? dates.join(', ') : 'not recorded'} (checking date, not observation date)`);
 			const mimFacts = input.mimSummaries?.[id];
 			if (mimFacts?.missions.length) lines.push(`  Missions*: ${mimMissionYearsText(mimFacts)} · ${mimMissionStatusText(mimFacts)}`);
@@ -142,7 +189,12 @@ export function buildSelectionSummary(input: SummaryInput): string {
 			for (const check of purpose.checks) {
 				const outcome = purpose.outcome(id, check.id);
 				const status = outcome ? CHECK_OUTCOME_LABELS[outcome.outcome] : 'Open';
-				const next = product ? checkActions(check, product, purpose.guidance).filter((a) => !a.internal).map((a) => `${a.label}: ${a.url}`).join('; ') : '';
+				const next = product
+					? checkActions(check, product, purpose.guidance)
+							.filter((a) => !a.internal)
+							.map((a) => `${a.label}: ${a.url}`)
+							.join('; ')
+					: '';
 				lines.push(`  - ${check.label} — ${status}${outcome?.note ? ` (${outcome.note})` : ''}${next ? ` — next: ${next}` : ''}`);
 			}
 		}
@@ -154,7 +206,9 @@ export function buildSelectionSummary(input: SummaryInput): string {
 	if (input.mimSource && state.shortlist.some((id) => input.mimSummaries?.[id]?.missions.length)) {
 		const edition = mimEditionText(input.mimSource);
 		lines.push('');
-		lines.push(`* From the CEOS MIM database: ${input.mimSource.attribution}${edition ? `, ${edition}` : ''} (${input.mimSource.licence.name}). Declared by agencies; not part of the CEOS-ARD assessment.`);
+		lines.push(
+			`* From the CEOS MIM database: ${input.mimSource.attribution}${edition ? `, ${edition}` : ''} (${input.mimSource.licence.name}). Declared by agencies; not part of the CEOS-ARD assessment.`
+		);
 	}
 	return lines.join('\n');
 }

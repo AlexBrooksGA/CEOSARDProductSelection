@@ -7,7 +7,7 @@ test.use({ launchOptions: process.env.PW_CHROMIUM_PATH ? { executablePath: proce
 test('with a fine pointer the purpose scene is drawn in WebGL and moves with the cursor', async ({ page }) => {
 	test.slow();
 	await page.setViewportSize({ width: 1280, height: 800 });
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	const hasWebGL = await page.evaluate(() => Boolean(document.createElement('canvas').getContext('webgl')));
 	test.skip(!hasWebGL, 'This browser has no WebGL; the still image is used instead.');
 	const canvas = page.locator('.backdrop canvas.visible');

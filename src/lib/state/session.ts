@@ -92,6 +92,8 @@ export interface SessionData {
 	disclosure: Record<string, boolean>;
 	/** Last explicit public query string, restored when a page is opened without one. */
 	lastQuery: string;
+	pilotDraft: string;
+	draftLimits: string;
 	/** Custom profile last applied (custom profiles are never shared in links). */
 	appliedCustomProfileId: string | null;
 	profileDraft: ProfileDraft | null;
@@ -110,6 +112,8 @@ export function emptySession(): SessionData {
 		investigationNote: '',
 		disclosure: {},
 		lastQuery: '',
+		pilotDraft: '',
+		draftLimits: '',
 		appliedCustomProfileId: null,
 		profileDraft: null,
 		theme: null,
@@ -163,6 +167,8 @@ export function validateSession(raw: unknown): { data: SessionData; issues: stri
 			if (typeof value === 'boolean' && key.length <= 100) data.disclosure[key] = value;
 		}
 	}
+	data.draftLimits = text(record.draftLimits,500);
+	data.pilotDraft = text(record.pilotDraft, 250);
 	data.lastQuery = text(record.lastQuery, 16_000);
 	data.appliedCustomProfileId = typeof record.appliedCustomProfileId === 'string' && data.customProfiles.some((p) => p.id === record.appliedCustomProfileId) ? record.appliedCustomProfileId : null;
 	if (record.profileDraft && typeof record.profileDraft === 'object') {

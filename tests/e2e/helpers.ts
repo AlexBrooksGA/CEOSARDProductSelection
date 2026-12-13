@@ -11,7 +11,7 @@ export async function open(page: Page, path = '/'): Promise<void> {
  */
 export async function browse(page: Page, path = '/'): Promise<void> {
 	await open(page, path);
-	const skip = page.getByRole('button', { name: 'Skip to catalogue' });
+	const skip = page.getByRole('button', { name: /Skip to catalogue|Browse all products/ });
 	if (await skip.isVisible()) await skip.click();
 	await expect(page.getByLabel('Search product and mission names')).toBeVisible();
 }
@@ -37,6 +37,8 @@ export async function settle(page: Page): Promise<void> {
  */
 export async function useTheme(target: Page | BrowserContext, theme: 'light' | 'dark'): Promise<void> {
 	await target.addInitScript((value) => {
-		document.documentElement.dataset.theme = value;
+		// Initial scripts also run in empty accessibility-test frames.
+		if (document.documentElement) document.documentElement.dataset.theme = value;
+		else document.addEventListener('DOMContentLoaded', () => document.documentElement.dataset.theme = value, { once: true });
 	}, theme);
 }

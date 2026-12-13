@@ -49,7 +49,7 @@ async function axe(page: Page) {
 }
 
 test('a fresh visit shows the purpose entry; the preview is live but changes nothing until applied', async ({ page }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await expect(journeyHeading(page)).toBeVisible();
 	await expect(page.getByText('Illustrative imagery')).toBeVisible();
 	await expect(find(page)).toHaveCount(0);
@@ -77,7 +77,7 @@ test('a fresh visit shows the purpose entry; the preview is live but changes not
 });
 
 test('the theme menu ties each theme to its CEOS home and shortens what you can ask for', async ({ page }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await choice(page, THEME).click();
 	const themes = page.getByRole('listbox', { name: THEME });
 	await expect(themes.getByRole('option', { name: /agriculture and food security CEOS Work Plan 4\.2 · GEOGLAM/ })).toBeVisible();
@@ -89,7 +89,7 @@ test('the theme menu ties each theme to its CEOS home and shortens what you can 
 });
 
 test('Skip to catalogue gives the neutral catalogue and is remembered for the session', async ({ page }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await choose(page, THEME, 'cities and infrastructure');
 	await page.getByRole('button', { name: 'Skip to catalogue' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Find CEOS-ARD data products' })).toBeVisible();
@@ -109,7 +109,7 @@ test('meaningful links bypass the entry; a bare version-only link does not', asy
 	await expect(journeyHeading(page)).toHaveCount(0);
 	await expect(page.getByLabel('Measurement family')).toHaveValue('Surface Reflectance');
 	const fresh = await page.context().browser()!.newPage();
-	await open(fresh, '/?v=1');
+	await open(fresh, '/?v=1&way=v2');
 	await expect(journeyHeading(fresh)).toBeVisible();
 	await fresh.close();
 	// Deep links to other pages never show the entry.
@@ -118,7 +118,7 @@ test('meaningful links bypass the entry; a bare version-only link does not', asy
 });
 
 test('applies exactly once, lands on the purpose summary, keeps private text out of the URL, and undoes', async ({ page }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await describeWetlandPurpose(page, 'Okavango Delta');
 	await find(page).click();
 	await expect(page.getByRole('heading', { name: 'Your purpose' })).toBeFocused();
@@ -161,7 +161,7 @@ test('applies exactly once, lands on the purpose summary, keeps private text out
 });
 
 test('a shared purpose link carries only the public purpose; private details stay behind', async ({ page, browser }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await describeWetlandPurpose(page, 'Okavango Delta');
 	await find(page).click();
 	await expect(page).toHaveURL(/pu=/);
@@ -179,7 +179,7 @@ test('a shared purpose link carries only the public purpose; private details sta
 
 test('purpose checks follow into details, comparison and the copied summary; changing purpose flags rationale', async ({ page, context }) => {
 	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await describeWetlandPurpose(page, 'Okavango Delta');
 	await find(page).click();
 	await page.getByRole('button', { name: 'Add to shortlist ALOS-2 PALSAR-2 25m ScanSAR NRB' }).click();
@@ -226,7 +226,7 @@ test('purpose checks follow into details, comparison and the copied summary; cha
 });
 
 test('custom and not-sure routes give general guidance without inventing filters', async ({ page }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await choose(page, THEME, 'something else');
 	await page.getByLabel('Describe your topic').fill('estimate reservoir storage');
 	await choose(page, NEED, 'not sure');
@@ -242,7 +242,7 @@ test('custom and not-sure routes give general guidance without inventing filters
 });
 
 test('a need with no assessed products shows the gap instead of hiding it', async ({ page }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await choose(page, THEME, 'coasts and oceans');
 	await choose(page, NEED, 'water colour and quality');
 	await expect(page.getByText(/No CEOS-ARD assessed Aquatic Reflectance products are in this catalogue yet/).first()).toBeVisible();
@@ -266,7 +266,7 @@ test('imagery failure falls back to the gradient; the journey still works', asyn
 	const errors: string[] = [];
 	page.on('pageerror', (error) => errors.push(error.message));
 	await page.route('**/images/purpose-journey/*', (route) => route.abort());
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await describeWetlandPurpose(page);
 	await expect(page.locator('.backdrop img')).toHaveCount(0);
 	await expect(page.locator('.backdrop canvas.visible')).toHaveCount(0);
@@ -279,7 +279,7 @@ test('imagery failure falls back to the gradient; the journey still works', asyn
 
 test('reduced motion shows still imagery that swaps without animation', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await choose(page, THEME, 'cities and infrastructure');
 	await choose(page, NEED, 'surface temperature and heat');
 	await expect(page.locator('.backdrop img')).toHaveAttribute('src', /thermal-1920\.webp/);
@@ -301,7 +301,7 @@ test('works in memory when session storage is unavailable', async ({ page }) => 
 			}
 		});
 	});
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await expect(journeyHeading(page)).toBeVisible();
 	await describeWetlandPurpose(page);
 	await find(page).click();
@@ -314,7 +314,7 @@ for (const theme of ['light', 'dark'] as const) {
 		test.slow();
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await useTheme(page, theme);
-		await open(page);
+		await open(page, '/?v=1&way=v2');
 		await page.screenshot({ path: `test-results/screens/journey-empty-${theme}.png` });
 		await describeWetlandPurpose(page, 'Okavango Delta');
 		await page.getByRole('button', { name: 'Illustrative imagery' }).click();
@@ -337,7 +337,7 @@ test('narrow screens stack the steps with visible labels and no horizontal scrol
 		const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
 		await useTheme(context, theme);
 		const page = await context.newPage();
-		await open(page);
+		await open(page, '/?v=1&way=v2');
 		await expect(page.getByText(THEME)).toBeVisible();
 		await describeWetlandPurpose(page);
 		await expect(page.getByText(DETAIL)).toBeVisible();
@@ -354,7 +354,7 @@ test('narrow screens stack the steps with visible labels and no horizontal scrol
 });
 
 test('scale and period are quick choices with private, readable wording', async ({ page }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await choose(page, THEME, 'cities and infrastructure');
 	await choose(page, NEED, 'ground movement and structure');
 	await choice(page, WHERE).click();
@@ -375,7 +375,7 @@ test('scale and period are quick choices with private, readable wording', async 
 });
 
 test('choices work from the keyboard: arrows, type-ahead, Enter and Escape', async ({ page }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	const theme = choice(page, THEME);
 	await theme.focus();
 	await page.keyboard.press('Enter');
@@ -398,7 +398,7 @@ test('choices work from the keyboard: arrows, type-ahead, Enter and Escape', asy
 });
 
 test('"Show technical detail" sets which details open by default, never the filters', async ({ page }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await page.getByLabel('Show technical detail').check();
 	await choose(page, THEME, 'agriculture and food security');
 	await choose(page, NEED, 'vegetation and crop condition');
@@ -421,7 +421,7 @@ test('"Show technical detail" sets which details open by default, never the filt
 });
 
 test('the steps appear in turn; place and time can be skipped and the button appears once a need is chosen', async ({ page }) => {
-	await open(page);
+	await open(page, '/?v=1&way=v2');
 	await expect(choice(page, THEME)).toBeVisible();
 	for (const later of [NEED, WHERE, DETAIL]) await expect(choice(page, later)).toHaveCount(0);
 	await expect(find(page)).toHaveCount(0);

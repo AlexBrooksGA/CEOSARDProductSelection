@@ -8,6 +8,7 @@
 	import type { CriterionMode } from '$lib/domain/types';
 	import { app } from '$lib/state/app.svelte';
 	import ExternalLink from '../ExternalLink.svelte';
+	import Ways from './Ways.svelte';
 	import Choice from './Choice.svelte';
 	import PurposeBackdrop from './PurposeBackdrop.svelte';
 
@@ -108,6 +109,7 @@
 <section class="journey" aria-labelledby="journey-title">
 	<PurposeBackdrop family={store.visual.family} detail={store.visual.detail} />
 	<form class="journey-inner frame" onsubmit={apply}>
+		<Ways />
 		<!-- Disabled default button: pressing Enter in a field never submits (implicit submission is blocked). -->
 		<button type="submit" disabled hidden aria-hidden="true" tabindex="-1"></button>
 

@@ -1,10 +1,10 @@
 <script lang="ts">
  import type { ReportV3 } from '$lib/domain/cqas-v3';
- let { reports }: {reports: ReportV3[]} = $props();
+ let { reports, monitoringHref='/monitoring' }: {reports: ReportV3[]; monitoringHref?: string} = $props();
 </script>
 <section id="cqas" tabindex="-1" aria-label="C-QAS pipeline evidence">
  <h2>C-QAS pipeline evidence</h2>
- <p><a href="/monitoring">View monitoring evidence and service alerts</a></p>
+ <p><a href={monitoringHref}>View monitoring evidence and service alerts</a></p>
  <p>Provisional pipeline output · proposed report format</p>
  {#each reports as report (report.record.product_version)}
   <article>

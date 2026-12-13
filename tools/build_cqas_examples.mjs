@@ -680,7 +680,7 @@ for (const product of catalogue) {
 	const report = build(product.id, PRODUCTS[product.id], product);
 	const file = resolve(ROOT, `data/cqas/${product.id}.json`);
 	const text = `${JSON.stringify(report, null, '\t')}\n`;
-	const before = existsSync(file) ? readFileSync(file, 'utf8') : null;
+	const before = existsSync(file) ? readFileSync(file, 'utf8').replaceAll('\r\n', '\n') : null;
 	if (before === text) continue;
 	changed += 1;
 	if (CHECK) console.error(`data/cqas/${product.id}.json is out of date.`);

@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { app } from '$lib/state/app.svelte';
 	import GlossaryDialog from './GlossaryDialog.svelte';
 
 	const store = app();
 	let glossaryOpen = $state(false);
-	let path = $derived(page.url.pathname);
+	let path = $derived(page.url.pathname.slice(import.meta.env.SSR ? 0 : base.length) || '/');
 	let dark = $state(false);
 	onMount(() => {
 		// Light is the default whatever the device setting; dark only when chosen.
@@ -37,7 +38,9 @@
 		</nav>
 		<div class="utilities">
 			<button type="button" class="button small plain" onclick={() => (glossaryOpen = true)}>Glossary</button>
-			<button type="button" class="button small" aria-pressed={dark} onclick={toggleTheme}><span aria-hidden="true">◐</span> Dark theme</button>
+			<button type="button" class="button small" aria-pressed={dark} onclick={toggleTheme}>
+				<span aria-hidden="true">◐</span><span class="theme-label">Dark theme</span>
+			</button>
 		</div>
 	</div>
 </header>
@@ -117,10 +120,80 @@
 	}
 	@media (max-width: 767px) {
 		.site-header {
-			position: static;
+			position: relative;
+		}
+		.header-inner {
+			justify-content: space-between;
+			gap: 0;
+		}
+		.prototype {
+			display: none;
+		}
+		.brand {
+			font-size: 15px;
+			min-height: 40px;
+		}
+		.theme-label {
+			position: absolute;
+			clip-path: inset(100%);
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+		}
+		.utilities > :global(button:last-child) {
+			position: absolute;
+			top: -41px;
+			right: 0;
+			min-width: 44px;
+			font-size: 18px;
+		}
+		nav {
+			width: 100%;
+			order: 2;
+		}
+		.utilities {
+			position: absolute;
+			right: 16px;
+			top: 46px;
+		}
+		nav a {
+			min-height: 44px;
+		}
+		nav a[href*='shortlist'] {
+			font-size: 0;
+			gap: 0;
+		}
+		nav a[href*='shortlist']::before {
+			content: 'Shortlist';
+			font-size: 13px;
+			margin-right: 4px;
+		}
+		nav a[href*='shortlist'] .count {
+			font-size: 12px;
+		}
+		@media (max-width: 365px) {
+			nav ul {
+				gap: 5px;
+			}
+			nav a {
+				font-size: 12px;
+			}
+			.utilities {
+				right: 6px;
+			}
+		}
+		nav ul {
+			gap: 10px;
+			font-size: 13px;
+		}
+		.utilities > :global(button) {
+			padding-inline: 5px;
+			font-size: 12px;
+			min-height: 44px;
 		}
 		.utilities {
 			margin-left: 0;
+			gap: 0;
 		}
 	}
 </style>

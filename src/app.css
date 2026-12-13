@@ -217,6 +217,11 @@ textarea {
 	margin-inline: auto;
 }
 
+/* Keep the header aligned with the wider pilot without widening the catalogue. */
+body:has(main > .opening) {
+	--content-max: clamp(1200px, 80vw, 1800px);
+}
+
 .page {
 	padding-block: var(--space-4) var(--space-6);
 	display: grid;
