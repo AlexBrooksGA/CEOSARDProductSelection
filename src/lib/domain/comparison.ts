@@ -6,12 +6,12 @@
 import { activeCriteria } from './criteria';
 import {
 	accessAction,
+	conciseBasis,
 	assessmentLabel,
-	bitDepthFact,
+	radiometricBitDepthFact,
 	coverageFact,
 	instrumentResolutionFact,
 	listFact,
-	localAvailabilityFact,
 	observationPeriodFact,
 	outputEncodingFact,
 	qualityEvidence,
@@ -19,7 +19,6 @@ import {
 	sourceLabel,
 	spatialFact,
 	textFact,
-	updateFrequencyFact,
 	withMimFill,
 	type Fact
 } from './facts';
@@ -73,13 +72,13 @@ function factCell(fact: Fact): ComparisonCell {
 	return {
 		text: fact.value,
 		missingText: fact.missing?.text,
-		detail: [fact.basis, fact.note].filter(Boolean).join(' · ') || null,
+		detail: [conciseBasis(fact), fact.note].filter(Boolean).join(' · ') || null,
 		...(fact.mim ? { mim: true } : {})
 	};
 }
 
 function row(id: string, label: string, cells: ComparisonCell[], help?: string): ComparisonRow {
-	const comparable = cells.map((cell) => `${cell.text ?? cell.missingText ?? ''}|${cell.state ?? ''}`);
+	const comparable = cells.map((cell) => `${cell.text ?? cell.missingText ?? ''}|${cell.state ?? ''}|${cell.lines?.join('|') ?? ''}`);
 	return { id, label, help, cells, differs: new Set(comparable).size > 1 };
 }
 
@@ -101,6 +100,13 @@ export interface ComparisonCqas {
 }
 
 export const CQAS_ROW_HELP = 'Proposed. Checks on example scenes at cal/val sites, separate from the CEOS-ARD assessment; values from different sites, sensors or PFS versions are not directly comparable.';
+
+export function instrumentClass(p: Product, summary?: MimSummary | null): Fact {
+	const type = mimInstrumentTypeFill(summary);
+	const value = p.sensor_or_instrument_type;
+	return type ? { label: 'Instrument classification', value: type.value, mim: true }
+		: { label: 'Instrument classification', value: value === p.instruments.join(', ') ? null : value };
+}
 
 export function buildComparison(
 	products: Product[],
@@ -172,15 +178,13 @@ export function buildComparison(
 	groups.push({
 		id: 'spatial-temporal',
 		title: 'Spatial and temporal characteristics',
-		description: 'Each temporal concept has its own row. Revisit does not establish continuity, delivery or local availability.',
+		description: 'Revisit describes observation opportunities. Check the provider archive for imagery at your location and dates.',
 		optional: false,
 		rows: [
-			row('spatial', 'Product spatial resolution', products.map((p) => factCell(spatialFact(p, prov(p)))), 'Product grid or resolution. An instrument value is shown only as a labelled display fallback.'),
+			row('spatial', 'Spatial resolution', products.map((p) => factCell(spatialFact(p, prov(p)))), 'Product grid or resolution. An instrument value is shown only as a labelled display fallback.'),
 			row('revisit', 'Nominal revisit', products.map((p) => factCell(revisitFact(p, prov(p)))), 'An observation opportunity, not guaranteed usable imagery.'),
-			row('update', 'Product update frequency', products.map((p) => factCell(updateFrequencyFact(p, prov(p))))),
-			row('record-period', 'Observation record period', products.map(() => factCell(observationPeriodFact()))),
+			row('record-period', 'Observation record period', products.map((p) => factCell(observationPeriodFact(p, mim(p))))),
 			row('coverage', 'Reported coverage', products.map((p) => factCell(coverageFact(p, prov(p)))), 'Broad reported scope; not proof of coverage at a particular place.'),
-			row('local', 'Local availability', products.map(() => factCell(localAvailabilityFact())))
 		]
 	});
 
@@ -191,9 +195,9 @@ export function buildComparison(
 		optional: false,
 		rows: [
 			row('status', 'Assessment status', products.map((p) => ({ text: assessmentLabel(p).text, detail: p.ceos_ard_status !== assessmentLabel(p).text && !(p.ceos_ard_verified && p.ceos_ard_status === 'CEOS-ARD') ? `Recorded status: ${p.ceos_ard_status}` : null }))),
-			row('pfs', 'PFS and version', products.map((p) => factCell(textFact(p, 'PFS', 'ceos_ard_pfs', prov(p))))),
+			row('pfs', 'PFS and version', products.map((p) => mim(p)?.specVersion ? { text: [p.pfs_type, mim(p)?.specVersion].filter(Boolean).join(' '), mim: true } : factCell(textFact(p, 'PFS', 'ceos_ard_pfs', prov(p))))),
 			row('level', 'Assessment level', products.map((p) => factCell(textFact(p, 'Level', 'ceos_ard_assessment_level', prov(p))))),
-			row('approval', 'Approval date', products.map((p) => factCell(textFact(p, 'Approval date', 'approval_date', prov(p))))),
+			row('approval', 'Approval date', products.map((p) => mim(p)?.approvalDate ? { text: mim(p)!.approvalDate!, mim: true } : factCell(textFact(p, 'Approval date', 'approval_date', prov(p))))),
 			row(
 				'evidence',
 				'Assessment evidence',
@@ -256,13 +260,15 @@ export function buildComparison(
 		description: 'External provider portals perform the next area, period and access checks. This explorer does not download or validate imagery.',
 		optional: false,
 		rows: [
+			row('measurement', 'Measurement and quality layers', products.map((p) => factCell(textFact(p, '', 'measurement_detail', prov(p))))),
+			row('conditions', 'How to obtain data', products.map((p) => factCell(textFact(p, '', 'access_conditions', prov(p))))),
 			row('format', 'Data format', products.map((p) => factCell(withMimFill(textFact(p, 'Data format', 'data_format', prov(p)), mimFormatFill(mim(p)))))),
 			row(
 				'access',
 				'Access',
 				products.map((p) => {
 					const action = accessAction(p);
-					return { text: action.fallback ? action.explanation : 'Sourced access link', link: action.url ? { label: action.label, url: action.url } : null };
+					return { text: action.fallback ? action.explanation : p.access_conditions || 'Check provider terms', link: action.url ? { label: action.label, url: action.url } : null };
 				})
 			)
 		]
@@ -279,7 +285,7 @@ export function buildComparison(
 				row('dem', 'Elevation model', products.map((p) => factCell(textFact(p, '', 'elevation_model', prov(p))))),
 				row('crs', 'Coordinate reference system', products.map((p) => factCell(textFact(p, '', 'coordinate_system', prov(p))))),
 				row('encoding', 'Output encoding', products.map((p) => factCell(outputEncodingFact(p, prov(p))))),
-				row('bits', 'Radiometric bit depth', products.map((p) => factCell(bitDepthFact(p, prov(p))))),
+				row('bits', 'Radiometric bit depth', products.map((p) => factCell(radiometricBitDepthFact(p, prov(p))))),
 				row('swath', 'Swath width', products.map((p) => factCell(withMimFill(textFact(p, '', 'swath_width', prov(p)), mimSwathFill(mim(p)))))),
 				row('operational', 'Operational status', products.map((p) => factCell(textFact(p, '', 'operational_status', prov(p)))))
 			]
@@ -294,10 +300,13 @@ export function buildComparison(
 			rows: [
 				row('missions', 'Missions', products.map((p) => factCell(listFact(p, '', 'missions')))),
 				row('instruments', 'Instruments', products.map((p) => factCell(listFact(p, '', 'instruments')))),
-				row('sensor', 'Sensor or instrument type', products.map((p) => factCell(withMimFill(textFact(p, '', 'sensor_or_instrument_type', prov(p)), mimInstrumentTypeFill(mim(p)))))),
-				row('instrument-resolution', 'Finest instrument resolution (display only)', products.map((p) => factCell(withMimFill(instrumentResolutionFact(p), mimInstrumentResolutionFill(mim(p)))))),
+				row('sensor', 'Sensor or instrument type', products.map((p) => factCell(instrumentClass(p, mim(p))))),
+				row('instrument-resolution', 'Finest instrument resolution', products.map((p) => factCell(withMimFill(instrumentResolutionFact(p), mimInstrumentResolutionFill(mim(p)))))),
 				...(products.some((p) => mim(p))
 					? [
+							row('orbit', 'Orbit and altitude', products.map((p) => ({ text: mim(p)?.orbit ?? null, mim: Boolean(mim(p)?.orbit) }))),
+							row('orbit-repeat', 'Orbit repeat (mission)', products.map((p) => ({ text: mim(p)?.repeat ?? null, mim: Boolean(mim(p)?.repeat) }))),
+							row('wavebands', 'Instrument wavebands', products.map((p) => ({ text: mim(p)?.spectrum ?? null, mim: Boolean(mim(p)?.spectrum) }))),
 							row('mission-status', 'Mission status', products.map((p) => ({ text: mimMissionStatusText(mim(p)), missingText: mimMissingText(p), mim: Boolean(mim(p)?.missions.length) }))),
 							row('mission-years', 'Mission years (launch–end of life)', products.map((p) => ({ text: mimMissionYearsText(mim(p)), missingText: mimMissingText(p), detail: mim(p)?.missions.length ? 'End year is planned or actual end of life' : null, mim: Boolean(mim(p)?.missions.length) })))
 						]

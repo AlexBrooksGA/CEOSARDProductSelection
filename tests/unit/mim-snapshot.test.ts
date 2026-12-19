@@ -128,6 +128,37 @@ describe('MIM values in facts, comparison and the copied summary', async () => {
 		expect(mimInstrumentTypeFill(summaries['alos2-palsar2-25m-scansar-nrb'])!.value).toMatch(/radar/i);
 	});
 
+	it('shows archive dates first and uses only historical mission dates as context', () => {
+		const rows = buildComparison(ids.map((id) => byId[id]), {}, [], {}, null, null, summaries)
+			.flatMap((group) => group.rows);
+		for (const key of ['spatial', 'revisit', 'record-period']) {
+			const cells = rows.find((row) => row.id === key)!.cells;
+			expect(cells).toHaveLength(28);
+			expect(cells.every((cell) => Boolean(cell.text))).toBe(true);
+		}
+		const period = (id: string) => rows.find((row) => row.id === 'record-period')!.cells[ids.indexOf(id)]!;
+		expect(period('opera-rtc-sentinel1').text).toContain('14 April 2016');
+		expect(period('opera-rtc-sentinel1').mim).toBeUndefined();
+		expect(period('ga-sentinel1-nrb').mim).toBe(true);
+		expect(period('ga-sentinel1-nrb').text).toContain('2014');
+		expect(period('ga-sentinel1-nrb').text).not.toContain('2035');
+		expect(period('radarsat1-nrb').text).toContain('1995–2013');
+		expect(byId['theos1-sr'].spatial_resolution_m).toBeNull();
+		expect(byId['aircas-l8-sr'].spatial_resolution_display).toContain('30 m');
+		expect(byId['aircas-l8-st'].spatial_resolution_display).toContain('100 m');
+	});
+
+	it('keeps storage out of radiometric depth for every storage-only record', () => {
+		const storageOnly = ids.map(id => byId[id]).filter(p => p.output_storage_bit_depth && p.radiometric_bit_depth === null);
+		expect(storageOnly.length).toBeGreaterThan(0);
+		for (const product of storageOnly) {
+			const rows = buildComparison([product], {}, ['technical']).flatMap(group => group.rows);
+			expect(rows.find(r => r.id === 'encoding')?.cells[0]?.text).toBeTruthy();
+			expect(rows.find(r => r.id === 'bits')?.cells[0]?.text).toBeNull();
+			expect(rows.find(r => r.id === 'bits')?.cells[0]?.detail).toBeFalsy();
+		}
+	});
+
 	it('summarises mission status and years', () => {
 		expect(mimMissionYearsText(summaries['landsat-c2-sr'])).toMatch(/^Landsat 4 1982–\d{4} · Landsat 5 1984–/);
 		expect(mimMissionStatusText(summaries['synspective-strix-nrb'])).toMatch(/Mission complete \(all 2 missions\)/);
@@ -143,7 +174,11 @@ describe('MIM values in facts, comparison and the copied summary', async () => {
 		expect(rows(without)['mission-status']).toBeUndefined();
 		expect(rows(withMim).swath.cells[0].mim).toBeUndefined();
 		expect(rows(withMim).swath.cells[1].mim).toBe(true);
-		for (const id of ['spatial', 'revisit', 'coverage', 'status', 'pfs']) expect(rows(withMim)[id]).toEqual(rows(without)[id]);
+		for (const id of ['pfs', 'approval']) {
+			expect(rows(withMim)[id].cells.map((cell: any) => cell.text)).toEqual(rows(without)[id].cells.map((cell: any) => cell.text));
+			expect(rows(withMim)[id].cells.every((cell: any) => cell.mim)).toBe(true);
+		}
+		for (const id of ['spatial', 'revisit', 'coverage', 'status']) expect(rows(withMim)[id]).toEqual(rows(without)[id]);
 	});
 
 	it('lists missions with an asterisk and a source footnote in the copied summary', () => {

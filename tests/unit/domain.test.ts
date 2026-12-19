@@ -37,7 +37,7 @@ describe('neutral browse state and presentation layer', () => {
 	it('opens with all families, assessed scope, no criteria and no launch-year cut-off', () => {
 		const result = run(state());
 		expect(result.mode).toBe('browse');
-		expect(result.counts.total).toBe(26);
+		expect(result.counts.total).toBe(28);
 		expect(result.sections).toHaveLength(1);
 		expect(result.sections[0]!.title).toBe('Browse products');
 		const names = result.sections[0]!.items.map((i) => i.result.product.product_name.toLowerCase());
@@ -48,7 +48,7 @@ describe('neutral browse state and presentation layer', () => {
 		const result = run(state({ criteria: { spatial_resolution_m: { mode: 'preferred', value: 30 } } }));
 		expect(result.mode).toBe('preferences');
 		expect(result.sections[0]!.description).toContain('not a quality or suitability ranking');
-		expect(result.sections[0]!.items.slice(0, 21).every((i) => i.result.group === 'Closer profile matches')).toBe(true);
+		expect(result.sections[0]!.items.slice(0, 19).every((i) => i.result.group === 'Closer profile matches')).toBe(true);
 	});
 
 	it('separates reported required mismatch from insufficient evidence, counting mixed records once in original order', () => {
@@ -70,7 +70,7 @@ describe('neutral browse state and presentation layer', () => {
 	});
 
 	it('the hide-unreported option no longer hides every curated record (launch-year clause removed)', () => {
-		expect(run(state({ hideUnknown: true })).counts.total).toBe(26);
+		expect(run(state({ hideUnknown: true })).counts.total).toBe(28);
 		expect(run(state({ hideUnknown: true, criteria: { revisit_days: { mode: 'preferred', value: 16 } } })).counts.total).toBe(catalogue.filter((p) => p.revisit_days !== null).length);
 	});
 
@@ -166,8 +166,9 @@ describe('Landsat C2 SR / Sentinel-2 L2A comparison example', () => {
 		expect(rowsById.pfs!.cells.map((c) => c.text)).toEqual(['Surface Reflectance v5.0', byId['sentinel2-level2a']!.ceos_ard_pfs]);
 		expect(rowsById.approval!.cells.map((c) => c.text)).toEqual(['2021-06-04', byId['sentinel2-level2a']!.approval_date]);
 		expect(rowsById.evidence!.cells.every((c) => c.links!.length === 2)).toBe(true);
-		for (const id of ['revisit', 'update', 'record-period', 'local']) expect(rowsById[id]).toBeDefined();
-		expect(rowsById['record-period']!.cells[0]!.missingText).toContain('Not established');
+		for (const id of ['update', 'local']) expect(rowsById[id]).toBeUndefined();
+		for (const id of ['revisit', 'record-period']) expect(rowsById[id]).toBeDefined();
+		expect(rowsById['record-period']!.cells[0]!.text).toContain('1982');
 		expect(rowsById['criterion-revisit_days']!.cells.map((c) => c.state)).toEqual(['outside', 'met']);
 		expect(rowsById.geometric!.cells[0]!.missingText).toContain('Not found in the sources checked');
 		expect(rowsById.access!.cells.every((c) => c.link?.url)).toBe(true);
@@ -217,5 +218,24 @@ describe('research log', () => {
 		const result = buildProvenanceIndex(`${header}\na,A,f,1,s,u,t,e,c,n,d\na,A,f,2,s,u,t,e,c,n,d\na,A,f,3,s,u,t,e,c,n,d\n`);
 		expect(result.index.a?.f).toBeUndefined();
 		expect(result.rowCount).toBe(0);
+	});
+});
+
+describe('assessed product evidence', () => {
+	it('sources measurement guidance for every curated record', () => {
+		for (const p of catalogue) {
+			const row = provenance.index[p.id]!.measurement_detail!;
+			expect(row.recorded_value).toBe(p.measurement_detail);
+			expect(row.source_url).toMatch(/^https:\/\//);
+		}
+	});
+
+	it('keeps instrument values and single-scene examples out of product grids', () => {
+		for (const id of ['theos1-sr', 'radarsat1-nrb', 'aircas-l8-sr', 'aircas-l8-st']) {
+			expect(byId[id]!.spatial_resolution_m).toBeNull();
+			expect(byId[id]!.spatial_resolution_options_m).toEqual([]);
+		}
+		expect(byId['risat1a-eos04-nrb']!.spatial_resolution_options_m).toEqual([18, 36]);
+		expect(byId['risat1a-eos04-nrb']!.spatial_resolution_m).toBeNull();
 	});
 });

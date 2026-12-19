@@ -175,6 +175,9 @@ export function buildSelectionSummary(input: SummaryInput): string {
 				)
 			].sort();
 			lines.push(`  Catalogue sources last checked: ${dates.length ? dates.join(', ') : 'not recorded'} (checking date, not observation date)`);
+			if (product.measurement_detail) lines.push('  Measurement: ' + product.measurement_detail);
+			if (product.archive_period) lines.push('  Record period: ' + product.archive_period);
+			if (product.access_conditions) lines.push('  Access conditions: ' + product.access_conditions);
 			const mimFacts = input.mimSummaries?.[id];
 			if (mimFacts?.missions.length) lines.push(`  Missions*: ${mimMissionYearsText(mimFacts)} · ${mimMissionStatusText(mimFacts)}`);
 			const cqas = input.cqasSummaries?.[id];

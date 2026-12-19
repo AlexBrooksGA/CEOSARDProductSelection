@@ -1,11 +1,11 @@
 {
   "agencies": {
     "AIR-CAS": {
-      "asset_url": "https://english.aircas.ac.cn/images/kty_logo.png",
-      "file": "aircas.png",
+      "asset_url": "https://api.cas.cn/favicon/air.ico",
+      "file": "aircas.ico",
       "homepage": "https://english.aircas.ac.cn/",
-      "mime_type": "image/png",
-      "source_kind": "page logo"
+      "mime_type": "image/x-icon",
+      "source_kind": "curated official asset"
     },
     "CSIRO": {
       "asset_url": "https://www.csiro.au/-/media/Web-team/Images/CSIRO_Logo/logo.png?h=85&iar=0&mh=85&mw=85&w=85&hash=7274FF1C07A84A176DA08265D18B87E5",
@@ -15,12 +15,11 @@
       "source_kind": "page logo"
     },
     "Catalyst/PCI": {
-      "asset_url": "https://catalyst.earth/wp-content/uploads/2023/08/LOGO.svg",
-      "display_treatment": "monochrome-dark",
-      "file": "catalyst.svg",
+      "asset_url": "https://catalyst.earth/wp-content/uploads/2023/08/cropped-512X512-Site-Icon-180x180.png",
+      "file": "catalyst.png",
       "homepage": "https://catalyst.earth/",
-      "mime_type": "image/svg+xml",
-      "source_kind": "page logo"
+      "mime_type": "image/png",
+      "source_kind": "curated official asset"
     },
     "Constellr": {
       "asset_url": "https://cdn.prod.website-files.com/694266bf80292257d6fd8603/696fc0050e82fe9748d6d534_constellr_webclip.png",
@@ -51,6 +50,13 @@
       "mime_type": "image/png",
       "source_kind": "page logo"
     },
+    "GISTDA": {
+      "asset_url": "https://storage.googleapis.com/gistda-website-storage/statics/2026/06/gistda-logo-png-scaled.png",
+      "file": "gistda.png",
+      "homepage": "https://www.gistda.or.th/",
+      "mime_type": "image/png",
+      "source_kind": "curated official asset"
+    },
     "Geoscience Australia": {
       "asset_url": "https://www.ga.gov.au/designs/images/geoscience_inline_Black.svg",
       "file": "geoscience-australia.svg",
@@ -80,6 +86,13 @@
       "source_kind": "curated official asset"
     },
     "NRCan": {
+      "asset_url": "https://natural-resources.canada.ca/libraries/theme-gcweb/assets/sig-blk-en.svg",
+      "file": "nrcan.svg",
+      "homepage": "https://natural-resources.canada.ca/",
+      "mime_type": "image/svg+xml",
+      "source_kind": "page logo"
+    },
+    "NRCan/CSA": {
       "asset_url": "https://natural-resources.canada.ca/libraries/theme-gcweb/assets/sig-blk-en.svg",
       "file": "nrcan.svg",
       "homepage": "https://natural-resources.canada.ca/",

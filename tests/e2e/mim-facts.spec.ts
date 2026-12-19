@@ -71,34 +71,40 @@ test('missions still operating show a planned end of life, ended missions show t
 	await expect(l5.getByText('End of life', { exact: true })).toBeVisible();
 });
 
-test('the agency mark flips to the newest mission with real artwork on hover, focus and tap', async ({ page }) => {
+test('provider branding flips to a credited satellite on hover and keyboard activation', async ({page}) => {
 	await open(page, '/products/landsat-c2-sr?v=1');
-	const flip = page.locator('.detail-head').getByRole('button', { name: /USGS logo\. Show the satellite: Landsat 9, one of 5 missions, from the CEOS MIM database/ });
-	await expect(flip).toHaveAttribute('aria-pressed', 'false');
-	await flip.click();
-	await expect(flip).toHaveAttribute('aria-pressed', 'true');
-	const back = flip.locator('.face.back img');
-	// Landsat 9 has a credited picture, so the flip shows the picture, not the silhouette.
-	await expect(back).toHaveAttribute('src', /772-landsat-9\.[^/]*png/);
-	await expect(flip).toHaveAttribute('title', /Picture: NASA/);
-	// Same-origin image (the Content Security Policy allows no other).
-	expect(await back.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0 && new URL(img.src).origin === location.origin)).toBe(true);
-	// Without any credited picture the flip falls back to the silhouette.
-	await open(page, '/products/alos2-palsar2-25m-scansar-nrb?v=1');
-	await expect(page.locator('.detail-head button.flip .face.back img')).toHaveAttribute('src', /629-alos-2-icon/);
-	// Products whose missions have only generic illustrations do not flip.
-	await open(page, '/products/enmap-l2a?v=1');
-	await expect(page.locator('button.flip')).toHaveCount(0);
+	const mark = page.locator('.detail-head button.agency-mark');
+	await mark.hover();
+	await expect(mark).toHaveClass(/flipped/);
+	await expect(mark).toHaveAccessibleName(/Landsat 9/);
+	await expect.poll(() => mark.locator('.back img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+	await page.mouse.move(0, 0);
+	await expect(mark).not.toHaveClass(/flipped/);
+	await mark.press('Enter');
+	await expect(mark).toHaveAttribute('aria-pressed','true');
+	await mark.press('Space');
+	await expect(mark).toHaveAttribute('aria-pressed','false');
 });
 
-test('reduced motion swaps the mark without rotating', async ({ page }) => {
-	await page.emulateMedia({ reducedMotion: 'reduce' });
-	await open(page, '/products/landsat-c2-sr?v=1');
-	const flip = page.locator('.detail-head button.flip');
-	await flip.click();
-	expect(await flip.locator('.inner').evaluate((el) => getComputedStyle(el).transform)).toBe('none');
-	await expect(flip.locator('.face.back')).toBeVisible();
-	await expect(flip.locator('.face.front')).toBeHidden();
+test('local agency marks load within their bounds, including joint providers', async ({ page }) => {
+	for (const [id, provider] of [
+		['theos1-sr', 'GISTDA'],
+		['radarsat1-nrb', 'NRCan/CSA'],
+		['opera-rtc-sentinel1', 'NASA/JPL'],
+		['aircas-l8-sr', 'AIR-CAS'],
+		['catalyst-sentinel1-rtc', 'Catalyst/PCI']
+	] as const) {
+		await open(page, `/products/${id}?v=1`);
+		const logo = page.locator('.detail-head').getByRole('img', { name: `${provider} logo` });
+		await expect(logo).toBeVisible();
+		await expect.poll(() => logo.evaluate((img: HTMLImageElement) => {
+			const box = img.closest('.agency-mark')!.getBoundingClientRect();
+			const rect = img.getBoundingClientRect();
+			const local = img.src.startsWith('data:image/') || new URL(img.src).origin === location.origin;
+			return local && img.complete && img.naturalWidth > 0 && rect.height <= 34 &&
+				rect.top >= box.top && rect.bottom <= box.bottom && rect.left >= box.left && rect.right <= box.right;
+		})).toBe(true);
+	}
 });
 
 test('mission cards show credited pictures with their credit, and silhouettes otherwise', async ({ page }) => {
@@ -115,15 +121,27 @@ test('mission cards show credited pictures with their credit, and silhouettes ot
 test.describe('on a touch screen', () => {
 	const { defaultBrowserType: _ignored, ...iphone } = devices['iPhone 13'];
 	test.use(iphone);
-	test('a second tap flips the mark back (hover cannot leave it stuck)', async ({ page }) => {
-		await open(page, '/products/landsat-c2-sr?v=1');
-		const flip = page.locator('.detail-head button.flip');
-		const angle = () => flip.locator('.inner').evaluate((el) => getComputedStyle(el).transform);
-		await flip.tap();
-		await expect(flip).toHaveAttribute('aria-pressed', 'true');
-		await flip.tap();
-		await expect(flip).toHaveAttribute('aria-pressed', 'false');
-		await page.locator('h1').tap();
-		await expect.poll(angle).toBe('none');
+	test('wide agency branding flips on tap', async ({ page }) => {
+		await open(page, '/products/alos2-palsar2-25m-scansar-nrb?v=1');
+		const logo = page.locator('.detail-head').getByRole('img', { name: 'JAXA logo' });
+		await logo.tap();
+		await expect(logo).toBeInViewport({ ratio: 1 });
+		const mark = page.locator('.detail-head button.agency-mark');
+		await expect(mark).toHaveAttribute('aria-pressed','true');
+		await mark.tap();
+		await expect(mark).toHaveAttribute('aria-pressed','false');
 	});
 });
+
+for (const [id, measurement, cycle] of [
+	['radarsat1-nrb', 'Stripmap HH backscatter', '24 days'],
+	['theos1-sr', 'B5 flags no data', '26 days']
+]) {
+	test('offline archive evidence for ' + id, async ({ page }) => {
+		await open(page, '/products/' + id + '?v=1');
+		await expect(page.locator('section[aria-labelledby="facts-heading"]')).toContainText(measurement!);
+		const panel = page.locator('section[aria-labelledby="mim-heading"]');
+		await expect(panel).toContainText('Mission complete');
+		await expect(panel).toContainText(cycle!);
+	});
+}

@@ -2,6 +2,8 @@
   "schema": "mim-links/1",
   "description": "Links from curated catalogue products to records in the CEOS MIM database (CEOS Database API IDs). Maintained by hand; tools/build_mim_snapshot.mjs reads this file. mission_ids limits the missions shown to those the curated product covers. constellation_ids adds MIM constellation records where a product comes from a commercial constellation.",
   "links": [
+    {"product_id": "radarsat1-nrb", "mim_product_id": 56, "mission_ids": [243]},
+    {"product_id": "theos1-sr", "mim_product_id": 130, "mission_ids": [475]},
     {"product_id": "alos2-palsar2-25m-scansar-nrb", "mim_product_id": 133, "mission_ids": [629]},
     {"product_id": "alos2-palsar2-global-mosaics-rtc", "mim_product_id": 35, "mission_ids": [629]},
     {"product_id": "catalyst-sentinel1-rtc", "mim_product_id": 36, "mission_ids": [575, 576, 577, 814]},

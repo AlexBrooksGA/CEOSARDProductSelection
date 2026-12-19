@@ -20,7 +20,8 @@ import SiteHeader from '$lib/components/SiteHeader.svelte';
 	const store = setAppStore(new AppStore(data));
 
 	afterNavigate(({type})=>{
-		if(type==='popstate'){
+		if(type==='popstate' || (type==='link' && store.explorer.explore === 'themes')){
+			if(type === 'link') window.scrollTo(0, 0);
 			store.switchReturn=null;
 			store.journeyOpen=Boolean(store.explorer.guide)||entryStage(store.explorer.explore)||!hasMeaningfulState(store.parsed);
 		}

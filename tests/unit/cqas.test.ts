@@ -38,7 +38,7 @@ describe('C-QAS report format', () => {
 		expect(report.pfs.total_requirements).toBe(36);
 	});
 
-	it('every curated product has a valid example report named after it', () => {
+	it('validates a labelled example for every curated product', () => {
 		const files = Object.fromEntries(readdirSync(resolve(ROOT, 'data/cqas')).filter((name) => name.endsWith('.json')).map((name) => [`/data/cqas/${name}`, readJson(`data/cqas/${name}`)]));
 		const result = loadCqasReports(files, catalogueIds);
 		expect(result.warnings).toEqual([]);

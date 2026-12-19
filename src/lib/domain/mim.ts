@@ -299,6 +299,12 @@ export function productVisual(details: MimDetails | null, visuals: Record<string
 
 /** Compact MIM facts for lists, comparison and summaries (the product page gets full details). */
 export interface MimSummary {
+	productId?: number;
+	approvalDate?: string | null;
+	specVersion?: string | null;
+	orbit?: string | null;
+	spectrum?: string | null;
+	repeat?: string | null;
 	missions: { mission_id: number; acronym: string | null; status: string | null; launch_date: string | null; eol_date: string | null; repeat_cycle_days: number | null }[];
 	instruments: { name_short: string | null; instrument_types: string | null; swath_width_description: string | null; spatial_resolution_best_m: number | null; spatial_resolution_description: string | null }[];
 	format: string | null;
@@ -306,6 +312,12 @@ export interface MimSummary {
 
 export function mimSummary(details: MimDetails): MimSummary {
 	return {
+		productId: details.product.product_id,
+		approvalDate: details.product.certification?.approval_date,
+		specVersion: details.product.certification?.spec_version,
+		orbit: named(details.missions.map((m) => [m.acronym, [m.orbit_type, m.orbit_altitude_km ? m.orbit_altitude_km + ' km' : null].filter(Boolean).join(', ')])),
+		repeat: named(details.missions.map((m) => [m.acronym, m.repeat_cycle_days ? m.repeat_cycle_days + ' days' : null])),
+		spectrum: named(details.instruments.map((i) => [i.name_short, i.waveband_description])),
 		missions: details.missions.map((m) => ({ mission_id: m.mission_id, acronym: m.acronym, status: m.status, launch_date: m.launch_date, eol_date: m.eol_date, repeat_cycle_days: m.repeat_cycle_days })),
 		instruments: details.instruments.map((i) => ({
 			name_short: i.name_short,

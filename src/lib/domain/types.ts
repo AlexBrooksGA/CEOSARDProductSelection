@@ -68,6 +68,9 @@ export interface Product {
 	elevation_model: string | null;
 	coordinate_system: string | null;
 	data_format: string | null;
+	measurement_detail: string | null;
+	archive_period: string | null;
+	access_conditions: string | null;
 	launch_or_start_year: number | null;
 	sensor_or_instrument_type: string | null;
 	ceos_ard_status: string;

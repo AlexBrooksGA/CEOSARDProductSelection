@@ -4,7 +4,7 @@
     "api": "https://ceos-capabilities.org/api",
     "edition": "e574f0c2",
     "as_of": "2026-10-23",
-    "retrieved": "2026-11-10",
+    "retrieved": "2026-12-13",
     "licence": {
       "name": "CC BY 4.0",
       "url": "https://creativecommons.org/licenses/by/4.0/"
@@ -12,6 +12,88 @@
     "attribution": "CEOS MIM Database, https://database.eohandbook.com"
   },
   "products": {
+    "radarsat1-nrb": {
+      "mim_product": {
+        "product_id": 56,
+        "product_name": "Radarsat-1",
+        "product_short_name": null,
+        "category": "SAR",
+        "level": "ARD/NRB",
+        "type": "SAR-NRB",
+        "format": null,
+        "documentation_url": "https://ceos.org/ard/index.html#datasets",
+        "source": "CEOS-ARD dataset registry scan 2026-07-02 (ceos.org/ard)",
+        "statuses": [
+          "CEOS-ARD"
+        ],
+        "access_url": null,
+        "instrument_ids": [
+          456
+        ],
+        "instrument_links": [
+          {
+            "instrument_id": 456,
+            "instrument_name": "SAR (RADARSAT)",
+            "provider_product_name": null,
+            "provider_product_code": null,
+            "product_status": "CEOS-ARD",
+            "access_url": null,
+            "documentation_url": null
+          }
+        ],
+        "certification": {
+          "spec_version": "v1.3.1",
+          "approval_date": "2026-08-17",
+          "review_url": "https://ceos.org/ard/files/Peer%20Reviews/SAR/v1.3.1/NRCan-Radarsat1/RADARSAT1_CEOS_ARD_Review_Summary.pdf"
+        }
+      },
+      "mission_ids": [
+        243
+      ],
+      "constellation_ids": [],
+      "note": null
+    },
+    "theos1-sr": {
+      "mim_product": {
+        "product_id": 130,
+        "product_name": "THEOS-1 Surface Reflectance",
+        "product_short_name": null,
+        "category": "Optical",
+        "level": "ARD/SR",
+        "type": "Surface Reflectance",
+        "format": null,
+        "documentation_url": "https://ceos.org/ard/index.html#datasets",
+        "source": "CEOS-ARD dataset registry scan 2026-07-03 (ceos.org/ard)",
+        "statuses": [
+          "CEOS-ARD"
+        ],
+        "access_url": null,
+        "instrument_ids": [
+          858
+        ],
+        "instrument_links": [
+          {
+            "instrument_id": 858,
+            "instrument_name": "TOP (MS)",
+            "provider_product_name": null,
+            "provider_product_code": null,
+            "product_status": "CEOS-ARD",
+            "access_url": null,
+            "documentation_url": null
+          }
+        ],
+        "certification": {
+          "spec_version": "v5.0.2",
+          "approval_date": "2026-09-21",
+          "review_url": "https://ceos.org/ard/files/Peer%20Reviews/SR/v5.0.2/THEOS-1_Peer_review_summary.pdf"
+        }
+      },
+      "mission_ids": [
+        475
+      ],
+      "constellation_ids": [],
+      "note": null
+    },
     "alos2-palsar2-25m-scansar-nrb": {
       "mim_product": {
         "product_id": 133,
@@ -1415,6 +1497,408 @@
       "is_commercial": false,
       "sar": null
     },
+    "456": {
+      "instrument_id": 456,
+      "slug": "sar-radarsat",
+      "name_short": "SAR (RADARSAT)",
+      "name_full": "Synthetic Aperture Radar (CSA) C band",
+      "instrument_types": "Imaging microwave radars",
+      "status": "No longer operational",
+      "maturity": "High Heritage - Operational",
+      "operator": "CSA",
+      "spatial_resolution_best_m": 8,
+      "spatial_resolution_description": "Nominal resolutions: Standard: 30 m (4 looks); Wide: 30 m (4 looks); Fine: 8 m (1 look); ScanSAR (N/W): 50 m / 100 m (4/8 looks); Extended (H/L): 18 - 27 m / 30 m (4/4 looks).",
+      "swath_width_max_km": 500,
+      "swath_width_description": "Standard: 100 km (inc.: 20 - 49 deg); Wide: 150 km (inc.: 20 - 45 deg), Fine: 45 km (inc.: 37 - 47 deg); ScanSAR (N/W): 300/500 km (inc.: 20 - 49 deg); Extended (H/L): 75/170 km (inc.: 52 - 58 / 10 - 22 deg).",
+      "waveband_description": "Microwave: C band 5.3 GHz, HH polarization.",
+      "accuracy_description": "Geometric distortion: < 40 m Relative Radiometric Accuracy (within a 100km scene): <1 dB",
+      "data_format_info": "CEOS",
+      "measurement_description": "All-weather images of ocean, ice and land surfaces. Used for monitoring of coastal zones, polar ice, sea ice, sea state, geological features, vegetation and land surface processes.",
+      "measurements": [
+        {
+          "category": "Atmosphere",
+          "name": "Atmospheric Winds"
+        },
+        {
+          "category": "Land",
+          "name": "Albedo and reflectance"
+        },
+        {
+          "category": "Land",
+          "name": "Landscape topography"
+        },
+        {
+          "category": "Land",
+          "name": "Multi-purpose imagery (land)"
+        },
+        {
+          "category": "Land",
+          "name": "Soil moisture"
+        },
+        {
+          "category": "Land",
+          "name": "Vegetation"
+        },
+        {
+          "category": "Ocean",
+          "name": "Multi-purpose imagery (ocean)"
+        },
+        {
+          "category": "Ocean",
+          "name": "Ocean surface winds"
+        },
+        {
+          "category": "Ocean",
+          "name": "Ocean topography/currents"
+        },
+        {
+          "category": "Ocean",
+          "name": "Ocean wave height and spectrum"
+        },
+        {
+          "category": "Snow & Ice",
+          "name": "Ice sheet topography"
+        },
+        {
+          "category": "Snow & Ice",
+          "name": "Sea ice cover, edge and thickness"
+        },
+        {
+          "category": "Snow & Ice",
+          "name": "Snow cover, edge and depth"
+        }
+      ],
+      "is_commercial": false,
+      "sar": {
+        "band": "C-Band",
+        "centre_frequency_ghz": 5.3,
+        "bandwidth_max_mhz": null,
+        "polarisations": [
+          "HH"
+        ],
+        "polarisation_modes": [
+          "Single"
+        ],
+        "look_direction": "Right",
+        "look_direction_nominal": "Right",
+        "polarisation_notes": null,
+        "imaging_modes": [
+          {
+            "name": "Extended High - 1",
+            "code": "EH1",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 18,
+            "swath_km": 75,
+            "incidence_min_deg": 49,
+            "incidence_max_deg": 52,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Extended High - 2",
+            "code": "EH2",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 18,
+            "swath_km": 75,
+            "incidence_min_deg": 50,
+            "incidence_max_deg": 53,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Extended High - 3",
+            "code": "EH3",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 17,
+            "swath_km": 75,
+            "incidence_min_deg": 52,
+            "incidence_max_deg": 55,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Extended High - 4",
+            "code": "EH4",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 17,
+            "swath_km": 75,
+            "incidence_min_deg": 54,
+            "incidence_max_deg": 57,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Extended High - 5",
+            "code": "EH5",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 16,
+            "swath_km": 75,
+            "incidence_min_deg": 56,
+            "incidence_max_deg": 58,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Extended High - 6",
+            "code": "EH6",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 16,
+            "swath_km": 75,
+            "incidence_min_deg": 57,
+            "incidence_max_deg": 60,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Extended Low",
+            "code": "EL",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 39,
+            "swath_km": 170,
+            "incidence_min_deg": 10,
+            "incidence_max_deg": 23,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Fine - 1",
+            "code": "F1",
+            "azimuth_resolution_m": 8.4,
+            "range_resolution_m": 8.3,
+            "swath_km": 45,
+            "incidence_min_deg": 37,
+            "incidence_max_deg": 41,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Fine - 2",
+            "code": "F2",
+            "azimuth_resolution_m": 8.4,
+            "range_resolution_m": 7.6,
+            "swath_km": 45,
+            "incidence_min_deg": 39,
+            "incidence_max_deg": 42,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Fine - 3",
+            "code": "F3",
+            "azimuth_resolution_m": 8.4,
+            "range_resolution_m": 7.9,
+            "swath_km": 45,
+            "incidence_min_deg": 41,
+            "incidence_max_deg": 44,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Fine - 4",
+            "code": "F4",
+            "azimuth_resolution_m": 8.4,
+            "range_resolution_m": 7.3,
+            "swath_km": 45,
+            "incidence_min_deg": 43,
+            "incidence_max_deg": 46,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Fine - 5",
+            "code": "F5",
+            "azimuth_resolution_m": 8.4,
+            "range_resolution_m": 7.1,
+            "swath_km": 45,
+            "incidence_min_deg": 45,
+            "incidence_max_deg": 47,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "ScanSAR Narrow A",
+            "code": "SNA",
+            "azimuth_resolution_m": 50,
+            "range_resolution_m": 50,
+            "swath_km": 300,
+            "incidence_min_deg": 20,
+            "incidence_max_deg": 39,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "ScanSAR Narrow B",
+            "code": "SNB",
+            "azimuth_resolution_m": 50,
+            "range_resolution_m": 50,
+            "swath_km": 300,
+            "incidence_min_deg": 31,
+            "incidence_max_deg": 46,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "ScanSAR Wide A",
+            "code": "SWA",
+            "azimuth_resolution_m": 100,
+            "range_resolution_m": 100,
+            "swath_km": 500,
+            "incidence_min_deg": 20,
+            "incidence_max_deg": 49,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "ScanSAR Wide B",
+            "code": "SWB",
+            "azimuth_resolution_m": 100,
+            "range_resolution_m": 100,
+            "swath_km": 450,
+            "incidence_min_deg": 20,
+            "incidence_max_deg": 46,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Standard - 1",
+            "code": "S1",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 24,
+            "swath_km": 100,
+            "incidence_min_deg": 24,
+            "incidence_max_deg": 31,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Standard - 2",
+            "code": "S2",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 20,
+            "swath_km": 100,
+            "incidence_min_deg": 30,
+            "incidence_max_deg": 37,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Standard - 3",
+            "code": "S3",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 25,
+            "swath_km": 100,
+            "incidence_min_deg": 34,
+            "incidence_max_deg": 40,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Standard - 4",
+            "code": "S4",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 23,
+            "swath_km": 100,
+            "incidence_min_deg": 36,
+            "incidence_max_deg": 42,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Standard - 5",
+            "code": "S5",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 22,
+            "swath_km": 100,
+            "incidence_min_deg": 41,
+            "incidence_max_deg": 46,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Standard - 6",
+            "code": "S6",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 20,
+            "swath_km": 100,
+            "incidence_min_deg": 45,
+            "incidence_max_deg": 49,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Standard - 7",
+            "code": "S7",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 19,
+            "swath_km": 100,
+            "incidence_min_deg": 39,
+            "incidence_max_deg": 42,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Wide - 1",
+            "code": "W1",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 33,
+            "swath_km": 150,
+            "incidence_min_deg": 20,
+            "incidence_max_deg": 31,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Wide - 2",
+            "code": "W2",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 25,
+            "swath_km": 150,
+            "incidence_min_deg": 31,
+            "incidence_max_deg": 39,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          },
+          {
+            "name": "Wide - 3",
+            "code": "W3",
+            "azimuth_resolution_m": 27,
+            "range_resolution_m": 21,
+            "swath_km": 150,
+            "incidence_min_deg": 39,
+            "incidence_max_deg": 45,
+            "nesz_db": -22,
+            "polarisations": "HH",
+            "bandwidth_mhz": null
+          }
+        ],
+        "source": "2026 Extended Parameters Survey (CSA, 2026-08-05)"
+      }
+    },
     "790": {
       "instrument_id": 790,
       "slug": "sar-risat",
@@ -1562,6 +2046,36 @@
         ],
         "source": "NRSC EOS-04 (RISAT-1A) Hand Book, Doc. No. NRSC-DPA-NDC-OCT 2022-TG-0002110-V1.0; ARD context: ISRO EOS-04 CEOS-ARD NRB self-assessments v1.0/v1.1 (ceos.org/ard)"
       }
+    },
+    "858": {
+      "instrument_id": 858,
+      "slug": "top-ms",
+      "name_short": "TOP (MS)",
+      "name_full": "THEOS Optical Payload (MS)",
+      "instrument_types": "High resolution optical imagers",
+      "status": "No longer operational",
+      "maturity": "Low Heritage",
+      "operator": "GISTDA",
+      "spatial_resolution_best_m": 15,
+      "spatial_resolution_description": null,
+      "swath_width_max_km": 90,
+      "swath_width_description": "90km",
+      "waveband_description": "MS (B:0.45-0.52 µm, G:0.53-0.60 µm, R:0.63-0.70 µm, NIR:0.77-0.90µm)",
+      "accuracy_description": "Geolocation Accuracy: better than 300m",
+      "data_format_info": "DIMAP",
+      "measurement_description": "THEOS Optical Payload - MS (15m GSD, 90km Swath) is a refractive instrument employing a line scanning tehchnique. Data is used for various applications including cartography, land use planning and management, national security, etc.",
+      "measurements": [
+        {
+          "category": "Land",
+          "name": "Multi-purpose imagery (land)"
+        },
+        {
+          "category": "Land",
+          "name": "Vegetation"
+        }
+      ],
+      "is_commercial": false,
+      "sar": null
     },
     "897": {
       "instrument_id": 897,
@@ -2961,6 +3475,42 @@
         }
       }
     },
+    "243": {
+      "mission_id": 243,
+      "slug": "radarsat-1",
+      "acronym": "RADARSAT-1",
+      "full_name": "RADARSAT-1",
+      "status": "Mission complete",
+      "launch_date": "1995-11-04",
+      "eol_date": "2013-03-29",
+      "lead_agency": "CSA",
+      "orbit_type": "Sun-synchronous",
+      "orbit_sense": "Ascending",
+      "orbit_altitude_km": 798,
+      "orbit_inclination_deg": 98.594,
+      "orbit_lst": "18:00",
+      "repeat_cycle_days": 24,
+      "orbit_period_min": 100.7,
+      "norad_id": 23710,
+      "description": "Environmental monitoring, physical oceanography, ice and snow, land surface.",
+      "eoportal_url": "https://www.eoportal.org/satellite-missions/radarsat-1",
+      "mission_url": null,
+      "data_site_url": null,
+      "visual": {
+        "kind": "generic",
+        "caption": "Generic illustration. We do not yet hold an image of this spacecraft.",
+        "colour_512": "/images/satellites/generic-sar/generic-sar-512px.png",
+        "icon": "/images/satellites/generic-sar/generic-sar-icon.svg",
+        "photo_512": null,
+        "credit": {
+          "rights_holder": "CEOS MIM Database",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://github.com/ceos-capabilities/satellite-visuals/tree/main/satellites/generic-sar",
+          "modified": false
+        }
+      }
+    },
     "253": {
       "mission_id": 253,
       "slug": "spot-5",
@@ -3030,6 +3580,42 @@
           "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
           "source_url": "https://commons.wikimedia.org/wiki/File:Landsat_7_Satellite_3D_Render.png",
           "modified": true
+        }
+      }
+    },
+    "475": {
+      "mission_id": 475,
+      "slug": "theos",
+      "acronym": "THEOS",
+      "full_name": "Thailand Earth Observation System",
+      "status": "Mission complete",
+      "launch_date": "2008-10-01",
+      "eol_date": "2025-11-30",
+      "lead_agency": "GISTDA",
+      "orbit_type": "Sun-synchronous",
+      "orbit_sense": "Descending",
+      "orbit_altitude_km": 822,
+      "orbit_inclination_deg": 98.7,
+      "orbit_lst": "10:00:00",
+      "repeat_cycle_days": 26,
+      "orbit_period_min": 101,
+      "norad_id": 33396,
+      "description": "Monitoring, land use, disasters, cartography and mapping. THEOS-1 reached End of Mission (EOM) on 30 November 2025. Although the mission has ended and the satellite is no longer providing operational services, GISTDA can still communicate with the satellite for research purposes.",
+      "eoportal_url": "https://www.eoportal.org/satellite-missions/theos",
+      "mission_url": "https://www.gistda.or.th/news_view.php?n_id=8789&lang=EN",
+      "data_site_url": "https://www.gistda.or.th/news_view.php?n_id=8789&lang=EN",
+      "visual": {
+        "kind": "generic",
+        "caption": "Generic illustration. We do not yet hold an image of this spacecraft.",
+        "colour_512": "/images/satellites/generic-optical/generic-optical-512px.png",
+        "icon": "/images/satellites/generic-optical/generic-optical-icon.svg",
+        "photo_512": null,
+        "credit": {
+          "rights_holder": "CEOS MIM Database",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "source_url": "https://github.com/ceos-capabilities/satellite-visuals/tree/main/satellites/generic-optical",
+          "modified": false
         }
       }
     },

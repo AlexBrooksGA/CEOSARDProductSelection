@@ -37,6 +37,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": "Multispectral imager",
    "ceos_ard_status": "Assessment in progress",
@@ -108,6 +111,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": 2010,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "CEOS-ARD assessed",
@@ -179,6 +185,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": 2020,
    "sensor_or_instrument_type": "Thermal infrared",
    "ceos_ard_status": "Status unknown",
@@ -258,7 +267,9 @@
     "opera-disp-sentinel1",
     "dea-sentinel1-rtc",
     "sentinel2-level2a",
-    "synspective-strix-nrb"
+    "synspective-strix-nrb",
+    "radarsat1-nrb",
+    "theos1-sr"
    ]
   },
   {
@@ -287,7 +298,8 @@
     "landsat-c2-sr",
     "landsat-c2-usard-sr",
     "proba-v-l3-toc",
-    "sentinel2-level2a"
+    "sentinel2-level2a",
+    "theos1-sr"
    ]
   },
   {
@@ -334,6 +346,8 @@
     "dea-sentinel1-rtc",
     "sentinel2-level2a",
     "synspective-strix-nrb",
+    "radarsat1-nrb",
+    "theos1-sr",
     "eq-boundary",
     "just-over",
     "fine",
@@ -645,6 +659,8 @@
     "dea-sentinel1-rtc",
     "sentinel2-level2a",
     "synspective-strix-nrb",
+    "radarsat1-nrb",
+    "theos1-sr",
     "eq-boundary",
     "just-over",
     "fine",
@@ -706,6 +722,8 @@
     "dea-sentinel1-rtc",
     "sentinel2-level2a",
     "synspective-strix-nrb",
+    "radarsat1-nrb",
+    "theos1-sr",
     "eq-boundary",
     "just-over",
     "fine",

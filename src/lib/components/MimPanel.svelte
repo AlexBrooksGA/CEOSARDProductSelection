@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ICON_CREDIT, missionEnded, type MimDetails, type MimMission, type MissionVisual } from '$lib/domain/mim';
+	import { ICON_CREDIT, mimSummary, mimMissionStatusText, mimInstrumentTypeFill, missionEnded, type MimDetails, type MimMission, type MissionVisual } from '$lib/domain/mim';
 	import Disclosure from './Disclosure.svelte';
 	import ExternalLink from './ExternalLink.svelte';
 	import MimMark from './MimMark.svelte';
@@ -11,6 +11,7 @@
 		[m.orbit_type, m.orbit_altitude_km !== null ? `${m.orbit_altitude_km} km` : null, m.orbit_inclination_deg !== null ? `${m.orbit_inclination_deg}° inclination` : null, m.orbit_lst ? `${m.orbit_sense ? `${m.orbit_sense.toLowerCase()} ` : ''}local time ${m.orbit_lst}` : null]
 			.filter(Boolean)
 			.join(' · ') || null;
+	let summary = $derived(mimSummary(details));
 	const ended = (m: MimMission) => missionEnded(m);
 	const num = (value: number | null, unit: string) => (value === null ? '—' : `${Number(value.toPrecision(6))} ${unit}`);
 </script>
@@ -20,12 +21,16 @@
 		<h2 id="mim-heading">Missions and instruments<MimMark decorative /></h2>
 		<span class="small secondary">CEOS MIM database</span>
 	</div>
-	<p class="mim-legend small"><span class="mim-mark" aria-hidden="true">*</span> Every value in this section is from the CEOS MIM database (see the source note at the end of the page).</p>
-	<p class="hint">
-		What the satellites and sensors are, as declared by CEOS agencies. These describe the missions and instruments, not the delivered product, and are never used for matching.
-		{#if details.note}{details.note}{/if}
-	</p>
-
+	<p class="mim-legend small"><span class="mim-mark">*</span> CEOS MIM mission and instrument values describe the satellite, not the delivered product.</p>
+	<dl class="facts">
+		<div class="fact"><dt>Mission status</dt><dd>{mimMissionStatusText(summary) ?? 'Unavailable'}<MimMark /></dd></div>
+		<div class="fact"><dt>Instruments</dt><dd>{[...new Set(summary.instruments.map(i => i.name_short).filter(Boolean))].join(', ') || 'Unavailable'}<MimMark /></dd></div>
+		<div class="fact"><dt>Instrument classification</dt><dd>{mimInstrumentTypeFill(summary)?.value ?? 'Unavailable'}<MimMark /></dd></div>
+	</dl>
+	<details>
+	<summary>Mission dates, orbits, wavebands and MIM records</summary>
+	<div class="stack">
+	{#if details.note}<p class="hint">{details.note}</p>{/if}
 	{#if details.constellations.length}
 		<h3>Constellation{details.constellations.length > 1 ? 's' : ''}</h3>
 		<div class="mim-grid">
@@ -135,15 +140,16 @@
 	<h3>MIM product record<MimMark decorative /></h3>
 	<dl class="facts">
 		<div class="fact"><dt>MIM product</dt><dd>{details.product.product_name ?? '—'}<span class="basis mono">MIM #{details.product.product_id}</span></dd></div>
-		<div class="fact"><dt>CEOS-ARD status as recorded in MIM</dt><dd>{details.product.statuses.join(', ') || '—'}</dd></div>
 		<div class="fact"><dt>Level and type</dt><dd>{[details.product.level, details.product.type].filter(Boolean).join(' · ') || '—'}</dd></div>
 		{#each details.product.instrument_links.filter((l) => l.provider_product_name || l.provider_product_code) as link (link.instrument_id)}<div class="fact"><dt>Provider product</dt><dd>{link.provider_product_name ?? '—'}{#if link.provider_product_code}<span class="basis mono">{link.provider_product_code}</span>{/if}</dd></div>{/each}
-		{#if details.product.certification}<div class="fact"><dt>Certification as recorded in MIM</dt><dd>{[details.product.certification.spec_version, details.product.certification.approval_date ? `approved ${details.product.certification.approval_date}` : null].filter(Boolean).join(' · ') || '—'}</dd></div>{/if}
 	</dl>
-	<p class="hint">An agency and registry record, not the CEOS-ARD assessment: see <a href="#assessment-heading">CEOS-ARD assessment</a> above.{#if details.product.source} Recorded source: {details.product.source}{/if}</p>
+	{#if details.product.source}<p class="hint">Recorded source · {details.product.source}</p>{/if}
+	</div>
+	</details>
 </section>
 
 <style>
+	summary { cursor: pointer; font-weight: 600; padding-block: 6px; }
 	.mim-grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));

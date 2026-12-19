@@ -39,6 +39,7 @@ AGENCIES = [
     AgencySource("ESA", "esa", "https://www.esa.int/"),
     AgencySource("EarthDaily", "earthdaily", "https://earthdaily.com/"),
     AgencySource("Geoscience Australia", "geoscience-australia", "https://www.ga.gov.au/"),
+    AgencySource("GISTDA", "gistda", "https://www.gistda.or.th/"),
     AgencySource("ISRO", "isro", "https://www.isro.gov.in/"),
     AgencySource("JAXA", "jaxa", "https://global.jaxa.jp/"),
     AgencySource("NASA/JPL", "nasa-jpl", "https://www.jpl.nasa.gov/"),
@@ -52,6 +53,9 @@ AGENCIES = [
 # Crowded homepages often expose partner marks before their own identity asset.
 # These official-site overrides keep the fetch deterministic for those cases.
 ASSET_OVERRIDES: dict[str, str] = {
+    "AIR-CAS": "https://api.cas.cn/favicon/air.ico",
+    "Catalyst/PCI": "https://catalyst.earth/wp-content/uploads/2023/08/cropped-512X512-Site-Icon-180x180.png",
+    "GISTDA": "https://storage.googleapis.com/gistda-website-storage/statics/2026/06/gistda-logo-png-scaled.png",
     "Constellr": "https://cdn.prod.website-files.com/694266bf80292257d6fd8603/696fc0050e82fe9748d6d534_constellr_webclip.png",
     "DLR": "https://www.dlr.de/static/media/Logo-en.bc10c5b6.svg",
     "ISRO": "https://www.isro.gov.in/media_isro/image/favicon.png.webp",
@@ -65,7 +69,6 @@ ASSET_OVERRIDES: dict[str, str] = {
 # These sites publish white header marks; their identity systems also provide a
 # black/monochrome treatment for light surfaces.
 DISPLAY_TREATMENTS = {
-    "Catalyst/PCI": "monochrome-dark",
     "ESA": "monochrome-dark",
     "USGS": "monochrome-dark",
 }
@@ -238,6 +241,9 @@ def main() -> int:
         except (requests.RequestException, RuntimeError) as exc:
             failures.append(f"{source.label}: {exc}")
             print(f"FAILED {source.label}: {exc}")
+    # The federal signature identifies both agencies on the joint RADARSAT-1 record.
+    if "NRCan" in manifest["agencies"]:
+        manifest["agencies"]["NRCan/CSA"] = manifest["agencies"]["NRCan"]
     manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     if failures:
         print("\n".join(failures))

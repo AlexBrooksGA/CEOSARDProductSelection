@@ -16,7 +16,7 @@ test('upstream failure leaves the curated catalogue usable with a clear message'
 	await includeMim(page);
 	await page.getByRole('button', { name: 'Load MIM products' }).click();
 	await expect(page.getByText('The MIM service returned an error. The curated catalogue remains available.').first()).toBeVisible();
-	await expect(cards(page)).toHaveCount(26);
+	await expect(cards(page)).toHaveCount(28);
 	await control('ok');
 });
 
@@ -31,7 +31,7 @@ test('loading MIM never relaxes filters; hidden records are explained with an ex
 	await expect(page).toHaveURL(/res=pref(%3A|:)30/);
 	await expect(page.getByText('28 of 30 loaded MIM records are hidden by the current scope or filters', { exact: false })).toBeVisible();
 	// Two MIM products carry both CEOS-ARD link status and certification evidence.
-	await expect(cards(page)).toHaveCount(28);
+	await expect(cards(page)).toHaveCount(30);
 	await expect(card(page, 'E2E Optical 10m SR')).toContainText('MIM record');
 	await page.getByRole('button', { name: 'Show all available statuses' }).click();
 	await expect(page.getByLabel('Catalogue scope')).toHaveValue('All statuses');

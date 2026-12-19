@@ -55,7 +55,7 @@ test('a fresh visit shows the purpose entry; the preview is live but changes not
 	await expect(find(page)).toHaveCount(0);
 	await describeWetlandPurpose(page);
 	// The starting setup is summarised in one line; the detail stays collapsed until asked for.
-	await expect(page.getByText('22 optical and radar products, ordered by 2 preferences, with 11 checks to make on each.')).toBeVisible();
+	await expect(page.getByText('24 optical and radar products, ordered by 2 preferences, with 11 checks to make on each.')).toBeVisible();
 	await expect(page.getByRole('region', { name: 'Your starting setup' })).toHaveCount(0);
 	const preview = await reviewSetup(page);
 	await expect(preview.getByText(/Illustrative guidance v2 — not reviewed/)).toBeVisible();
@@ -94,7 +94,7 @@ test('Skip to catalogue gives the neutral catalogue and is remembered for the se
 	await page.getByRole('button', { name: 'Skip to catalogue' }).click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Find CEOS-ARD data products' })).toBeVisible();
 	await expect(page.getByLabel('Measurement family')).toHaveValue('All product families');
-	await expect(page.locator('article.card')).toHaveCount(26);
+	await expect(page.locator('article.card')).toHaveCount(28);
 	await expect(page.getByRole('region', { name: 'Start with your purpose' })).toBeVisible();
 	await page.reload();
 	await expect(page.locator('body[data-hydrated="true"]')).toBeAttached();
@@ -129,7 +129,7 @@ test('applies exactly once, lands on the purpose summary, keeps private text out
 	const summary = page.getByRole('region', { name: 'Your purpose' });
 	await expect(summary.getByText(SENTENCE)).toBeVisible();
 	await expect(page.getByLabel('Measurement family')).toHaveValue('Surface Reflectance and Synthetic Aperture Radar');
-	await expect(page.locator('article.card')).toHaveCount(22);
+	await expect(page.locator('article.card')).toHaveCount(24);
 
 	// Manual edits are respected and flagged; the purpose never re-applies itself.
 	await page.getByLabel('Measurement family').selectOption('Surface Reflectance');
@@ -230,7 +230,7 @@ test('custom and not-sure routes give general guidance without inventing filters
 	await choose(page, THEME, 'something else');
 	await page.getByLabel('Describe your topic').fill('estimate reservoir storage');
 	await choose(page, NEED, 'not sure');
-	await expect(page.getByText('26 products from every measurement family, in name order, with 3 checks to make on each.')).toBeVisible();
+	await expect(page.getByText('28 products from every measurement family, in name order, with 3 checks to make on each.')).toBeVisible();
 	const preview = await reviewSetup(page);
 	await expect(preview.getByRole('row', { name: /Measurement family All measurement families/ })).toBeVisible();
 	await expect(preview.getByText('Whether water under vegetation must be detected')).toHaveCount(0);
@@ -238,7 +238,7 @@ test('custom and not-sure routes give general guidance without inventing filters
 	// The custom text is private: the link carries only the fixed ids.
 	expect(page.url()).not.toContain('reservoir');
 	await expect(page.getByRole('region', { name: 'Your purpose' }).getByText(/estimate reservoir storage/)).toBeVisible();
-	await expect(page.locator('article.card')).toHaveCount(26);
+	await expect(page.locator('article.card')).toHaveCount(28);
 });
 
 test('a need with no assessed products shows the gap instead of hiding it', async ({ page }) => {

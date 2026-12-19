@@ -132,7 +132,7 @@ describe('mapping v2: the need filters; other answers order or add checks', () =
 		expect(family('unsure')).toBe('All product families');
 	});
 
-	it('the worked example: 22 optical and radar products, ordered by coverage and resolution, 11 checks', () => {
+	it('the worked example: 24 optical and radar products, ordered by coverage and resolution, 11 checks', () => {
 		const proposal = proposePurpose(wetlands, g, state());
 		expect(proposal.next.criteria).toEqual({
 			geographic_coverage: { mode: 'preferred', value: 'Continental or multi-country' },
@@ -142,7 +142,7 @@ describe('mapping v2: the need filters; other answers order or add checks', () =
 		expect(proposal.next.purpose).toBe('water~water~change');
 		expect(proposal.next.guidanceVersion).toBe('2');
 		const shown = metadataFilter(catalogue, toFilterState(proposal.next));
-		expect(shown).toHaveLength(22);
+		expect(shown).toHaveLength(24);
 		expect(new Set(shown.map((p) => p.product_family))).toEqual(new Set(['Surface Reflectance', 'Synthetic Aperture Radar']));
 		const strong = groupAndSort(shown, { criteria: matchingCriteria(proposal.next) })[GROUP_STRONG]!.map((r) => r.product.id);
 		expect(strong).toEqual(expect.arrayContaining(['landsat-c2-sr', 'sentinel2-level2a', 'opera-rtc-sentinel1', 'dea-sentinel1-rtc', 'alos2-palsar2-global-mosaics-rtc']));

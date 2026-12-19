@@ -23,6 +23,13 @@
 	let compared = $derived(explorer.compare.map((id) => store.productsById[id]).filter((product): product is Product => Boolean(product)));
 	let unresolvedCompared = $derived(explorer.compare.filter((id) => !store.productsById[id]));
 	let criteria = $derived(activeCriteria(explorer.criteria));
+	let managing = $state(false);
+	let comparing = $derived(!managing && compared.length >= 2);
+	let canCompareAll = $derived(entries.length >= 2 && entries.length <= COMPARE_MAX && entries.every(e => e.product));
+	function compare(all = false) {
+		if (all) store.patch(draft => { draft.compare = [...draft.shortlist]; });
+		managing = false;
+	}
 	let copyStatus = $state('');
 	let shareUrl = $derived(`${page.url.origin}${page.url.pathname}?${store.query}`);
 	let longUrl = $derived(shareUrl.length > SHARE_URL_SOFT_LIMIT);
@@ -95,19 +102,33 @@
 </svelte:head>
 
 <div class="frame page">
-	<header class="page-head">
-		<p class="eyebrow">Shortlist &amp; compare</p>
-		<h1>Your shortlist</h1>
-		<p class="lede">Keep as many candidates as you need, then choose two or three to compare side by side. Removing a comparison column keeps the product on your shortlist.</p>
+	<div class="row">
+		<button class="button small" aria-pressed={!comparing} onclick={() => managing = true}>Shortlist ({entries.length})</button>
+		<button class="button small" aria-pressed={comparing} disabled={compared.length < 2 && !canCompareAll} onclick={() => compare(compared.length < 2)}>Compare ({compared.length < 2 && canCompareAll ? entries.length : compared.length})</button>
+	</div>
+	<header class="spread">
+		<h1>{comparing ? 'Compare datasets' : 'Your shortlist'}</h1>
+		<div class="row">
+			{#if comparing}
+				<button class="button small" onclick={() => managing = true}>Change products</button>
+			{:else if canCompareAll}
+				<button class="button primary" onclick={() => compare(true)}>Compare all</button>
+			{/if}
+			<button class="button small" onclick={() => copy(shareUrl, 'Link')}>Share</button>
+		</div>
 	</header>
+	{#if copyStatus}<p class="small" role="status">{copyStatus}</p>{/if}
 
 	{#if store.urlIssues.length}
 		<div class="notice warn" role="status"><p><strong>Some link settings could not be used.</strong></p><ul>{#each store.urlIssues as issue (issue)}<li>{issue}</li>{/each}</ul></div>
 	{/if}
 
+	{#if comparing}
+		<CompareTable products={compared} />
+	{:else}
 	<PurposeSummary compact />
 
-	<section class="panel stack" aria-labelledby="criteria-summary-heading">
+	<details class="panel" open={criteria.length > 0}><summary>Screening criteria ({criteria.length})</summary>
 		<div class="spread">
 			<h2 id="criteria-summary-heading">Current criteria</h2>
 			<a class="button small" href={store.href('/')}>Edit in Discover</a>
@@ -120,6 +141,8 @@
 			{#if !criteria.length}<li>No screening criteria active</li>{/if}
 			{#if store.activeProfile}<li>Profile: {store.activeProfile.name}{store.activeProfileModified ? ' (Modified)' : ''}</li>{/if}
 		</ul>
+		</details>
+	<details class="panel"><summary>Investigation notes</summary>
 		<div class="field">
 			<label for="investigation-note">Investigation notes <span class="badge neutral">Does not filter results</span></label>
 			<textarea
@@ -131,7 +154,7 @@
 			></textarea>
 			<p class="hint">Typing a place or date here does not search for data. Notes stay in this browser tab's session and are not included in links.</p>
 		</div>
-	</section>
+	</details>
 
 	<section class="stack" aria-labelledby="shortlist-heading">
 		<div class="spread">
@@ -225,18 +248,8 @@
 		{/if}
 	</section>
 
-	<section class="stack" aria-labelledby="compare-heading">
-		<h2 id="compare-heading">Comparison</h2>
-		{#if unresolvedCompared.length}
-			<p class="notice warn">Not shown in the comparison because the record is not available: {unresolvedCompared.join(', ')}. They remain on your shortlist.</p>
-		{/if}
-		{#if compared.length >= 2}
-			<CompareTable products={compared} />
-		{:else}
-			<p class="notice">Choose {compared.length === 1 ? 'one more product' : 'two or three products'} from your shortlist to compare them side by side.</p>
-		{/if}
-	</section>
-
+	{/if}
+	{#if unresolvedCompared.length}<p class="notice warn">Unavailable comparison records remain on your shortlist. {unresolvedCompared.join(', ')}</p>{/if}
 	<section class="panel stack" aria-labelledby="handoff-heading">
 		<h2 id="handoff-heading">Keep or share this selection</h2>
 		<p class="small secondary">
@@ -253,6 +266,9 @@
 </div>
 
 <style>
+	.page { gap: 16px; padding-top: 18px; }
+	summary { cursor: pointer; font-weight: 600; }
+	details[open] > summary { margin-bottom: 10px; }
 	.criteria-list {
 		margin: 0;
 		padding-left: 18px;

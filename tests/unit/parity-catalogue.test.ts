@@ -7,8 +7,8 @@ describe('catalogue parity with legacy Python', () => {
 		const result = loadCatalogue({ researched: readJson('data/ceos_ard_products.json') });
 		expect(result.source).toBe('researched');
 		expect(result.products).toEqual(parity('catalogue_normalised.json'));
-		expect(result.products).toHaveLength(26);
-		expect(new Set(result.products.map((p) => p.id)).size).toBe(26);
+		expect(result.products).toHaveLength(28);
+		expect(new Set(result.products.map((p) => p.id)).size).toBe(28);
 		expect(result.products.every((p) => p.ceos_ard_verified)).toBe(true);
 	});
 

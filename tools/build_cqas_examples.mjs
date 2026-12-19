@@ -55,6 +55,7 @@ const list = (items) => (items.length <= 1 ? items.join('') : `${items.slice(0, 
 // ------------------------------------------------------------------------------------ cal/val sites
 
 const SITES = {
+	CANDEMO: { network: 'Corner reflector array', code: 'CANDEMO', name: 'Simulated reflector site, Canada' },
 	RVUS: { network: 'RadCalNet', code: 'RVUS', name: 'Railroad Valley Playa, USA' },
 	LCFR: { network: 'RadCalNet', code: 'LCFR', name: 'La Crau, France' },
 	GONA: { network: 'RadCalNet', code: 'GONA', name: 'Gobabeb, Namibia' },
@@ -125,6 +126,22 @@ const SITE_REFLECTANCE = { blue: 0.25, green: 0.29, red: 0.33, 'near infrared': 
  * where the catalogue has no single value (marked "not in catalogue") it is the assessed variant named.
  */
 const PRODUCTS = {
+	'radarsat1-nrb': {
+		spec: 'NRB', domain: 'radar', abbr: 'RS1', platform: 'RADARSAT-1', instrument: 'C-band SAR', px: 10,
+		scene: 'DEMO_RS1_FINE_HH_20110718', date: '2011-07-18', site: 'CANDEMO',
+		geo: 'G2', rad: 'R4', channels: [['HH', 'co-polarised']], headline: 'HH',
+		px_rmse: 0.37, bias: -0.26, fails: [],
+		series: { sites: ['CANDEMO'], start: '2009-05-20', end: '2012-08-18', n: 9 },
+		scene_note: 'Simulated Canadian scene and reflector array. The 10 m spacing represents the Fine-mode sample only.'
+	},
+	'theos1-sr': {
+		spec: 'SR', domain: 'optical', abbr: 'THEOS1', platform: 'THEOS-1', instrument: 'TOP (MS)', px: 15,
+		scene: 'DEMO_THEOS1_MS_20220308', date: '2022-03-08', site: 'RVUS',
+		geo: 'G1', rad: 'R1', channels: [['B1', 'blue'], ['B2', 'green'], ['B3', 'red'], ['B4', 'near infrared']], headline: 'B3',
+		px_rmse: 0.44, bias: 0.005, fails: [],
+		series: { sites: ['RVUS'], start: '2021-03-02', end: '2023-09-10', n: 8 },
+		scene_note: 'Simulated scene. The example uses a 15 m multispectral pixel. The delivered product grid is unconfirmed.'
+	},
 	// ---- Surface reflectance
 	'landsat-c2-sr': {
 		spec: 'SR', domain: 'optical', abbr: 'L8', platform: 'Landsat 8', instrument: 'OLI', px: 30,

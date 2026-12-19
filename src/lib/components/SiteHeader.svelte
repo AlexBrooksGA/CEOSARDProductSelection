@@ -3,9 +3,14 @@
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import { app } from '$lib/state/app.svelte';
+	import { queryString } from '$lib/state/url';
 	import GlossaryDialog from './GlossaryDialog.svelte';
 
 	const store = app();
+	let startHref = $derived(store.navigation('/', queryString({
+		...store.explorer, way: 'env', explore: 'themes', application: undefined, guide: undefined,
+		purpose: null, guidanceVersion: null, study: undefined
+	})));
 	let glossaryOpen = $state(false);
 	let path = $derived(page.url.pathname.slice(import.meta.env.SSR ? 0 : base.length) || '/');
 	let dark = $state(false);
@@ -21,7 +26,7 @@
 
 <header class="site-header">
 	<div class="frame header-inner">
-		<a class="brand" href={store.href('/')}>
+		<a class="brand" href={startHref} title="Return to True Blue and True Green">
 			<span class="brand-mark" aria-hidden="true"></span>
 			<span>CEOS-ARD Product Explorer</span>
 			<span class="prototype mono">Prototype</span>

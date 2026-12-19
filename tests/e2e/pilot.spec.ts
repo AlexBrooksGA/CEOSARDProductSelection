@@ -87,9 +87,9 @@ test('failed imagery still allows the ocean route and unfiltered catalogue', asy
 	await page.getByRole('button', { name: 'View catalogue products' }).click();
 	await expect(page.locator('#study-heading')).toHaveText('Oceans');
 	await expect(page.getByRole('link', { name: /Explore the CEOS Database/ })).toHaveAttribute('href', 'https://database.eohandbook.com/');
-	await expect(cards(page)).toHaveCount(26);
+	await expect(cards(page)).toHaveCount(28);
 	await page.reload();
-	await expect(cards(page)).toHaveCount(26);
+	await expect(cards(page)).toHaveCount(28);
 });
 test('switch and undo with comparison, notes, restart and summary', async ({ page, context }) => {
 	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -158,7 +158,7 @@ test('wetland, forest and aquatic results use actual evidence', async ({ page })
 	await page.getByRole('button', { name: /Browse other catalogue products/ }).click();
 	await expect(page.getByRole('heading', { name: /Other catalogue products/ })).toBeFocused();
 	await expect(cards(page).first()).toBeInViewport();
-	await expect(cards(page)).toHaveCount(26);
+	await expect(cards(page)).toHaveCount(28);
 	await expect(page.getByText(/No assessed Aquatic Reflectance/)).toBeVisible();
 	await expect(page).toHaveURL(/fam=ar/);
 });
@@ -195,7 +195,7 @@ test('picker, presets and coverage work on a phone, including undo', async ({ pa
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 	await page.getByRole('button', { name: 'View catalogue products' }).click();
 	await expect(page).toHaveURL(/study=1.green.farms/);
-	await expect(cards(page)).toHaveCount(26);
+	await expect(cards(page)).toHaveCount(28);
 	await cards(page)
 		.first()
 		.getByRole('button', { name: /Add to shortlist/ })
@@ -227,7 +227,7 @@ for (const [priority, topic] of [
 		await page.reload();
 		await expect(page).toHaveURL(/host=pilot/);
 		await expect(page.locator('#study-heading')).toHaveText(topic);
-		await expect(cards(page)).toHaveCount(26);
+		await expect(cards(page)).toHaveCount(28);
 		await page.getByRole('button', { name: 'Edit environment' }).click();
 		await expect(page.locator('.opening h1')).toHaveText(topic);
 	});

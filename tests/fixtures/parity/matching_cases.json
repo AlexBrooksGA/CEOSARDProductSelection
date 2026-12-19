@@ -37,6 +37,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -108,6 +111,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -179,6 +185,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -250,6 +259,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -321,6 +333,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -392,6 +407,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -463,6 +481,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -534,6 +555,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -605,6 +629,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -676,6 +703,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -747,6 +777,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -818,6 +851,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -889,6 +925,9 @@
    "elevation_model": null,
    "coordinate_system": null,
    "data_format": null,
+   "measurement_detail": null,
+   "archive_period": null,
+   "access_conditions": null,
    "launch_or_start_year": null,
    "sensor_or_instrument_type": null,
    "ceos_ard_status": "Status unknown",
@@ -1084,27 +1123,27 @@
      "id": "aircas-l8-sr",
      "group": "Other products meeting required profile criteria",
      "states": {
-      "spatial_resolution_m": "met",
+      "spatial_resolution_m": "unknown",
       "revisit_days": "not_used",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
-     "preferred_met": 1,
-     "unknown_count": 0,
-     "summary": "Reported characteristics match the selected spatial resolution criteria."
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Manual task check — not reported: spatial resolution."
     },
     {
      "id": "aircas-l8-st",
      "group": "Other products meeting required profile criteria",
      "states": {
-      "spatial_resolution_m": "met",
+      "spatial_resolution_m": "unknown",
       "revisit_days": "not_used",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
-     "preferred_met": 1,
-     "unknown_count": 0,
-     "summary": "Reported characteristics match the selected spatial resolution criteria."
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Manual task check — not reported: spatial resolution."
     },
     {
      "id": "landsat-c2-sr",
@@ -1303,6 +1342,32 @@
     },
     {
      "id": "synspective-strix-nrb",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "revisit_days": "not_used",
+      "radiometric_bit_depth": "not_used",
+      "geographic_coverage": "not_used"
+     },
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Manual task check — not reported: spatial resolution."
+    },
+    {
+     "id": "radarsat1-nrb",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "revisit_days": "not_used",
+      "radiometric_bit_depth": "not_used",
+      "geographic_coverage": "not_used"
+     },
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Manual task check — not reported: spatial resolution."
+    },
+    {
+     "id": "theos1-sr",
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "unknown",
@@ -1630,32 +1695,6 @@
       "summary": "Reported characteristics match the selected spatial resolution criteria."
      },
      {
-      "id": "aircas-l8-sr",
-      "group": "Closer profile matches",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "not_used",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 1,
-      "unknown_count": 0,
-      "summary": "Reported characteristics match the selected spatial resolution criteria."
-     },
-     {
-      "id": "aircas-l8-st",
-      "group": "Closer profile matches",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "not_used",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 1,
-      "unknown_count": 0,
-      "summary": "Reported characteristics match the selected spatial resolution criteria."
-     },
-     {
       "id": "landsat-c2-sr",
       "group": "Closer profile matches",
       "states": {
@@ -1918,6 +1957,32 @@
       "summary": "Manual task check — not reported: spatial resolution."
      },
      {
+      "id": "aircas-l8-sr",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "not_used",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Manual task check — not reported: spatial resolution."
+     },
+     {
+      "id": "aircas-l8-st",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "not_used",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Manual task check — not reported: spatial resolution."
+     },
+     {
       "id": "novasar1-rtc",
       "group": "Other products meeting required profile criteria",
       "states": {
@@ -1970,6 +2035,19 @@
       "summary": "Manual task check — not reported: spatial resolution."
      },
      {
+      "id": "radarsat1-nrb",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "not_used",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Manual task check — not reported: spatial resolution."
+     },
+     {
       "id": "risat1a-eos04-nrb",
       "group": "Other products meeting required profile criteria",
       "states": {
@@ -1984,6 +2062,19 @@
      },
      {
       "id": "synspective-strix-nrb",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "not_used",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Manual task check — not reported: spatial resolution."
+     },
+     {
+      "id": "theos1-sr",
       "group": "Other products meeting required profile criteria",
       "states": {
        "spatial_resolution_m": "unknown",
@@ -2041,39 +2132,39 @@
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
     },
     {
      "id": "alos2-palsar2-global-mosaics-rtc",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
     },
     {
      "id": "catalyst-sentinel1-rtc",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria."
     },
     {
      "id": "catalyst-spot5-hrg-2-5m",
@@ -2132,39 +2223,39 @@
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
     },
     {
      "id": "aircas-l8-sr",
      "group": "Manual task check",
      "states": {
-      "spatial_resolution_m": "outside",
+      "spatial_resolution_m": "unknown",
       "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 0,
-     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
     },
     {
      "id": "aircas-l8-st",
      "group": "Manual task check",
      "states": {
-      "spatial_resolution_m": "outside",
+      "spatial_resolution_m": "unknown",
       "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 0,
-     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
     },
     {
      "id": "landsat-c2-sr",
@@ -2236,39 +2327,39 @@
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Manual task check — not reported: spatial resolution, nominal revisit."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
     },
     {
      "id": "nrcan-rcm-pol",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
     },
     {
      "id": "opera-rtc-sentinel1",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
     },
     {
      "id": "proba-v-l3-toc",
@@ -2314,39 +2405,39 @@
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
     },
     {
      "id": "opera-disp-sentinel1",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
     },
     {
      "id": "dea-sentinel1-rtc",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
     },
     {
      "id": "sentinel2-level2a",
@@ -2363,6 +2454,32 @@
     },
     {
      "id": "synspective-strix-nrb",
+     "group": "Manual task check",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "revisit_days": "met",
+      "radiometric_bit_depth": "not_used",
+      "geographic_coverage": "not_used"
+     },
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
+    },
+    {
+     "id": "radarsat1-nrb",
+     "group": "Manual task check",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "revisit_days": "met",
+      "radiometric_bit_depth": "not_used",
+      "geographic_coverage": "not_used"
+     },
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
+    },
+    {
+     "id": "theos1-sr",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "unknown",
@@ -2546,6 +2663,19 @@
    ],
    "groups": {
     "Closer profile matches": [
+     {
+      "id": "catalyst-sentinel1-rtc",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria."
+     },
      {
       "id": "earthdaily-constellation",
       "group": "Closer profile matches",
@@ -2667,6 +2797,32 @@
     "Other products meeting required profile criteria": [],
     "Manual task check": [
      {
+      "id": "alos2-palsar2-25m-scansar-nrb",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
+     },
+     {
+      "id": "alos2-palsar2-global-mosaics-rtc",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
+     },
+     {
       "id": "bits-float",
       "group": "Manual task check",
       "states": {
@@ -2706,33 +2862,20 @@
       "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
      },
      {
+      "id": "enmap-l2a",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
+     },
+     {
       "id": "just-over",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "met",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 0,
-      "unknown_count": 0,
-      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
-     },
-     {
-      "id": "aircas-l8-sr",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "met",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 0,
-      "unknown_count": 0,
-      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
-     },
-     {
-      "id": "aircas-l8-st",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "outside",
@@ -2797,43 +2940,69 @@
       "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
      },
      {
-      "id": "alos2-palsar2-25m-scansar-nrb",
+      "id": "nrcan-rcm-pol",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
+       "revisit_days": "met",
        "radiometric_bit_depth": "not_used",
        "geographic_coverage": "not_used"
       },
       "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
      },
      {
-      "id": "alos2-palsar2-global-mosaics-rtc",
+      "id": "opera-rtc-sentinel1",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
+       "revisit_days": "met",
        "radiometric_bit_depth": "not_used",
        "geographic_coverage": "not_used"
       },
       "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
      },
      {
-      "id": "catalyst-sentinel1-rtc",
+      "id": "ga-sentinel1-nrb",
       "group": "Manual task check",
       "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
+       "spatial_resolution_m": "outside",
+       "revisit_days": "met",
        "radiometric_bit_depth": "not_used",
        "geographic_coverage": "not_used"
       },
       "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
+     },
+     {
+      "id": "opera-disp-sentinel1",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
+     },
+     {
+      "id": "dea-sentinel1-rtc",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution criteria."
      },
      {
       "id": "catalyst-spot5-hrg-2-5m",
@@ -2862,30 +3031,43 @@
       "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
      },
      {
-      "id": "enmap-l2a",
+      "id": "aircas-l8-sr",
       "group": "Manual task check",
       "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
        "radiometric_bit_depth": "not_used",
        "geographic_coverage": "not_used"
       },
       "preferred_met": 0,
       "unknown_count": 1,
-      "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
      },
      {
-      "id": "nrcan-rcm-pol",
+      "id": "aircas-l8-st",
       "group": "Manual task check",
       "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
        "radiometric_bit_depth": "not_used",
        "geographic_coverage": "not_used"
       },
       "preferred_met": 0,
       "unknown_count": 1,
-      "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
+     },
+     {
+      "id": "nrcan-rcm-nrb",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
      },
      {
       "id": "odd-coverage",
@@ -2901,17 +3083,17 @@
       "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
      },
      {
-      "id": "opera-rtc-sentinel1",
+      "id": "radarsat1-nrb",
       "group": "Manual task check",
       "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
        "radiometric_bit_depth": "not_used",
        "geographic_coverage": "not_used"
       },
       "preferred_met": 0,
       "unknown_count": 1,
-      "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
      },
      {
       "id": "risat1a-eos04-india-mosaic",
@@ -2927,43 +3109,17 @@
       "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
      },
      {
-      "id": "ga-sentinel1-nrb",
+      "id": "synspective-strix-nrb",
       "group": "Manual task check",
       "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
        "radiometric_bit_depth": "not_used",
        "geographic_coverage": "not_used"
       },
       "preferred_met": 0,
       "unknown_count": 1,
-      "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "opera-disp-sentinel1",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "dea-sentinel1-rtc",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
      },
      {
       "id": "accent",
@@ -3005,19 +3161,6 @@
       "summary": "Manual task check — not reported: spatial resolution, nominal revisit."
      },
      {
-      "id": "nrcan-rcm-nrb",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "unknown",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 0,
-      "unknown_count": 2,
-      "summary": "Manual task check — not reported: spatial resolution, nominal revisit."
-     },
-     {
       "id": "proba-v-l3-toc",
       "group": "Manual task check",
       "states": {
@@ -3044,7 +3187,7 @@
       "summary": "Manual task check — not reported: spatial resolution, nominal revisit."
      },
      {
-      "id": "synspective-strix-nrb",
+      "id": "theos1-sr",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "unknown",
@@ -3102,39 +3245,39 @@
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
     },
     {
      "id": "alos2-palsar2-global-mosaics-rtc",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
     },
     {
      "id": "catalyst-sentinel1-rtc",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
     },
     {
      "id": "catalyst-spot5-hrg-2-5m",
@@ -3190,42 +3333,42 @@
     },
     {
      "id": "enmap-l2a",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria."
     },
     {
      "id": "aircas-l8-sr",
      "group": "Manual task check",
      "states": {
-      "spatial_resolution_m": "met",
+      "spatial_resolution_m": "unknown",
       "revisit_days": "outside",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
-     "preferred_met": 1,
-     "unknown_count": 0,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
     },
     {
      "id": "aircas-l8-st",
      "group": "Manual task check",
      "states": {
-      "spatial_resolution_m": "met",
+      "spatial_resolution_m": "unknown",
       "revisit_days": "outside",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
-     "preferred_met": 1,
-     "unknown_count": 0,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
     },
     {
      "id": "landsat-c2-sr",
@@ -3294,42 +3437,42 @@
     },
     {
      "id": "nrcan-rcm-nrb",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Manual task check — not reported: spatial resolution, nominal revisit."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
     },
     {
      "id": "nrcan-rcm-pol",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria."
     },
     {
      "id": "opera-rtc-sentinel1",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
     },
     {
      "id": "proba-v-l3-toc",
@@ -3375,39 +3518,39 @@
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
     },
     {
      "id": "opera-disp-sentinel1",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
     },
     {
      "id": "dea-sentinel1-rtc",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "not_used",
       "geographic_coverage": "not_used"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
     },
     {
      "id": "sentinel2-level2a",
@@ -3424,6 +3567,32 @@
     },
     {
      "id": "synspective-strix-nrb",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "revisit_days": "met",
+      "radiometric_bit_depth": "not_used",
+      "geographic_coverage": "not_used"
+     },
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
+    },
+    {
+     "id": "radarsat1-nrb",
+     "group": "Manual task check",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "revisit_days": "outside",
+      "radiometric_bit_depth": "not_used",
+      "geographic_coverage": "not_used"
+     },
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
+    },
+    {
+     "id": "theos1-sr",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "unknown",
@@ -3634,6 +3803,19 @@
       "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria."
      },
      {
+      "id": "enmap-l2a",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 1,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria."
+     },
+     {
       "id": "fine",
       "group": "Closer profile matches",
       "states": {
@@ -3648,6 +3830,19 @@
      },
      {
       "id": "Fine-upper",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 1,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria."
+     },
+     {
+      "id": "nrcan-rcm-pol",
       "group": "Closer profile matches",
       "states": {
        "spatial_resolution_m": "met",
@@ -3740,7 +3935,33 @@
     ],
     "Other products meeting required profile criteria": [
      {
+      "id": "nrcan-rcm-nrb",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
+     },
+     {
       "id": "odd-coverage",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
+     },
+     {
+      "id": "synspective-strix-nrb",
       "group": "Other products meeting required profile criteria",
       "states": {
        "spatial_resolution_m": "unknown",
@@ -3755,6 +3976,32 @@
     ],
     "Manual task check": [
      {
+      "id": "alos2-palsar2-25m-scansar-nrb",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 1,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
+     },
+     {
+      "id": "alos2-palsar2-global-mosaics-rtc",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 1,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
+     },
+     {
       "id": "eq-boundary",
       "group": "Manual task check",
       "states": {
@@ -3768,20 +4015,7 @@
       "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
      },
      {
-      "id": "aircas-l8-sr",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "outside",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 1,
-      "unknown_count": 0,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
-     },
-     {
-      "id": "aircas-l8-st",
+      "id": "catalyst-sentinel1-rtc",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "met",
@@ -3846,43 +4080,56 @@
       "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
      },
      {
-      "id": "alos2-palsar2-25m-scansar-nrb",
+      "id": "opera-rtc-sentinel1",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
+       "revisit_days": "outside",
        "radiometric_bit_depth": "not_used",
        "geographic_coverage": "not_used"
       },
       "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
      },
      {
-      "id": "alos2-palsar2-global-mosaics-rtc",
+      "id": "ga-sentinel1-nrb",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
+       "revisit_days": "outside",
        "radiometric_bit_depth": "not_used",
        "geographic_coverage": "not_used"
       },
       "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
      },
      {
-      "id": "catalyst-sentinel1-rtc",
+      "id": "opera-disp-sentinel1",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
+       "revisit_days": "outside",
        "radiometric_bit_depth": "not_used",
        "geographic_coverage": "not_used"
       },
       "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
+     },
+     {
+      "id": "dea-sentinel1-rtc",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 1,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria."
      },
      {
       "id": "catalyst-spot5-hrg-2-5m",
@@ -3911,85 +4158,7 @@
       "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
      },
      {
-      "id": "enmap-l2a",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "nrcan-rcm-pol",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "opera-rtc-sentinel1",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
-     },
-     {
       "id": "risat1a-eos04-india-mosaic",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "ga-sentinel1-nrb",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "opera-disp-sentinel1",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "dea-sentinel1-rtc",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "met",
@@ -4041,6 +4210,45 @@
       "summary": "Reported characteristics are outside the selected spatial resolution and nominal revisit criteria."
      },
      {
+      "id": "aircas-l8-sr",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
+     },
+     {
+      "id": "aircas-l8-st",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
+     },
+     {
+      "id": "radarsat1-nrb",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution."
+     },
+     {
       "id": "all-unknown",
       "group": "Manual task check",
       "states": {
@@ -4055,19 +4263,6 @@
      },
      {
       "id": "novasar1-rtc",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "unknown",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "not_used",
-       "geographic_coverage": "not_used"
-      },
-      "preferred_met": 0,
-      "unknown_count": 2,
-      "summary": "Manual task check — not reported: spatial resolution, nominal revisit."
-     },
-     {
-      "id": "nrcan-rcm-nrb",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "unknown",
@@ -4106,7 +4301,7 @@
       "summary": "Manual task check — not reported: spatial resolution, nominal revisit."
      },
      {
-      "id": "synspective-strix-nrb",
+      "id": "theos1-sr",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "unknown",
@@ -4498,6 +4693,32 @@
      "summary": "No application-screening criteria are active."
     },
     {
+     "id": "radarsat1-nrb",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "not_used",
+      "revisit_days": "not_used",
+      "radiometric_bit_depth": "not_used",
+      "geographic_coverage": "not_used"
+     },
+     "preferred_met": 0,
+     "unknown_count": 0,
+     "summary": "No application-screening criteria are active."
+    },
+    {
+     "id": "theos1-sr",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "not_used",
+      "revisit_days": "not_used",
+      "radiometric_bit_depth": "not_used",
+      "geographic_coverage": "not_used"
+     },
+     "preferred_met": 0,
+     "unknown_count": 0,
+     "summary": "No application-screening criteria are active."
+    },
+    {
      "id": "eq-boundary",
      "group": "Other products meeting required profile criteria",
      "states": {
@@ -5008,6 +5229,19 @@
       "summary": "No application-screening criteria are active."
      },
      {
+      "id": "radarsat1-nrb",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "not_used",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "No application-screening criteria are active."
+     },
+     {
       "id": "risat1a-eos04-nrb",
       "group": "Closer profile matches",
       "states": {
@@ -5125,6 +5359,19 @@
       "summary": "No application-screening criteria are active."
      },
      {
+      "id": "theos1-sr",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "not_used",
+       "radiometric_bit_depth": "not_used",
+       "geographic_coverage": "not_used"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "No application-screening criteria are active."
+     },
+     {
       "id": "zero",
       "group": "Closer profile matches",
       "states": {
@@ -5224,39 +5471,39 @@
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "unknown"
      },
      "preferred_met": 0,
-     "unknown_count": 3,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth, geographic coverage."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth, geographic coverage."
     },
     {
      "id": "alos2-palsar2-global-mosaics-rtc",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "catalyst-sentinel1-rtc",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "unknown"
      },
      "preferred_met": 0,
-     "unknown_count": 3,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth, geographic coverage."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth, geographic coverage."
     },
     {
      "id": "catalyst-spot5-hrg-2-5m",
@@ -5299,55 +5546,55 @@
     },
     {
      "id": "earthdaily-constellation",
-     "group": "Other products meeting required profile criteria",
+     "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
       "revisit_days": "met",
-      "radiometric_bit_depth": "met",
+      "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 0,
-     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and radiometric bit depth and geographic coverage criteria."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "enmap-l2a",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "aircas-l8-sr",
      "group": "Manual task check",
      "states": {
-      "spatial_resolution_m": "met",
+      "spatial_resolution_m": "unknown",
       "revisit_days": "met",
       "radiometric_bit_depth": "met",
       "geographic_coverage": "unknown"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and radiometric bit depth criteria. Manual task check — not reported: geographic coverage."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected nominal revisit and radiometric bit depth criteria. Manual task check — not reported: spatial resolution, geographic coverage."
     },
     {
      "id": "aircas-l8-st",
      "group": "Manual task check",
      "states": {
-      "spatial_resolution_m": "met",
+      "spatial_resolution_m": "unknown",
       "revisit_days": "met",
       "radiometric_bit_depth": "met",
       "geographic_coverage": "unknown"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and radiometric bit depth criteria. Manual task check — not reported: geographic coverage."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected nominal revisit and radiometric bit depth criteria. Manual task check — not reported: spatial resolution, geographic coverage."
     },
     {
      "id": "landsat-c2-sr",
@@ -5419,39 +5666,39 @@
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 3,
-     "summary": "Reported characteristics match the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected nominal revisit and geographic coverage criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
     },
     {
      "id": "nrcan-rcm-pol",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "opera-rtc-sentinel1",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "proba-v-l3-toc",
@@ -5497,39 +5744,39 @@
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "opera-disp-sentinel1",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "dea-sentinel1-rtc",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "sentinel2-level2a",
@@ -5549,13 +5796,39 @@
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "outside"
      },
      "preferred_met": 0,
-     "unknown_count": 3,
-     "summary": "Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
+    },
+    {
+     "id": "radarsat1-nrb",
+     "group": "Manual task check",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "revisit_days": "outside",
+      "radiometric_bit_depth": "unknown",
+      "geographic_coverage": "met"
+     },
+     "preferred_met": 0,
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
+    },
+    {
+     "id": "theos1-sr",
+     "group": "Manual task check",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "revisit_days": "unknown",
+      "radiometric_bit_depth": "unknown",
+      "geographic_coverage": "unknown"
+     },
+     "preferred_met": 0,
+     "unknown_count": 4,
+     "summary": "Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth, geographic coverage."
     },
     {
      "id": "eq-boundary",
@@ -5743,19 +6016,6 @@
       "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and radiometric bit depth and geographic coverage criteria."
      },
      {
-      "id": "earthdaily-constellation",
-      "group": "Closer profile matches",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "met",
-       "radiometric_bit_depth": "met",
-       "geographic_coverage": "met"
-      },
-      "preferred_met": 0,
-      "unknown_count": 0,
-      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and radiometric bit depth and geographic coverage criteria."
-     },
-     {
       "id": "fine",
       "group": "Closer profile matches",
       "states": {
@@ -5876,6 +6136,19 @@
       "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Reported characteristics are outside the selected radiometric bit depth criteria."
      },
      {
+      "id": "alos2-palsar2-global-mosaics-rtc",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
       "id": "constellr-lstprecision",
       "group": "Manual task check",
       "states": {
@@ -5889,30 +6162,30 @@
       "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
      },
      {
-      "id": "aircas-l8-sr",
+      "id": "earthdaily-constellation",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "met",
        "revisit_days": "met",
-       "radiometric_bit_depth": "met",
-       "geographic_coverage": "unknown"
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
       },
       "preferred_met": 0,
       "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and radiometric bit depth criteria. Manual task check — not reported: geographic coverage."
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
      },
      {
-      "id": "aircas-l8-st",
+      "id": "enmap-l2a",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "met",
        "revisit_days": "met",
-       "radiometric_bit_depth": "met",
-       "geographic_coverage": "unknown"
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
       },
       "preferred_met": 0,
       "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and radiometric bit depth criteria. Manual task check — not reported: geographic coverage."
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
      },
      {
       "id": "landsat-c2-sr",
@@ -5967,6 +6240,19 @@
       "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
      },
      {
+      "id": "nrcan-rcm-pol",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
       "id": "odd-coverage",
       "group": "Manual task check",
       "states": {
@@ -5978,6 +6264,58 @@
       "preferred_met": 0,
       "unknown_count": 1,
       "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected radiometric bit depth and geographic coverage criteria. Manual task check — not reported: spatial resolution."
+     },
+     {
+      "id": "opera-rtc-sentinel1",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "ga-sentinel1-nrb",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "opera-disp-sentinel1",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "dea-sentinel1-rtc",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
      },
      {
       "id": "sentinel2-level2a",
@@ -5993,17 +6331,30 @@
       "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
      },
      {
-      "id": "alos2-palsar2-global-mosaics-rtc",
+      "id": "alos2-palsar2-25m-scansar-nrb",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
+       "revisit_days": "met",
        "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
+       "geographic_coverage": "unknown"
       },
       "preferred_met": 0,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth, geographic coverage."
+     },
+     {
+      "id": "catalyst-sentinel1-rtc",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "unknown"
+      },
+      "preferred_met": 0,
+      "unknown_count": 2,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth, geographic coverage."
      },
      {
       "id": "desis-l2a",
@@ -6019,43 +6370,56 @@
       "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
      },
      {
-      "id": "enmap-l2a",
+      "id": "aircas-l8-sr",
       "group": "Manual task check",
       "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "met",
+       "geographic_coverage": "unknown"
       },
       "preferred_met": 0,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+      "summary": "Reported characteristics match the selected nominal revisit and radiometric bit depth criteria. Manual task check — not reported: spatial resolution, geographic coverage."
      },
      {
-      "id": "nrcan-rcm-pol",
+      "id": "aircas-l8-st",
       "group": "Manual task check",
       "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "met",
+       "geographic_coverage": "unknown"
       },
       "preferred_met": 0,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+      "summary": "Reported characteristics match the selected nominal revisit and radiometric bit depth criteria. Manual task check — not reported: spatial resolution, geographic coverage."
      },
      {
-      "id": "opera-rtc-sentinel1",
+      "id": "nrcan-rcm-nrb",
       "group": "Manual task check",
       "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
        "radiometric_bit_depth": "unknown",
        "geographic_coverage": "met"
       },
       "preferred_met": 0,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+      "summary": "Reported characteristics match the selected nominal revisit and geographic coverage criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
+     },
+     {
+      "id": "radarsat1-nrb",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 2,
+      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
      },
      {
       "id": "risat1a-eos04-india-mosaic",
@@ -6071,69 +6435,17 @@
       "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
      },
      {
-      "id": "ga-sentinel1-nrb",
+      "id": "synspective-strix-nrb",
       "group": "Manual task check",
       "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
        "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
+       "geographic_coverage": "outside"
       },
       "preferred_met": 0,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
-     },
-     {
-      "id": "opera-disp-sentinel1",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
-      },
-      "preferred_met": 0,
-      "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
-     },
-     {
-      "id": "dea-sentinel1-rtc",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
-      },
-      "preferred_met": 0,
-      "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
-     },
-     {
-      "id": "alos2-palsar2-25m-scansar-nrb",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 3,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth, geographic coverage."
-     },
-     {
-      "id": "catalyst-sentinel1-rtc",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 3,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth, geographic coverage."
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
      },
      {
       "id": "catalyst-spot5-hrg-2-5m",
@@ -6162,19 +6474,6 @@
       "summary": "Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth."
      },
      {
-      "id": "nrcan-rcm-nrb",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "unknown",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
-      },
-      "preferred_met": 0,
-      "unknown_count": 3,
-      "summary": "Reported characteristics match the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth."
-     },
-     {
       "id": "proba-v-l3-toc",
       "group": "Manual task check",
       "states": {
@@ -6186,19 +6485,6 @@
       "preferred_met": 0,
       "unknown_count": 3,
       "summary": "Reported characteristics match the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth."
-     },
-     {
-      "id": "synspective-strix-nrb",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "unknown",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "outside"
-      },
-      "preferred_met": 0,
-      "unknown_count": 3,
-      "summary": "Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth."
      },
      {
       "id": "accent",
@@ -6228,6 +6514,19 @@
      },
      {
       "id": "risat1a-eos04-nrb",
+      "group": "Manual task check",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "unknown",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "unknown"
+      },
+      "preferred_met": 0,
+      "unknown_count": 4,
+      "summary": "Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth, geographic coverage."
+     },
+     {
+      "id": "theos1-sr",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "unknown",
@@ -6285,39 +6584,39 @@
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "unknown"
      },
      "preferred_met": 0,
-     "unknown_count": 3,
-     "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth, geographic coverage."
+     "unknown_count": 2,
+     "summary": "Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth, geographic coverage."
     },
     {
      "id": "alos2-palsar2-global-mosaics-rtc",
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 1,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "catalyst-sentinel1-rtc",
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "met",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "unknown"
      },
      "preferred_met": 1,
-     "unknown_count": 3,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth, geographic coverage."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: radiometric bit depth, geographic coverage."
     },
     {
      "id": "catalyst-spot5-hrg-2-5m",
@@ -6364,51 +6663,51 @@
      "states": {
       "spatial_resolution_m": "met",
       "revisit_days": "met",
-      "radiometric_bit_depth": "met",
+      "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
-     "preferred_met": 4,
-     "unknown_count": 0,
-     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and radiometric bit depth and geographic coverage criteria."
+     "preferred_met": 3,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "enmap-l2a",
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
-     "preferred_met": 1,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "preferred_met": 2,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit and geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "aircas-l8-sr",
      "group": "Other products meeting required profile criteria",
      "states": {
-      "spatial_resolution_m": "outside",
+      "spatial_resolution_m": "unknown",
       "revisit_days": "outside",
       "radiometric_bit_depth": "met",
       "geographic_coverage": "unknown"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected radiometric bit depth criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: geographic coverage."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected radiometric bit depth criteria. Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution, geographic coverage."
     },
     {
      "id": "aircas-l8-st",
      "group": "Other products meeting required profile criteria",
      "states": {
-      "spatial_resolution_m": "outside",
+      "spatial_resolution_m": "unknown",
       "revisit_days": "outside",
       "radiometric_bit_depth": "met",
       "geographic_coverage": "unknown"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected radiometric bit depth criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: geographic coverage."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected radiometric bit depth criteria. Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution, geographic coverage."
     },
     {
      "id": "landsat-c2-sr",
@@ -6480,39 +6779,39 @@
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
-     "preferred_met": 1,
-     "unknown_count": 3,
-     "summary": "Reported characteristics match the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth."
+     "preferred_met": 2,
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected nominal revisit and geographic coverage criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
     },
     {
      "id": "nrcan-rcm-pol",
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
-     "preferred_met": 1,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "preferred_met": 2,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit and geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "opera-rtc-sentinel1",
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 1,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "proba-v-l3-toc",
@@ -6558,39 +6857,39 @@
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 1,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "opera-disp-sentinel1",
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 1,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "dea-sentinel1-rtc",
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "outside",
-      "revisit_days": "unknown",
+      "revisit_days": "outside",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "met"
      },
      "preferred_met": 1,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "sentinel2-level2a",
@@ -6610,13 +6909,39 @@
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "radiometric_bit_depth": "unknown",
       "geographic_coverage": "outside"
      },
+     "preferred_met": 1,
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
+    },
+    {
+     "id": "radarsat1-nrb",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "revisit_days": "outside",
+      "radiometric_bit_depth": "unknown",
+      "geographic_coverage": "met"
+     },
+     "preferred_met": 1,
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
+    },
+    {
+     "id": "theos1-sr",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "revisit_days": "unknown",
+      "radiometric_bit_depth": "unknown",
+      "geographic_coverage": "unknown"
+     },
      "preferred_met": 0,
-     "unknown_count": 3,
-     "summary": "Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth."
+     "unknown_count": 4,
+     "summary": "Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth, geographic coverage."
     },
     {
      "id": "eq-boundary",
@@ -6791,19 +7116,6 @@
    "groups": {
     "Closer profile matches": [
      {
-      "id": "earthdaily-constellation",
-      "group": "Closer profile matches",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "met",
-       "radiometric_bit_depth": "met",
-       "geographic_coverage": "met"
-      },
-      "preferred_met": 4,
-      "unknown_count": 0,
-      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and radiometric bit depth and geographic coverage criteria."
-     },
-     {
       "id": "fine",
       "group": "Closer profile matches",
       "states": {
@@ -6897,6 +7209,19 @@
       "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Reported characteristics are outside the selected radiometric bit depth criteria."
      },
      {
+      "id": "earthdaily-constellation",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 3,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected spatial resolution and nominal revisit and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
       "id": "sentinel2-level2a",
       "group": "Other products meeting required profile criteria",
       "states": {
@@ -6923,6 +7248,45 @@
       "summary": "Reported characteristics match the selected radiometric bit depth and geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria."
      },
      {
+      "id": "enmap-l2a",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 2,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected nominal revisit and geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "nrcan-rcm-pol",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 2,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected nominal revisit and geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "nrcan-rcm-nrb",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 2,
+      "unknown_count": 2,
+      "summary": "Reported characteristics match the selected nominal revisit and geographic coverage criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
+     },
+     {
       "id": "eq-boundary",
       "group": "Other products meeting required profile criteria",
       "states": {
@@ -6936,6 +7300,19 @@
       "summary": "Reported characteristics match the selected radiometric bit depth criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit and geographic coverage criteria."
      },
      {
+      "id": "alos2-palsar2-global-mosaics-rtc",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 1,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
       "id": "constellr-lstprecision",
       "group": "Other products meeting required profile criteria",
       "states": {
@@ -6947,32 +7324,6 @@
       "preferred_met": 1,
       "unknown_count": 1,
       "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected spatial resolution and geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
-     },
-     {
-      "id": "aircas-l8-sr",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "outside",
-       "radiometric_bit_depth": "met",
-       "geographic_coverage": "unknown"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected radiometric bit depth criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: geographic coverage."
-     },
-     {
-      "id": "aircas-l8-st",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "outside",
-       "radiometric_bit_depth": "met",
-       "geographic_coverage": "unknown"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected radiometric bit depth criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: geographic coverage."
      },
      {
       "id": "landsat-c2-sr",
@@ -7040,17 +7391,69 @@
       "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected radiometric bit depth and geographic coverage criteria. Manual task check — not reported: spatial resolution."
      },
      {
-      "id": "alos2-palsar2-global-mosaics-rtc",
+      "id": "opera-rtc-sentinel1",
       "group": "Other products meeting required profile criteria",
       "states": {
        "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
+       "revisit_days": "outside",
        "radiometric_bit_depth": "unknown",
        "geographic_coverage": "met"
       },
       "preferred_met": 1,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "ga-sentinel1-nrb",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 1,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "opera-disp-sentinel1",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 1,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "dea-sentinel1-rtc",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "outside",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 1,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "catalyst-sentinel1-rtc",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "met",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "unknown"
+      },
+      "preferred_met": 1,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: radiometric bit depth, geographic coverage."
      },
      {
       "id": "desis-l2a",
@@ -7066,43 +7469,43 @@
       "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
      },
      {
-      "id": "enmap-l2a",
+      "id": "aircas-l8-sr",
       "group": "Other products meeting required profile criteria",
       "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "met",
+       "geographic_coverage": "unknown"
       },
       "preferred_met": 1,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+      "summary": "Reported characteristics match the selected radiometric bit depth criteria. Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution, geographic coverage."
      },
      {
-      "id": "nrcan-rcm-pol",
+      "id": "aircas-l8-st",
       "group": "Other products meeting required profile criteria",
       "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "outside",
+       "radiometric_bit_depth": "met",
+       "geographic_coverage": "unknown"
       },
       "preferred_met": 1,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+      "summary": "Reported characteristics match the selected radiometric bit depth criteria. Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution, geographic coverage."
      },
      {
-      "id": "opera-rtc-sentinel1",
+      "id": "radarsat1-nrb",
       "group": "Other products meeting required profile criteria",
       "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "outside",
        "radiometric_bit_depth": "unknown",
        "geographic_coverage": "met"
       },
       "preferred_met": 1,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
+      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected nominal revisit criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
      },
      {
       "id": "risat1a-eos04-india-mosaic",
@@ -7118,56 +7521,17 @@
       "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
      },
      {
-      "id": "ga-sentinel1-nrb",
+      "id": "synspective-strix-nrb",
       "group": "Other products meeting required profile criteria",
       "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "met",
        "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
+       "geographic_coverage": "outside"
       },
       "preferred_met": 1,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
-     },
-     {
-      "id": "opera-disp-sentinel1",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
-      },
-      "preferred_met": 1,
-      "unknown_count": 2,
-      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
-     },
-     {
-      "id": "dea-sentinel1-rtc",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
-      },
-      "preferred_met": 1,
-      "unknown_count": 2,
-      "summary": "Reported characteristics match the selected geographic coverage criteria. Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth."
-     },
-     {
-      "id": "catalyst-sentinel1-rtc",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "spatial_resolution_m": "met",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "unknown"
-      },
-      "preferred_met": 1,
-      "unknown_count": 3,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth, geographic coverage."
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, radiometric bit depth."
      },
      {
       "id": "catalyst-spot5-hrg-2-5m",
@@ -7181,19 +7545,6 @@
       "preferred_met": 1,
       "unknown_count": 3,
       "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth, geographic coverage."
-     },
-     {
-      "id": "nrcan-rcm-nrb",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "spatial_resolution_m": "unknown",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "met"
-      },
-      "preferred_met": 1,
-      "unknown_count": 3,
-      "summary": "Reported characteristics match the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth."
      },
      {
       "id": "proba-v-l3-toc",
@@ -7226,29 +7577,16 @@
       "group": "Other products meeting required profile criteria",
       "states": {
        "spatial_resolution_m": "outside",
-       "revisit_days": "unknown",
+       "revisit_days": "outside",
        "radiometric_bit_depth": "unknown",
        "geographic_coverage": "unknown"
       },
       "preferred_met": 0,
-      "unknown_count": 3,
-      "summary": "Reported characteristics are outside the selected spatial resolution criteria. Manual task check — not reported: nominal revisit, radiometric bit depth, geographic coverage."
+      "unknown_count": 2,
+      "summary": "Reported characteristics are outside the selected spatial resolution and nominal revisit criteria. Manual task check — not reported: radiometric bit depth, geographic coverage."
      },
      {
       "id": "novasar1-rtc",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "spatial_resolution_m": "unknown",
-       "revisit_days": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "geographic_coverage": "outside"
-      },
-      "preferred_met": 0,
-      "unknown_count": 3,
-      "summary": "Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth."
-     },
-     {
-      "id": "synspective-strix-nrb",
       "group": "Other products meeting required profile criteria",
       "states": {
        "spatial_resolution_m": "unknown",
@@ -7288,6 +7626,19 @@
      },
      {
       "id": "risat1a-eos04-nrb",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "revisit_days": "unknown",
+       "radiometric_bit_depth": "unknown",
+       "geographic_coverage": "unknown"
+      },
+      "preferred_met": 0,
+      "unknown_count": 4,
+      "summary": "Manual task check — not reported: spatial resolution, nominal revisit, radiometric bit depth, geographic coverage."
+     },
+     {
+      "id": "theos1-sr",
       "group": "Other products meeting required profile criteria",
       "states": {
        "spatial_resolution_m": "unknown",
@@ -7347,12 +7698,12 @@
      "states": {
       "geographic_coverage": "unknown",
       "radiometric_bit_depth": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "spatial_resolution_m": "met"
      },
-     "preferred_met": 0,
-     "unknown_count": 3,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: geographic coverage, radiometric bit depth, nominal revisit."
+     "preferred_met": 1,
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Manual task check — not reported: geographic coverage, radiometric bit depth."
     },
     {
      "id": "alos2-palsar2-global-mosaics-rtc",
@@ -7360,12 +7711,12 @@
      "states": {
       "geographic_coverage": "met",
       "radiometric_bit_depth": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "spatial_resolution_m": "met"
      },
-     "preferred_met": 1,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected geographic coverage and spatial resolution criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+     "preferred_met": 2,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected geographic coverage and nominal revisit and spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "catalyst-sentinel1-rtc",
@@ -7373,12 +7724,12 @@
      "states": {
       "geographic_coverage": "unknown",
       "radiometric_bit_depth": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "spatial_resolution_m": "met"
      },
-     "preferred_met": 0,
-     "unknown_count": 3,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: geographic coverage, radiometric bit depth, nominal revisit."
+     "preferred_met": 1,
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Manual task check — not reported: geographic coverage, radiometric bit depth."
     },
     {
      "id": "catalyst-spot5-hrg-2-5m",
@@ -7421,16 +7772,16 @@
     },
     {
      "id": "earthdaily-constellation",
-     "group": "Other products meeting required profile criteria",
+     "group": "Manual task check",
      "states": {
       "geographic_coverage": "met",
-      "radiometric_bit_depth": "met",
+      "radiometric_bit_depth": "unknown",
       "revisit_days": "met",
       "spatial_resolution_m": "met"
      },
      "preferred_met": 2,
-     "unknown_count": 0,
-     "summary": "Reported characteristics match the selected geographic coverage and radiometric bit depth and nominal revisit and spatial resolution criteria."
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected geographic coverage and nominal revisit and spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "enmap-l2a",
@@ -7438,38 +7789,38 @@
      "states": {
       "geographic_coverage": "met",
       "radiometric_bit_depth": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "spatial_resolution_m": "met"
      },
-     "preferred_met": 1,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected geographic coverage and spatial resolution criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+     "preferred_met": 2,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected geographic coverage and nominal revisit and spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "aircas-l8-sr",
-     "group": "Other products meeting required profile criteria",
+     "group": "Manual task check",
      "states": {
       "geographic_coverage": "unknown",
       "radiometric_bit_depth": "met",
       "revisit_days": "met",
-      "spatial_resolution_m": "met"
+      "spatial_resolution_m": "unknown"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected radiometric bit depth and nominal revisit and spatial resolution criteria. Manual task check — not reported: geographic coverage."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected radiometric bit depth and nominal revisit criteria. Manual task check — not reported: geographic coverage, spatial resolution."
     },
     {
      "id": "aircas-l8-st",
-     "group": "Other products meeting required profile criteria",
+     "group": "Manual task check",
      "states": {
       "geographic_coverage": "unknown",
       "radiometric_bit_depth": "met",
       "revisit_days": "met",
-      "spatial_resolution_m": "met"
+      "spatial_resolution_m": "unknown"
      },
      "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected radiometric bit depth and nominal revisit and spatial resolution criteria. Manual task check — not reported: geographic coverage."
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected radiometric bit depth and nominal revisit criteria. Manual task check — not reported: geographic coverage, spatial resolution."
     },
     {
      "id": "landsat-c2-sr",
@@ -7542,12 +7893,12 @@
      "states": {
       "geographic_coverage": "outside",
       "radiometric_bit_depth": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "spatial_resolution_m": "unknown"
      },
-     "preferred_met": 0,
-     "unknown_count": 3,
-     "summary": "Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit, spatial resolution."
+     "preferred_met": 1,
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, spatial resolution."
     },
     {
      "id": "nrcan-rcm-pol",
@@ -7555,12 +7906,12 @@
      "states": {
       "geographic_coverage": "outside",
       "radiometric_bit_depth": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "spatial_resolution_m": "met"
      },
-     "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+     "preferred_met": 1,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "opera-rtc-sentinel1",
@@ -7568,12 +7919,12 @@
      "states": {
       "geographic_coverage": "met",
       "radiometric_bit_depth": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "spatial_resolution_m": "met"
      },
-     "preferred_met": 1,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected geographic coverage and spatial resolution criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+     "preferred_met": 2,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected geographic coverage and nominal revisit and spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "proba-v-l3-toc",
@@ -7620,12 +7971,12 @@
      "states": {
       "geographic_coverage": "outside",
       "radiometric_bit_depth": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "spatial_resolution_m": "met"
      },
-     "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+     "preferred_met": 1,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "opera-disp-sentinel1",
@@ -7633,12 +7984,12 @@
      "states": {
       "geographic_coverage": "outside",
       "radiometric_bit_depth": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "spatial_resolution_m": "met"
      },
-     "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+     "preferred_met": 1,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "dea-sentinel1-rtc",
@@ -7646,12 +7997,12 @@
      "states": {
       "geographic_coverage": "outside",
       "radiometric_bit_depth": "unknown",
-      "revisit_days": "unknown",
+      "revisit_days": "met",
       "spatial_resolution_m": "met"
      },
-     "preferred_met": 0,
-     "unknown_count": 2,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+     "preferred_met": 1,
+     "unknown_count": 1,
+     "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
     },
     {
      "id": "sentinel2-level2a",
@@ -7672,12 +8023,38 @@
      "states": {
       "geographic_coverage": "outside",
       "radiometric_bit_depth": "unknown",
+      "revisit_days": "met",
+      "spatial_resolution_m": "unknown"
+     },
+     "preferred_met": 1,
+     "unknown_count": 2,
+     "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, spatial resolution."
+    },
+    {
+     "id": "radarsat1-nrb",
+     "group": "Manual task check",
+     "states": {
+      "geographic_coverage": "outside",
+      "radiometric_bit_depth": "unknown",
+      "revisit_days": "outside",
+      "spatial_resolution_m": "unknown"
+     },
+     "preferred_met": 0,
+     "unknown_count": 2,
+     "summary": "Reported characteristics are outside the selected geographic coverage and nominal revisit criteria. Manual task check — not reported: radiometric bit depth, spatial resolution."
+    },
+    {
+     "id": "theos1-sr",
+     "group": "Manual task check",
+     "states": {
+      "geographic_coverage": "unknown",
+      "radiometric_bit_depth": "unknown",
       "revisit_days": "unknown",
       "spatial_resolution_m": "unknown"
      },
      "preferred_met": 0,
-     "unknown_count": 3,
-     "summary": "Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit, spatial resolution."
+     "unknown_count": 4,
+     "summary": "Manual task check — not reported: geographic coverage, radiometric bit depth, nominal revisit, spatial resolution."
     },
     {
      "id": "eq-boundary",
@@ -7852,19 +8229,6 @@
    "groups": {
     "Closer profile matches": [
      {
-      "id": "earthdaily-constellation",
-      "group": "Closer profile matches",
-      "states": {
-       "geographic_coverage": "met",
-       "radiometric_bit_depth": "met",
-       "revisit_days": "met",
-       "spatial_resolution_m": "met"
-      },
-      "preferred_met": 2,
-      "unknown_count": 0,
-      "summary": "Reported characteristics match the selected geographic coverage and radiometric bit depth and nominal revisit and spatial resolution criteria."
-     },
-     {
       "id": "fine",
       "group": "Closer profile matches",
       "states": {
@@ -7956,35 +8320,48 @@
       "preferred_met": 1,
       "unknown_count": 0,
       "summary": "Reported characteristics match the selected radiometric bit depth and nominal revisit and spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria."
-     },
-     {
-      "id": "aircas-l8-sr",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "geographic_coverage": "unknown",
-       "radiometric_bit_depth": "met",
-       "revisit_days": "met",
-       "spatial_resolution_m": "met"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected radiometric bit depth and nominal revisit and spatial resolution criteria. Manual task check — not reported: geographic coverage."
-     },
-     {
-      "id": "aircas-l8-st",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "geographic_coverage": "unknown",
-       "radiometric_bit_depth": "met",
-       "revisit_days": "met",
-       "spatial_resolution_m": "met"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected radiometric bit depth and nominal revisit and spatial resolution criteria. Manual task check — not reported: geographic coverage."
      }
     ],
     "Manual task check": [
+     {
+      "id": "alos2-palsar2-global-mosaics-rtc",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "met",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "met"
+      },
+      "preferred_met": 2,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected geographic coverage and nominal revisit and spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "earthdaily-constellation",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "met",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "met"
+      },
+      "preferred_met": 2,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected geographic coverage and nominal revisit and spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "enmap-l2a",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "met",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "met"
+      },
+      "preferred_met": 2,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected geographic coverage and nominal revisit and spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
+     },
      {
       "id": "landsat-c2-sr",
       "group": "Manual task check",
@@ -8000,6 +8377,19 @@
      },
      {
       "id": "landsat-c2-st",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "met",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "met"
+      },
+      "preferred_met": 2,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected geographic coverage and nominal revisit and spatial resolution criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "opera-rtc-sentinel1",
       "group": "Manual task check",
       "states": {
        "geographic_coverage": "met",
@@ -8077,6 +8467,19 @@
       "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
      },
      {
+      "id": "nrcan-rcm-pol",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "outside",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "met"
+      },
+      "preferred_met": 1,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
       "id": "odd-coverage",
       "group": "Manual task check",
       "states": {
@@ -8090,17 +8493,69 @@
       "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected geographic coverage and radiometric bit depth criteria. Manual task check — not reported: spatial resolution."
      },
      {
-      "id": "alos2-palsar2-global-mosaics-rtc",
+      "id": "ga-sentinel1-nrb",
       "group": "Manual task check",
       "states": {
-       "geographic_coverage": "met",
+       "geographic_coverage": "outside",
        "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "met"
+      },
+      "preferred_met": 1,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "opera-disp-sentinel1",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "outside",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "met"
+      },
+      "preferred_met": 1,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "dea-sentinel1-rtc",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "outside",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "met"
+      },
+      "preferred_met": 1,
+      "unknown_count": 1,
+      "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth."
+     },
+     {
+      "id": "alos2-palsar2-25m-scansar-nrb",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "unknown",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
        "spatial_resolution_m": "met"
       },
       "preferred_met": 1,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected geographic coverage and spatial resolution criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+      "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Manual task check — not reported: geographic coverage, radiometric bit depth."
+     },
+     {
+      "id": "catalyst-sentinel1-rtc",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "unknown",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "met"
+      },
+      "preferred_met": 1,
+      "unknown_count": 2,
+      "summary": "Reported characteristics match the selected nominal revisit and spatial resolution criteria. Manual task check — not reported: geographic coverage, radiometric bit depth."
      },
      {
       "id": "desis-l2a",
@@ -8116,30 +8571,56 @@
       "summary": "Reported characteristics match the selected geographic coverage and spatial resolution criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
      },
      {
-      "id": "enmap-l2a",
+      "id": "aircas-l8-sr",
       "group": "Manual task check",
       "states": {
-       "geographic_coverage": "met",
-       "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
-       "spatial_resolution_m": "met"
+       "geographic_coverage": "unknown",
+       "radiometric_bit_depth": "met",
+       "revisit_days": "met",
+       "spatial_resolution_m": "unknown"
       },
       "preferred_met": 1,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected geographic coverage and spatial resolution criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+      "summary": "Reported characteristics match the selected radiometric bit depth and nominal revisit criteria. Manual task check — not reported: geographic coverage, spatial resolution."
      },
      {
-      "id": "opera-rtc-sentinel1",
+      "id": "aircas-l8-st",
       "group": "Manual task check",
       "states": {
-       "geographic_coverage": "met",
-       "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
-       "spatial_resolution_m": "met"
+       "geographic_coverage": "unknown",
+       "radiometric_bit_depth": "met",
+       "revisit_days": "met",
+       "spatial_resolution_m": "unknown"
       },
       "preferred_met": 1,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected geographic coverage and spatial resolution criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+      "summary": "Reported characteristics match the selected radiometric bit depth and nominal revisit criteria. Manual task check — not reported: geographic coverage, spatial resolution."
+     },
+     {
+      "id": "nrcan-rcm-nrb",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "outside",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "unknown"
+      },
+      "preferred_met": 1,
+      "unknown_count": 2,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, spatial resolution."
+     },
+     {
+      "id": "synspective-strix-nrb",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "outside",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "met",
+       "spatial_resolution_m": "unknown"
+      },
+      "preferred_met": 1,
+      "unknown_count": 2,
+      "summary": "Reported characteristics match the selected nominal revisit criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, spatial resolution."
      },
      {
       "id": "proba-v-l3-toc",
@@ -8181,17 +8662,17 @@
       "summary": "Reported characteristics are outside the selected geographic coverage and radiometric bit depth and nominal revisit and spatial resolution criteria."
      },
      {
-      "id": "nrcan-rcm-pol",
+      "id": "radarsat1-nrb",
       "group": "Manual task check",
       "states": {
        "geographic_coverage": "outside",
        "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
-       "spatial_resolution_m": "met"
+       "revisit_days": "outside",
+       "spatial_resolution_m": "unknown"
       },
       "preferred_met": 0,
       "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
+      "summary": "Reported characteristics are outside the selected geographic coverage and nominal revisit criteria. Manual task check — not reported: radiometric bit depth, spatial resolution."
      },
      {
       "id": "risat1a-eos04-india-mosaic",
@@ -8205,71 +8686,6 @@
       "preferred_met": 0,
       "unknown_count": 2,
       "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
-     },
-     {
-      "id": "ga-sentinel1-nrb",
-      "group": "Manual task check",
-      "states": {
-       "geographic_coverage": "outside",
-       "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
-       "spatial_resolution_m": "met"
-      },
-      "preferred_met": 0,
-      "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
-     },
-     {
-      "id": "opera-disp-sentinel1",
-      "group": "Manual task check",
-      "states": {
-       "geographic_coverage": "outside",
-       "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
-       "spatial_resolution_m": "met"
-      },
-      "preferred_met": 0,
-      "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
-     },
-     {
-      "id": "dea-sentinel1-rtc",
-      "group": "Manual task check",
-      "states": {
-       "geographic_coverage": "outside",
-       "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
-       "spatial_resolution_m": "met"
-      },
-      "preferred_met": 0,
-      "unknown_count": 2,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit."
-     },
-     {
-      "id": "alos2-palsar2-25m-scansar-nrb",
-      "group": "Manual task check",
-      "states": {
-       "geographic_coverage": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
-       "spatial_resolution_m": "met"
-      },
-      "preferred_met": 0,
-      "unknown_count": 3,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: geographic coverage, radiometric bit depth, nominal revisit."
-     },
-     {
-      "id": "catalyst-sentinel1-rtc",
-      "group": "Manual task check",
-      "states": {
-       "geographic_coverage": "unknown",
-       "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
-       "spatial_resolution_m": "met"
-      },
-      "preferred_met": 0,
-      "unknown_count": 3,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: geographic coverage, radiometric bit depth, nominal revisit."
      },
      {
       "id": "catalyst-spot5-hrg-2-5m",
@@ -8286,32 +8702,6 @@
      },
      {
       "id": "novasar1-rtc",
-      "group": "Manual task check",
-      "states": {
-       "geographic_coverage": "outside",
-       "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
-       "spatial_resolution_m": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 3,
-      "summary": "Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit, spatial resolution."
-     },
-     {
-      "id": "nrcan-rcm-nrb",
-      "group": "Manual task check",
-      "states": {
-       "geographic_coverage": "outside",
-       "radiometric_bit_depth": "unknown",
-       "revisit_days": "unknown",
-       "spatial_resolution_m": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 3,
-      "summary": "Reported characteristics are outside the selected geographic coverage criteria. Manual task check — not reported: radiometric bit depth, nominal revisit, spatial resolution."
-     },
-     {
-      "id": "synspective-strix-nrb",
       "group": "Manual task check",
       "states": {
        "geographic_coverage": "outside",
@@ -8351,6 +8741,19 @@
      },
      {
       "id": "risat1a-eos04-nrb",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "unknown",
+       "radiometric_bit_depth": "unknown",
+       "revisit_days": "unknown",
+       "spatial_resolution_m": "unknown"
+      },
+      "preferred_met": 0,
+      "unknown_count": 4,
+      "summary": "Manual task check — not reported: geographic coverage, radiometric bit depth, nominal revisit, spatial resolution."
+     },
+     {
+      "id": "theos1-sr",
       "group": "Manual task check",
       "states": {
        "geographic_coverage": "unknown",
@@ -8652,6 +9055,26 @@
      "summary": "Reported characteristics match the selected geographic coverage criteria."
     },
     {
+     "id": "radarsat1-nrb",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "geographic_coverage": "met"
+     },
+     "preferred_met": 0,
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected geographic coverage criteria."
+    },
+    {
+     "id": "theos1-sr",
+     "group": "Manual task check",
+     "states": {
+      "geographic_coverage": "unknown"
+     },
+     "preferred_met": 0,
+     "unknown_count": 1,
+     "summary": "Manual task check — not reported: geographic coverage."
+    },
+    {
      "id": "eq-boundary",
      "group": "Other products meeting required profile criteria",
      "states": {
@@ -8985,6 +9408,16 @@
       "summary": "Reported characteristics match the selected geographic coverage criteria."
      },
      {
+      "id": "radarsat1-nrb",
+      "group": "Closer profile matches",
+      "states": {
+       "geographic_coverage": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected geographic coverage criteria."
+     },
+     {
       "id": "risat1a-eos04-india-mosaic",
       "group": "Closer profile matches",
       "states": {
@@ -9168,6 +9601,16 @@
       "summary": "Manual task check — not reported: geographic coverage."
      },
      {
+      "id": "theos1-sr",
+      "group": "Manual task check",
+      "states": {
+       "geographic_coverage": "unknown"
+      },
+      "preferred_met": 0,
+      "unknown_count": 1,
+      "summary": "Manual task check — not reported: geographic coverage."
+     },
+     {
       "id": "accent",
       "group": "Manual task check",
       "states": {
@@ -9302,23 +9745,23 @@
      "id": "aircas-l8-sr",
      "group": "Other products meeting required profile criteria",
      "states": {
-      "spatial_resolution_m": "met",
+      "spatial_resolution_m": "unknown",
       "swath_width_km": "unknown"
      },
-     "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: swath width km."
+     "preferred_met": 0,
+     "unknown_count": 2,
+     "summary": "Manual task check — not reported: spatial resolution, swath width km."
     },
     {
      "id": "aircas-l8-st",
      "group": "Other products meeting required profile criteria",
      "states": {
-      "spatial_resolution_m": "met",
+      "spatial_resolution_m": "unknown",
       "swath_width_km": "unknown"
      },
-     "preferred_met": 1,
-     "unknown_count": 1,
-     "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: swath width km."
+     "preferred_met": 0,
+     "unknown_count": 2,
+     "summary": "Manual task check — not reported: spatial resolution, swath width km."
     },
     {
      "id": "landsat-c2-sr",
@@ -9487,6 +9930,28 @@
     },
     {
      "id": "synspective-strix-nrb",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "swath_width_km": "unknown"
+     },
+     "preferred_met": 0,
+     "unknown_count": 2,
+     "summary": "Manual task check — not reported: spatial resolution, swath width km."
+    },
+    {
+     "id": "radarsat1-nrb",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "unknown",
+      "swath_width_km": "unknown"
+     },
+     "preferred_met": 0,
+     "unknown_count": 2,
+     "summary": "Manual task check — not reported: spatial resolution, swath width km."
+    },
+    {
+     "id": "theos1-sr",
      "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "unknown",
@@ -9787,28 +10252,6 @@
       "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: swath width km."
      },
      {
-      "id": "aircas-l8-sr",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "spatial_resolution_m": "met",
-       "swath_width_km": "unknown"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: swath width km."
-     },
-     {
-      "id": "aircas-l8-st",
-      "group": "Other products meeting required profile criteria",
-      "states": {
-       "spatial_resolution_m": "met",
-       "swath_width_km": "unknown"
-      },
-      "preferred_met": 1,
-      "unknown_count": 1,
-      "summary": "Reported characteristics match the selected spatial resolution criteria. Manual task check — not reported: swath width km."
-     },
-     {
       "id": "landsat-c2-sr",
       "group": "Other products meeting required profile criteria",
       "states": {
@@ -10007,6 +10450,28 @@
       "summary": "Manual task check — not reported: spatial resolution, swath width km."
      },
      {
+      "id": "aircas-l8-sr",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "swath_width_km": "unknown"
+      },
+      "preferred_met": 0,
+      "unknown_count": 2,
+      "summary": "Manual task check — not reported: spatial resolution, swath width km."
+     },
+     {
+      "id": "aircas-l8-st",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "swath_width_km": "unknown"
+      },
+      "preferred_met": 0,
+      "unknown_count": 2,
+      "summary": "Manual task check — not reported: spatial resolution, swath width km."
+     },
+     {
       "id": "novasar1-rtc",
       "group": "Other products meeting required profile criteria",
       "states": {
@@ -10051,6 +10516,17 @@
       "summary": "Manual task check — not reported: spatial resolution, swath width km."
      },
      {
+      "id": "radarsat1-nrb",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "swath_width_km": "unknown"
+      },
+      "preferred_met": 0,
+      "unknown_count": 2,
+      "summary": "Manual task check — not reported: spatial resolution, swath width km."
+     },
+     {
       "id": "risat1a-eos04-nrb",
       "group": "Other products meeting required profile criteria",
       "states": {
@@ -10063,6 +10539,17 @@
      },
      {
       "id": "synspective-strix-nrb",
+      "group": "Other products meeting required profile criteria",
+      "states": {
+       "spatial_resolution_m": "unknown",
+       "swath_width_km": "unknown"
+      },
+      "preferred_met": 0,
+      "unknown_count": 2,
+      "summary": "Manual task check — not reported: spatial resolution, swath width km."
+     },
+     {
+      "id": "theos1-sr",
       "group": "Other products meeting required profile criteria",
       "states": {
        "spatial_resolution_m": "unknown",
@@ -10107,36 +10594,36 @@
    "evaluated": [
     {
      "id": "alos2-palsar2-25m-scansar-nrb",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "not_used",
-      "revisit_days": "unknown"
+      "revisit_days": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
     },
     {
      "id": "alos2-palsar2-global-mosaics-rtc",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "not_used",
-      "revisit_days": "unknown"
+      "revisit_days": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
     },
     {
      "id": "catalyst-sentinel1-rtc",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "not_used",
-      "revisit_days": "unknown"
+      "revisit_days": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
     },
     {
      "id": "catalyst-spot5-hrg-2-5m",
@@ -10184,14 +10671,14 @@
     },
     {
      "id": "enmap-l2a",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "not_used",
-      "revisit_days": "unknown"
+      "revisit_days": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
     },
     {
      "id": "aircas-l8-sr",
@@ -10272,36 +10759,36 @@
     },
     {
      "id": "nrcan-rcm-nrb",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "not_used",
-      "revisit_days": "unknown"
+      "revisit_days": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
     },
     {
      "id": "nrcan-rcm-pol",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "not_used",
-      "revisit_days": "unknown"
+      "revisit_days": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
     },
     {
      "id": "opera-rtc-sentinel1",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "not_used",
-      "revisit_days": "unknown"
+      "revisit_days": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
     },
     {
      "id": "proba-v-l3-toc",
@@ -10338,36 +10825,36 @@
     },
     {
      "id": "ga-sentinel1-nrb",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "not_used",
-      "revisit_days": "unknown"
+      "revisit_days": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
     },
     {
      "id": "opera-disp-sentinel1",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "not_used",
-      "revisit_days": "unknown"
+      "revisit_days": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
     },
     {
      "id": "dea-sentinel1-rtc",
-     "group": "Manual task check",
+     "group": "Other products meeting required profile criteria",
      "states": {
       "spatial_resolution_m": "not_used",
-      "revisit_days": "unknown"
+      "revisit_days": "met"
      },
      "preferred_met": 0,
-     "unknown_count": 1,
-     "summary": "Manual task check — not reported: nominal revisit."
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
     },
     {
      "id": "sentinel2-level2a",
@@ -10382,6 +10869,28 @@
     },
     {
      "id": "synspective-strix-nrb",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "not_used",
+      "revisit_days": "met"
+     },
+     "preferred_met": 0,
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
+    },
+    {
+     "id": "radarsat1-nrb",
+     "group": "Other products meeting required profile criteria",
+     "states": {
+      "spatial_resolution_m": "not_used",
+      "revisit_days": "met"
+     },
+     "preferred_met": 0,
+     "unknown_count": 0,
+     "summary": "Reported characteristics match the selected nominal revisit criteria."
+    },
+    {
+     "id": "theos1-sr",
      "group": "Manual task check",
      "states": {
       "spatial_resolution_m": "not_used",
@@ -10538,6 +11047,28 @@
    "groups": {
     "Closer profile matches": [
      {
+      "id": "alos2-palsar2-25m-scansar-nrb",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
+      "id": "alos2-palsar2-global-mosaics-rtc",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
       "id": "bits-float",
       "group": "Closer profile matches",
       "states": {
@@ -10560,6 +11091,17 @@
       "summary": "Reported characteristics match the selected nominal revisit criteria."
      },
      {
+      "id": "catalyst-sentinel1-rtc",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
       "id": "constellr-lstprecision",
       "group": "Closer profile matches",
       "states": {
@@ -10572,6 +11114,17 @@
      },
      {
       "id": "earthdaily-constellation",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
+      "id": "enmap-l2a",
       "group": "Closer profile matches",
       "states": {
        "spatial_resolution_m": "not_used",
@@ -10681,7 +11234,84 @@
       "summary": "Reported characteristics match the selected nominal revisit criteria."
      },
      {
+      "id": "nrcan-rcm-nrb",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
+      "id": "nrcan-rcm-pol",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
       "id": "odd-coverage",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
+      "id": "opera-rtc-sentinel1",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
+      "id": "radarsat1-nrb",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
+      "id": "ga-sentinel1-nrb",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
+      "id": "opera-disp-sentinel1",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
+      "id": "dea-sentinel1-rtc",
       "group": "Closer profile matches",
       "states": {
        "spatial_resolution_m": "not_used",
@@ -10715,6 +11345,17 @@
      },
      {
       "id": "ss",
+      "group": "Closer profile matches",
+      "states": {
+       "spatial_resolution_m": "not_used",
+       "revisit_days": "met"
+      },
+      "preferred_met": 0,
+      "unknown_count": 0,
+      "summary": "Reported characteristics match the selected nominal revisit criteria."
+     },
+     {
+      "id": "synspective-strix-nrb",
       "group": "Closer profile matches",
       "states": {
        "spatial_resolution_m": "not_used",
@@ -10772,39 +11413,6 @@
       "summary": "Manual task check — not reported: nominal revisit."
      },
      {
-      "id": "alos2-palsar2-25m-scansar-nrb",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "not_used",
-       "revisit_days": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "alos2-palsar2-global-mosaics-rtc",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "not_used",
-       "revisit_days": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "catalyst-sentinel1-rtc",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "not_used",
-       "revisit_days": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Manual task check — not reported: nominal revisit."
-     },
-     {
       "id": "catalyst-spot5-hrg-2-5m",
       "group": "Manual task check",
       "states": {
@@ -10827,51 +11435,7 @@
       "summary": "Manual task check — not reported: nominal revisit."
      },
      {
-      "id": "enmap-l2a",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "not_used",
-       "revisit_days": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Manual task check — not reported: nominal revisit."
-     },
-     {
       "id": "novasar1-rtc",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "not_used",
-       "revisit_days": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "nrcan-rcm-nrb",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "not_used",
-       "revisit_days": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "nrcan-rcm-pol",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "not_used",
-       "revisit_days": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "opera-rtc-sentinel1",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "not_used",
@@ -10915,40 +11479,7 @@
       "summary": "Manual task check — not reported: nominal revisit."
      },
      {
-      "id": "ga-sentinel1-nrb",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "not_used",
-       "revisit_days": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "opera-disp-sentinel1",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "not_used",
-       "revisit_days": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "dea-sentinel1-rtc",
-      "group": "Manual task check",
-      "states": {
-       "spatial_resolution_m": "not_used",
-       "revisit_days": "unknown"
-      },
-      "preferred_met": 0,
-      "unknown_count": 1,
-      "summary": "Manual task check — not reported: nominal revisit."
-     },
-     {
-      "id": "synspective-strix-nrb",
+      "id": "theos1-sr",
       "group": "Manual task check",
       "states": {
        "spatial_resolution_m": "not_used",

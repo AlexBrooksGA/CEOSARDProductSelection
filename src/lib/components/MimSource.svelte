@@ -41,7 +41,7 @@
 		{/if}
 		{#if store.mimLoaded && store.mimHiddenByFilters > 0}
 			<div class="notice warn">
-				<p>{store.mimHiddenByFilters} of {store.mimProducts.length} loaded MIM records are hidden by the current scope or filters (most MIM records are not marked CEOS-ARD assessed).</p>
+				<p>{store.mimHiddenByFilters} of {store.mimProducts.length} loaded MIM records are hidden by the current scope or filters, or already represented in the curated catalogue.</p>
 				{#if explorer.scope === 'CEOS-ARD assessed only'}
 					<button type="button" class="button small" onclick={() => store.patch((draft) => void (draft.scope = 'All statuses'), 'push')}>Show all available statuses</button>
 				{/if}

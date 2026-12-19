@@ -217,7 +217,7 @@
 	}
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, max(265px, 30%)), 1fr));
 		gap: var(--space-2);
 	}
 </style>

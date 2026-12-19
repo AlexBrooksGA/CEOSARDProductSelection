@@ -309,7 +309,9 @@ else if (this.study) this.saveStudy(this.study.answers);
 	allProducts = $derived(deduplicateProducts([...this.curated, ...this.mimProducts]));
 	productsById = $derived(Object.fromEntries(this.allProducts.map((product) => [product.id, product])) as Record<string, Product>);
 	mimLoaded = $derived(this.mimProducts.length > 0);
-	available = $derived(this.explorer.includeMim ? this.allProducts : this.curated);
+	// Keep direct MIM links resolvable, but show each linked assessment once in browse.
+	linkedMimIds = $derived(new Set(Object.values(this.mimSummaries).map((s) => 'mim-product:' + s.productId)));
+	available = $derived(this.explorer.includeMim ? this.allProducts.filter((p) => !this.linkedMimIds.has(p.id)) : this.curated);
 	criteria = $derived(matchingCriteria(this.explorer));
 	/** Criteria plus purpose: a change to either flags existing rationale and checks for review. */
 	fingerprint = $derived(`${criteriaFingerprint(this.explorer.criteria)}|purpose=${this.explorer.purpose ?? ''}${this.explorer.study ?? ''}${this.collection ? '|collection='+this.collection.id+'/'+(this.explorer.application??'') : ''}`);

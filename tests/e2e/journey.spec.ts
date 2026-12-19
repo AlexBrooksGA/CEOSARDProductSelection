@@ -27,7 +27,7 @@ test('discovery → detail → shortlist → comparison → provider access', as
 	await page.getByRole('button', { name: 'Compare Sentinel-2 Level-2A' }).click();
 	const table = page.getByRole('table', { name: /Side-by-side comparison of 2 products/ });
 	await expect(table).toBeVisible();
-	for (const row of ['Nominal revisit', 'Product update frequency', 'Observation record period', 'Local availability', 'PFS and version', 'Approval date', 'Assessment evidence', 'Geometric accuracy / uncertainty', 'Data format', 'Access']) {
+	for (const row of ['Nominal revisit', 'Observation record period', 'PFS and version', 'Approval date', 'Assessment evidence', 'Geometric accuracy / uncertainty', 'Data format', 'Access']) {
 		await expect(table.getByRole('rowheader', { name: new RegExp(`^${row}`) })).toBeVisible();
 	}
 	const access = table.getByRole('link', { name: /Access data.*Landsat/ });
@@ -96,4 +96,14 @@ test('copy selection summary contains IDs, criteria, rationale, dates and the re
 	for (const expected of ['[landsat-c2-sr]', '[sentinel2-level2a]', 'Nominal revisit ≤ 3 days · Required', 'Why retained: Archive depth', 'Open checks: Cloud in wet season', 'REVIEW RATIONALE', 'approved 2021-06-04', 'mim-product:77 — record not available', 'Snapshot:', 'not an approval or quality certificate', '2026-07-12']) {
 		expect(text).toContain(expected);
 	}
+});
+
+test('Sentinel-1 comparison distinguishes mission dates from the OPERA archive', async ({ page }) => {
+	const pair = 'ga-sentinel1-nrb,opera-rtc-sentinel1';
+	await open(page, '/shortlist?v=1&sl=' + pair + '&cmp=' + pair);
+	const table = page.getByRole('table', { name: /Side-by-side comparison of 2 products/ });
+	await expect(table.getByText(/6 days with two satellites/)).toHaveCount(2);
+	await expect(table.getByText(/Mission dates only/)).toBeVisible();
+	await expect(table.getByText(/14 April 2016/)).toBeVisible();
+	await expect(table.getByRole('rowheader', { name: /Product update frequency|Local availability/ })).toHaveCount(0);
 });

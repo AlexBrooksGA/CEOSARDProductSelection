@@ -135,14 +135,9 @@ export const GLOSSARY: GlossaryTerm[] = [
 		definition: 'An expected observation opportunity. It is not guaranteed usable or cloud-free imagery, product update frequency, delivery time or latency.'
 	},
 	{
-		id: 'update-frequency',
-		term: 'Product update frequency',
-		definition: 'How often the provider publishes or updates the product, when reported. Separate from revisit.'
-	},
-	{
 		id: 'record-period',
 		term: 'Observation record period',
-		definition: 'The span of dates for which observations exist. Not established in this catalogue; mission age does not indicate continuity.'
+		definition: 'Dates covered by the product archive. When these are unknown, mission dates give context only. Check individual scenes for gaps.'
 	},
 	{
 		id: 'coverage',

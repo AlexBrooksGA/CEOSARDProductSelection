@@ -3,6 +3,7 @@
  * The same fact always carries the same label, unit, basis and missing-state wording.
  * Presentation only: nothing here feeds matching.
  */
+import { missionEnded, type MimSummary } from './mim';
 import { formatG } from './text';
 import type { Product, ProvenanceRow } from './types';
 
@@ -12,7 +13,7 @@ export function isMimRecord(product: Pick<Product, 'source_type'>): boolean {
 	return product.source_type.toLowerCase().startsWith('mim api');
 }
 
-export type MissingKind = 'not-established' | 'not-found-in-checked-sources' | 'not-reported-by-mim' | 'not-checked-for-area' | 'not-applicable';
+export type MissingKind = 'not-established' | 'not-found-in-checked-sources' | 'not-reported-by-mim' | 'not-applicable';
 
 export interface Fact {
 	label: string;
@@ -71,7 +72,7 @@ export function spatialFact(product: Product, provenance?: Record<string, Proven
 	if (product.spatial_resolution_m !== null || product.spatial_resolution_display) {
 		const value = product.spatial_resolution_display ?? `${formatG(product.spatial_resolution_m!)} m`;
 		const options = product.spatial_resolution_options_m.length > 1 ? `Variants: ${product.spatial_resolution_options_m.map((v) => `${formatG(v)} m`).join(', ')}` : null;
-		return { label: 'Spatial resolution', value, basis: basisLabel(product.spatial_resolution_basis), note: options };
+		return { label: 'Spatial resolution', value, basis: basisLabel(product.spatial_resolution_basis), note: options, displayOnly: product.spatial_resolution_m === null, mim: product.spatial_resolution_basis === 'instrument' && provenance?.spatial_resolution_display?.source_url?.startsWith('https://ceos-capabilities.org/api/') };
 	}
 	if (product.instrument_spatial_resolution_best_m !== null && product.instrument_spatial_resolution_display) {
 		return {
@@ -101,23 +102,36 @@ export function revisitFact(product: Product, provenance?: Record<string, Proven
 	const value = product.revisit_display ?? (product.revisit_days !== null ? `${formatG(product.revisit_days)} days` : null);
 	return {
 		label: 'Nominal revisit',
+		displayOnly: Boolean(value && product.revisit_days === null),
+		mim: provenance?.nominal_revisit_display?.source_url?.startsWith('https://ceos-capabilities.org/api/'),
 		value,
 		basis: value ? basisLabel(product.revisit_basis) : null,
 		missing: value ? null : missingState(product, 'nominal_revisit_days', provenance)
 	};
 }
 
-export function updateFrequencyFact(product: Product, provenance?: Record<string, ProvenanceRow>): Fact {
-	const value = product.product_update_frequency_display ?? (product.product_update_frequency_days !== null ? `${formatG(product.product_update_frequency_days)} days` : null);
-	return { label: 'Product update frequency', value, missing: value ? null : missingState(product, 'product_update_frequency_display', provenance) };
-}
+export function observationPeriodFact(product: Product, summary?: MimSummary | null): Fact {
+	const label = 'Observation record period';
+	if (product.archive_period) return { label, value: product.archive_period, basis: 'Product archive' };
 
-export function observationPeriodFact(): Fact {
-	return {
-		label: 'Observation record period',
-		value: null,
-		missing: { kind: 'not-established', text: 'Not established in this catalogue — check the provider archive' }
-	};
+	// Use only the linked missions. A planned retirement date cannot bound the archive.
+	const spans = summary?.missions.flatMap((mission) => {
+		if (!mission.launch_date) return [];
+		const launch = mission.launch_date.slice(0, 4);
+		const end = missionEnded(mission) && mission.eol_date ? mission.eol_date.slice(0, 4) : null;
+		const name = summary?.missions.length === 1 ? '' : (mission.acronym ?? 'Mission ' + mission.mission_id) + ' ';
+		return [name + (end ? launch + '–' + end : 'launched ' + launch)];
+	});
+	if (spans?.length) {
+		return {
+			label,
+			value: 'Mission dates only · ' + [...new Set(spans)].join(', '),
+			basis: 'Check the provider archive for observation dates.',
+			mim: true,
+			displayOnly: true
+		};
+	}
+	return { label, value: null, missing: { kind: 'not-established', text: 'Check the provider archive' } };
 }
 
 export function coverageFact(product: Product, provenance?: Record<string, ProvenanceRow>): Fact {
@@ -125,17 +139,9 @@ export function coverageFact(product: Product, provenance?: Record<string, Prove
 	const detail = text(product.geographic_coverage_display);
 	return {
 		label: 'Reported coverage',
-		value: category ? (detail && detail !== category ? `${category} — ${detail}` : category) : detail,
+		value: category ? (detail?.startsWith(category) ? detail : detail && detail !== category ? `${category} — ${detail}` : category) : detail,
 		basis: category || detail ? basisLabel(product.coverage_basis) : null,
 		missing: category || detail ? null : missingState(product, 'geographic_coverage', provenance)
-	};
-}
-
-export function localAvailabilityFact(): Fact {
-	return {
-		label: 'Availability for your area and period',
-		value: null,
-		missing: { kind: 'not-checked-for-area', text: 'Not checked for your area and period — use the provider access portal' }
 	};
 }
 
@@ -163,7 +169,7 @@ export function radiometricBitDepthFact(product: Product, provenance?: Record<st
 	return {
 		label: 'Radiometric bit depth',
 		value,
-		note: product.radiometric_bit_depth_display,
+		note: value && product.bit_depth_basis !== 'output_product' ? product.radiometric_bit_depth_display : null,
 		basis: value ? basisLabel(product.bit_depth_basis) : null,
 		missing: value ? null : missingState(product, 'radiometric_bit_depth', provenance)
 	};
@@ -315,6 +321,46 @@ export function accessAction(product: Product): { label: string; url: string | n
 		label: documentation ? 'Documentation' : 'No access link',
 		url: documentation,
 		fallback: true,
-		explanation: documentation ? 'No sourced access link; the documentation describes how to obtain the data.' : 'No access or documentation link is recorded.'
+		explanation: documentation ? 'No verified collection link. The documentation provides product context.' : 'No access or documentation link is recorded.'
 	};
+}
+
+// Shorten known catalogue wording only. A revised or unfamiliar record keeps its full text.
+export function compactFact(fact: Fact): Fact {
+	let value = fact.value;
+	if (!value || fact.label === 'Mission launches') return fact;
+	switch (fact.label) {
+		case 'Observation record period':
+			if (fact.mim) return { ...fact, label: 'Mission dates', value: value.replace('Mission dates only · ', ''), basis: 'Archive unconfirmed' };
+			value = value.replace(/^Earth Engine collection starts 4 August 2014.*/, 'From Aug 2014 · varies by polarisation')
+				.replace(/^Global scene archive from 1982\..*/, 'From 1982')
+				.replace(/^Reprocessed Level-2A holdings extend back to 2015\..*/, 'From 2015')
+				.replace(/^DLR lists a collection start of 27 April 2022 for land-corrected L2A data\./, 'From Apr 2022 (land)')
+				.replace(/^DLR lists a collection start of 1 January 2019 for its fourfold-binned L2A series\./, 'From 2019 (binned)')
+				.replace(/^NASA lists (.+? 2016) as the start of the validated (.+?) collection\..*/, 'From $1 ($2)')
+				.replace(/^Conterminous US from 1982,.*/, 'From 1982 in contiguous US · varies by region')
+				.replace(/^Collection 2 ends 30 June 2020\..*/, '2013/14–Jun 2020 by grid')
+				.replace(/^2015–2024 for the Earth Engine v2.5.0 annual mosaics.*/, '2015–2024 (v2.5.0)');
+			break;
+		case 'Reported coverage':
+			value = value.startsWith('Global ') ? 'Global' : value.split(' — ')[0]!;
+			break;
+		case 'Spatial resolution':
+			value = value.replace(/ product grid$/, '')
+				.replace('25 m (a separate 50 m peer-review variant is also linked)', '25 m · 50 m variant linked')
+				.replace('0.8 arc-seconds (about 25 m at the Equator) pixel spacing', '0.8″ (~25 m at Equator)');
+			break;
+		case 'Nominal revisit':
+			value = value.replace(' (source observations)', '').replace('; not product latency', '').replace('per Landsat mission', 'per mission');
+	}
+	return { ...fact, value, basis: conciseBasis(fact) };
+}
+
+export function conciseBasis(fact: Fact) {
+	if (!fact.value || !fact.basis || fact.basis === 'Product-level value' || fact.basis === 'Product archive') return null;
+	if (/sample/i.test(fact.value) || fact.basis === 'Basis not established') return null;
+	if (fact.basis.startsWith('Instrument-level')) return fact.label.includes('instrument') ? null : 'Instrument resolution';
+	if (fact.basis === 'Mission-level value') return /mission|orbit|same track/i.test(fact.value) ? null : 'Mission value';
+	if (fact.basis === 'Constellation-level value') return /constellation|satellites/i.test(fact.value) ? null : 'Constellation revisit';
+	return fact.basis;
 }

@@ -4,7 +4,7 @@
 
 This repository includes the application published as Sites version 3, with its guided purpose journey and hosting compatibility fix. One source tree supports the standard Node.js build (`npm run build`) and the Sites Worker build (`npm run build:sites`). See [Sites deployment](docs/SITES_DEPLOYMENT.md).
 
-A web application for discovering, shortlisting and comparing Earth observation data products assessed against a CEOS Analysis Ready Data (CEOS-ARD) Product Family Specification (PFS). It bundles a researched catalogue of 26 assessed products and can optionally load product records from the CEOS Missions, Instruments and Measurements (MIM) database.
+A web application for discovering, shortlisting and comparing Earth observation data products assessed against a CEOS Analysis Ready Data (CEOS-ARD) Product Family Specification (PFS). It bundles a researched catalogue of 28 assessed products and can optionally load product records from the CEOS Missions, Instruments and Measurements (MIM) database.
 
 CEOS-ARD assessment describes conformance with a PFS; it does not certify suitability for a particular application. Built-in profiles are illustrative starting points, not official CEOS requirements. The explorer does not download or validate imagery.
 
@@ -95,7 +95,7 @@ docs/                  Architecture, state contract, deployment, rebuild audit a
 
 ## Editing the catalogue
 
-Catalogue maintenance is unchanged: edit the declarations in `tools/populate_ceos_ard.py`, run `python tools/populate_ceos_ard.py` to regenerate `data/ceos_ard_products.json`, the research log and reports, then run `npm test` (the catalogue is validated on load: stable unique IDs, field types, ISO dates, http(s) URLs, one research-log row per product and field). Keep product IDs stable. If `data/ceos_ard_products.json` is absent, the app falls back to `demo_products.json` with the `ceos_ard_status.json` overlay, as before. Rebuild and restart the server to publish changes.
+Catalogue maintenance is unchanged: edit the records in `tools/populate_ceos_ard.py` and the dated field updates in `tools/data/catalogue_evidence.json`, run `python tools/populate_ceos_ard.py` to regenerate `data/ceos_ard_products.json`, the research log and reports, then run `npm test` (the catalogue is validated on load: stable unique IDs, field types, ISO dates, http(s) URLs, one research-log row per product and field). Keep product IDs stable. If `data/ceos_ard_products.json` is absent, the app falls back to `demo_products.json` with the `ceos_ard_status.json` overlay, as before. Rebuild and restart the server to publish changes.
 
 ## MIM snapshot for curated products
 

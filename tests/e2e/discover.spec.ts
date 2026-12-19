@@ -4,7 +4,7 @@ import { browse, card, cardTitles, cards, open, settle } from './helpers';
 test('skipping the purpose entry opens a neutral browse state with the assessed scope visibly selected', async ({ page }) => {
 	await browse(page);
 	await expect(page.getByRole('heading', { level: 2, name: /Browse products/ })).toBeVisible();
-	await expect(cards(page)).toHaveCount(26);
+	await expect(cards(page)).toHaveCount(28);
 	await expect(page.getByLabel('Catalogue scope')).toHaveValue('CEOS-ARD assessed only');
 	await expect(page.getByLabel('Measurement family')).toHaveValue('All product families');
 	await expect(page.getByRole('list', { name: 'Active restrictions' })).toHaveCount(0);
@@ -74,7 +74,7 @@ test('clear criteria keeps the catalogue scope and shortlist; no-results state n
 	await expect(page.getByText('No products match the current settings.')).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Remove search “zzzz-nothing”', exact: true })).toBeVisible();
 	await page.getByRole('button', { name: 'Clear criteria', exact: true }).first().click();
-	await expect(cards(page)).toHaveCount(26);
+	await expect(cards(page)).toHaveCount(28);
 	await expect(page.getByLabel('Catalogue scope')).toHaveValue('All statuses');
 	await expect(page.getByRole('link', { name: /Shortlist & compare \(1\)/ })).toBeVisible();
 });

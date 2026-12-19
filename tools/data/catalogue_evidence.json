@@ -1,0 +1,841 @@
+[
+  {
+    "products": [
+      "radarsat1-nrb"
+    ],
+    "title": "NRCan self-assessment, p. 1",
+    "values": {
+      "measurement_detail": "Stripmap HH backscatter. NRCan describes a 10 m Fine-mode sample and plans Fine and Standard coverage. Check spacing by mode.",
+      "sample_product_url": "https://data.eodms-sgdot.nrcan-rncan.gc.ca/public/CCRS/RS1_F4_20100105_141004_141013_W017756_1.zip"
+    },
+    "note": "NRCan identifies this sample on page 1. The endpoint returned a ZIP signature on 13 December 2026. Contents were not inspected."
+  },
+  {
+    "products": [
+      "radarsat1-nrb"
+    ],
+    "title": "NRCan EODMS collection r1-ard",
+    "values": {
+      "geographic_coverage": "National",
+      "geographic_coverage_display": "Canadian landmass. Confirm individual scene footprints in EODMS.",
+      "coverage_basis": "product",
+      "access_conditions": "Search the NRCan STAC collection for downloadable assets. The collection lists a proprietary licence."
+    },
+    "url": "https://eodms-sgdot.nrcan-rncan.gc.ca/search/collections/r1-ard",
+    "note": "The published bounding box spans the world and the start predates launch. Used the collection description only."
+  },
+  {
+    "products": [
+      "theos1-sr"
+    ],
+    "title": "GISTDA self-assessment, sections 1.9, 1.16, 2.5 and 3.1",
+    "values": {
+      "measurement_detail": "Multispectral surface reflectance with reported values from 0 to 10,000. B5 flags no data (0), cloud (1) and cloud shadow (2).",
+      "data_format": "TIFF imagery (IMAGERYARD.TIF in the documented example)",
+      "access_conditions": "GISTDA lists its portal for data access. Collection availability and account requirements are unconfirmed."
+    }
+  },
+  {
+    "products": [
+      "theos1-sr"
+    ],
+    "title": "GISTDA THEOS-1 multispectral sensor",
+    "values": {
+      "swath_width": "90 km (multispectral camera)"
+    },
+    "url": "https://sites.google.com/gistda.or.th/gistda-ard/satellite-services/theos-1",
+    "confidence": "mission_or_instrument_level_only"
+  },
+  {
+    "products": [
+      "alos2-palsar2-25m-scansar-nrb"
+    ],
+    "title": "JAXA ScanSAR Level 2.2 on Earth Engine",
+    "values": {
+      "measurement_detail": "Terrain-flattened gamma nought. Check polarisation on each scene before using HH or HV. MSK supplies quality flags.",
+      "archive_period": "Earth Engine collection starts 4 August 2014. Holdings vary by polarisation."
+    },
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_2_ScanSAR"
+  },
+  {
+    "products": [
+      "alos2-palsar2-global-mosaics-rtc"
+    ],
+    "title": "JAXA self-assessment, product scope",
+    "values": {
+      "measurement_detail": "Fine Beam backscatter mosaic. Each 1° tile combines multiple observation dates. Check acquisition dates before comparing years."
+    }
+  },
+  {
+    "products": [
+      "catalyst-sentinel1-rtc"
+    ],
+    "title": "Catalyst Sentinel-1 submission, dataset 1",
+    "values": {
+      "measurement_detail": "The submitted IW example includes VV and VH backscatter, a data mask and local incidence angle.",
+      "data_format": "TIFF layers and XML metadata (submitted example)"
+    }
+  },
+  {
+    "products": [
+      "catalyst-spot5-hrg-2-5m"
+    ],
+    "title": "Catalyst SPOT 5 self-assessment, sections 2.3–2.6",
+    "values": {
+      "measurement_detail": "Surface reflectance with incomplete-test, saturation, cloud and cloud-shadow indicators."
+    }
+  },
+  {
+    "products": [
+      "constellr-lstprecision"
+    ],
+    "title": "Constellr self-assessment, per-pixel metadata",
+    "values": {
+      "measurement_detail": "Land surface temperature. Use the QA layers to identify blackfill and distinguish land from water."
+    }
+  },
+  {
+    "products": [
+      "constellr-lstprecision"
+    ],
+    "title": "Constellr LSTprecision metadata, ST_type",
+    "values": {
+      "output_data_type": "uint16"
+    },
+    "url": "https://constellr.github.io/product-lst/LST-precision-metadata/"
+  },
+  {
+    "products": [
+      "desis-l2a"
+    ],
+    "title": "DESIS self-assessment, per-pixel metadata",
+    "values": {
+      "measurement_detail": "Hyperspectral reflectance. QL_QUALITY.tif encodes flags and QL_QUALITY-2.tif separates quality layers such as shadow, snow and haze."
+    }
+  },
+  {
+    "products": [
+      "enmap-l2a"
+    ],
+    "title": "EnMAP self-assessment, quality files",
+    "values": {
+      "measurement_detail": "Land surface reflectance with separate pixel, cirrus, cloud and cloud-shadow masks."
+    }
+  },
+  {
+    "products": [
+      "enmap-l2a"
+    ],
+    "title": "EnMAP data access",
+    "values": {
+      "access_conditions": "Search EOWEB for archive data. Registered users can request future observations through the Instrument Planning Portal."
+    },
+    "url": "https://www.enmap.org/data_access/"
+  },
+  {
+    "products": [
+      "earthdaily-constellation"
+    ],
+    "title": "EarthDaily self-assessment, per-pixel metadata",
+    "values": {
+      "measurement_detail": "Surface reflectance with quality and saturation masks. Check the band set against the specific release."
+    }
+  },
+  {
+    "products": [
+      "earthdaily-constellation"
+    ],
+    "title": "EarthDaily customer catalogue",
+    "values": {
+      "access_url": "https://docs.earthdaily.com/platform/earthplatform/uis/earthplatform/",
+      "access_conditions": "EarthPlatform catalogue search requires customer credentials. Confirm the surface reflectance release with the provider."
+    },
+    "url": "https://docs.earthdaily.com/platform/earthplatform/uis/earthplatform/"
+  },
+  {
+    "products": [
+      "aircas-l8-sr"
+    ],
+    "title": "AIR-CAS self-assessment, per-pixel metadata",
+    "values": {
+      "measurement_detail": "Surface reflectance. The submission references QA_PIXEL and QA_RADSAT. Verify the flag layout in the AIR-CAS files before applying USGS bit definitions.",
+      "spatial_resolution_m": null,
+      "spatial_resolution_options_m": [],
+      "spatial_resolution_display": null,
+      "spatial_resolution_basis": "unknown"
+    },
+    "note": "Removed the unverified prototype grid. The submission contains generic Landsat examples."
+  },
+  {
+    "products": [
+      "aircas-l8-st"
+    ],
+    "title": "AIR-CAS self-assessment, per-pixel metadata",
+    "values": {
+      "measurement_detail": "Surface temperature. The submission references QA_PIXEL and QA_RADSAT. Verify the flag layout in the AIR-CAS files before applying USGS bit definitions.",
+      "spatial_resolution_m": null,
+      "spatial_resolution_options_m": [],
+      "spatial_resolution_display": null,
+      "spatial_resolution_basis": "unknown"
+    },
+    "note": "Removed the unverified prototype grid. The submission contains generic Landsat examples."
+  },
+  {
+    "products": [
+      "landsat-c2-sr",
+      "landsat-c2-st"
+    ],
+    "title": "USGS Collection 2 archive",
+    "values": {
+      "archive_period": "Global scene archive from 1982. Availability varies by sensor and scene."
+    },
+    "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2"
+  },
+  {
+    "products": [
+      "landsat-c2-sr",
+      "landsat-c2-st",
+      "landsat-c2-usard-sr",
+      "landsat-c2-usard-st"
+    ],
+    "title": "USGS Landsat data access policy",
+    "values": {
+      "access_conditions": "USGS provides Landsat data at no cost under its open data policy."
+    },
+    "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2"
+  },
+  {
+    "products": [
+      "landsat-c2-sr",
+      "landsat-c2-st",
+      "landsat-c2-usard-sr",
+      "landsat-c2-usard-st"
+    ],
+    "title": "USGS Collection 2 Level-2 science bands",
+    "values": {
+      "output_data_type": "uint16"
+    },
+    "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products",
+    "note": "Unsigned science pixels. Verify ancillary layers separately."
+  },
+  {
+    "products": [
+      "landsat-c2-sr"
+    ],
+    "title": "USGS Level-2 reflectance scaling",
+    "values": {
+      "measurement_detail": "Surface reflectance is unitless. For valid science pixels, multiply the stored value by 0.0000275 and subtract 0.2. Exclude fill first."
+    },
+    "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products"
+  },
+  {
+    "products": [
+      "landsat-c2-st"
+    ],
+    "title": "USGS Level-2 temperature scaling",
+    "values": {
+      "measurement_detail": "For valid thermal pixels, multiply the stored value by 0.00341802 and add 149 to obtain kelvin. Exclude fill first."
+    },
+    "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products"
+  },
+  {
+    "products": [
+      "landsat-c2-usard-sr"
+    ],
+    "title": "USGS U.S. ARD self-assessment, sections 2–3",
+    "values": {
+      "measurement_detail": "Surface reflectance on US tiles. Consult QA_PIXEL for pixel quality and QA_RADSAT for saturation."
+    }
+  },
+  {
+    "products": [
+      "landsat-c2-usard-st"
+    ],
+    "title": "USGS U.S. ARD self-assessment, sections 2–3",
+    "values": {
+      "measurement_detail": "Surface temperature in kelvin on US tiles. Consult QA_PIXEL for pixel quality and QA_RADSAT for saturation."
+    }
+  },
+  {
+    "products": [
+      "novasar1-rtc"
+    ],
+    "title": "CSIRO NovaSAR-1 submission, sample list",
+    "values": {
+      "measurement_detail": "Mode-dependent backscatter. ScanSAR examples include HH/HV and VV/HH/HV. Check the channels for each acquisition."
+    }
+  },
+  {
+    "products": [
+      "nrcan-rcm-nrb"
+    ],
+    "title": "NRCan RCM Stripmap self-assessment, scope",
+    "values": {
+      "measurement_detail": "Stripmap backscatter includes single, dual, quad and compact polarisation configurations. Check the mode before selecting channels."
+    }
+  },
+  {
+    "products": [
+      "nrcan-rcm-pol"
+    ],
+    "title": "NRCan RCM ScanSAR self-assessment, scope",
+    "values": {
+      "measurement_detail": "The ScanSAR submission covers NRB and POL. Check the compact CH/CV configuration separately from dual-linear channels."
+    }
+  },
+  {
+    "products": [
+      "nrcan-rcm-pol"
+    ],
+    "title": "RCM Open Data, licence and scope",
+    "values": {
+      "access_conditions": "The initial open dataset covers 30 m compact polarisation. Check the RCM Public User Licence Agreement supplied with each product."
+    },
+    "url": "https://registry.opendata.aws/rcm-ceos-ard/"
+  },
+  {
+    "products": [
+      "opera-rtc-sentinel1"
+    ],
+    "title": "OPERA RTC-S1 assessment, sample layers",
+    "values": {
+      "measurement_detail": "Terrain-corrected radar backscatter. The example includes separate mask and local incidence angle layers."
+    }
+  },
+  {
+    "products": [
+      "opera-disp-sentinel1"
+    ],
+    "title": "OPERA DISP-S1 assessment, NetCDF variables",
+    "values": {
+      "measurement_detail": "Surface displacement from interferometry. Inspect recommended_mask, connected_component_labels and temporal_coherence before interpreting change."
+    }
+  },
+  {
+    "products": [
+      "opera-rtc-sentinel1"
+    ],
+    "title": "JPL OPERA validated data access",
+    "values": {
+      "access_conditions": "Search ASF or Earthdata for OPERA RTC-S1. Check the release and spatial coverage for your area."
+    },
+    "url": "https://www.jpl.nasa.gov/go/opera/products/rtc-product/"
+  },
+  {
+    "products": [
+      "opera-disp-sentinel1"
+    ],
+    "title": "JPL OPERA validated data access",
+    "values": {
+      "access_conditions": "Search ASF or Earthdata for OPERA DISP-S1. Check the release and spatial coverage for your area."
+    },
+    "url": "https://www.jpl.nasa.gov/go/opera/products/disp-product-suite/"
+  },
+  {
+    "products": [
+      "proba-v-l3-toc"
+    ],
+    "title": "VITO Collection 2 Level-3 TOC availability",
+    "values": {
+      "archive_period": "Collection 2 ends 30 June 2020. The 1 km and provider-labelled 300 m series start 16 October 2013, the 100 m series on 12 March 2014."
+    },
+    "url": "https://proba-v.vgt.vito.be/en/product-types/c2/level-3toc"
+  },
+  {
+    "products": [
+      "proba-v-l3-toc"
+    ],
+    "title": "PROBA-V self-assessment, section 2",
+    "values": {
+      "measurement_detail": "Top-of-canopy reflectance composites. Use the Status Map (SM) to check cloud and undefined pixels."
+    }
+  },
+  {
+    "products": [
+      "risat1a-eos04-nrb"
+    ],
+    "title": "ISRO EOS-04 self-assessment, opening product scope",
+    "values": {
+      "measurement_detail": "Single-date Level-2B backscatter. Both ScanSAR modes include single, dual, circular and full polarisation configurations.",
+      "spatial_resolution_options_m": [
+        18,
+        36
+      ],
+      "spatial_resolution_display": "18 m MRS or 36 m CRS pixel spacing",
+      "spatial_resolution_basis": "product"
+    },
+    "note": "The review package contains both spacings. Neither is a universal primary grid."
+  },
+  {
+    "products": [
+      "risat1a-eos04-india-mosaic"
+    ],
+    "title": "ISRO India mosaic self-assessment, scope",
+    "values": {
+      "measurement_detail": "Multi-date MRS ScanSAR backscatter in HH and HV, distributed in 1° × 1° tiles."
+    }
+  },
+  {
+    "products": [
+      "ga-sentinel1-nrb"
+    ],
+    "title": "GA self-assessment, data mask",
+    "values": {
+      "measurement_detail": "Normalised radar backscatter. Check the data mask for layover, radar shadow and invalid pixels."
+    }
+  },
+  {
+    "products": [
+      "dea-sentinel1-rtc"
+    ],
+    "title": "Digital Earth Africa Sentinel-1 specification",
+    "values": {
+      "measurement_detail": "VV and VH are linear gamma-nought intensities. Use the mask to exclude invalid pixels.",
+      "archive_period": "Digital Earth Africa series from 1 January 2018.",
+      "access_conditions": "Free and open access. The specification lists data services and storage paths.",
+      "information_url": "https://docs.digitalearthafrica.org/en/latest/data_specs/Sentinel-1_specs.html"
+    },
+    "url": "https://docs.digitalearthafrica.org/en/latest/data_specs/Sentinel-1_specs.html"
+  },
+  {
+    "products": [
+      "sentinel2-level2a"
+    ],
+    "title": "ESA SentiWiki, L2A image products",
+    "values": {
+      "measurement_detail": "Bottom-of-atmosphere reflectance. The scene classification layer (SCL) is supplied at 20 and 60 m. Check its grid before masking 10 m bands."
+    },
+    "url": "https://sentiwiki.copernicus.eu/web/s2-products"
+  },
+  {
+    "products": [
+      "synspective-strix-nrb"
+    ],
+    "title": "Synspective submission, datasets 1–3",
+    "values": {
+      "measurement_detail": "VV gamma-nought examples include a data mask and local incidence angle. The 5 m SMORT and 1.25 m SLORT examples describe submitted configurations only.",
+      "spatial_resolution_options_m": [],
+      "spatial_resolution_basis": "product",
+      "spatial_resolution_display": "Submitted examples include 5 m SMORT and 1.25 m SLORT. Confirm the ordered mode."
+    },
+    "note": "Removed generic sensor options from product matching. Examples are not a complete mode list."
+  },
+  {
+    "products": [
+      "landsat-c2-usard-sr",
+      "landsat-c2-usard-st"
+    ],
+    "title": "USGS Collection 2 U.S. ARD, regional availability",
+    "values": {
+      "archive_period": "Conterminous US from 1982, Alaska from 1984 and Hawaii in 1989–1993 and from 1999. Check local scene dates.",
+      "geographic_coverage_display": "Conterminous United States, Alaska and Hawaii"
+    },
+    "url": "https://www.usgs.gov/landsat-missions/landsat-collection-2-us-analysis-ready-data"
+  },
+  {
+    "products": [
+      "sentinel2-level2a"
+    ],
+    "title": "Copernicus Data Space, Level-2A baselines",
+    "values": {
+      "archive_period": "Reprocessed Level-2A holdings extend back to 2015. Check local coverage and processing baseline."
+    },
+    "url": "https://documentation.dataspace.copernicus.eu/Data/Others/Sentinel2_L2A_baseline.html"
+  },
+  {
+    "products": [
+      "sentinel2-level2a"
+    ],
+    "title": "Copernicus Sentinel-2 data access",
+    "values": {
+      "access_conditions": "Sentinel data are available free of charge through Copernicus Data Space."
+    },
+    "url": "https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2"
+  },
+  {
+    "products": [
+      "synspective-strix-nrb"
+    ],
+    "title": "Synspective Data Platform",
+    "values": {
+      "access_url": "https://www.synspective.com/data/data-platform/",
+      "access_conditions": "Search and order through the Synspective Data Platform. Confirm the ORT mode and NRB processing before ordering."
+    },
+    "url": "https://www.synspective.com/data/data-platform/"
+  },
+  {
+    "products": [
+      "alos2-palsar2-global-mosaics-rtc"
+    ],
+    "title": "JAXA mosaic v2.2.0, Table 4.1",
+    "values": {
+      "output_data_type": "uint16"
+    },
+    "url": "https://www.eorc.jaxa.jp/ALOS/en/dataset/pdf/DatasetDescription_PALSAR2_Mosaic_ver220.pdf#page=7",
+    "note": "HH and HV backscatter bands in version 2.2.0."
+  },
+  {
+    "products": [
+      "earthdaily-constellation"
+    ],
+    "title": "EarthDaily EDC product guide, Level-2A surface reflectance",
+    "values": {
+      "output_data_type": "uint16",
+      "radiometric_bit_depth": null,
+      "spatial_resolution_options_m": [
+        5,
+        10,
+        80
+      ],
+      "spatial_resolution_display": "5 m blue, green, red and NIR. 10 m aqua, yellow and red edge. 80 m SWIR in the extended product."
+    },
+    "url": "https://earthdaily.com/hubfs/NGEOS%20PDFs/Next%20Generation%20EO%20Forum%20-%20EDC%20DATA%20PRODUCTS.pdf?hsLang=en",
+    "note": "120 m is a thermal layer. Storage width does not establish instrument quantisation."
+  },
+  {
+    "products": [
+      "alos2-palsar2-25m-scansar-nrb"
+    ],
+    "title": "JAXA ScanSAR, image data description",
+    "values": {
+      "output_data_type": null
+    },
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR-2_Level2_2_ScanSAR",
+    "note": "Earlier signed encoding could not be substantiated for the distributed science asset. Verify signedness against the relevant release."
+  },
+  {
+    "products": [
+      "sentinel2-level2a"
+    ],
+    "title": "Copernicus Data Space, Sentinel Hub L2A units",
+    "values": {
+      "output_data_type": null
+    },
+    "url": "https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/S2L2A.html",
+    "note": "The API describes unsigned 15-bit optical values. A service value range cannot verify the signed type of a delivered JPEG2000 asset."
+  },
+  {
+    "products": [
+      "desis-l2a"
+    ],
+    "title": "DLR DESIS_HSI_L2A collection metadata",
+    "values": {
+      "archive_period": "DLR lists a collection start of 1 January 2019 for its fourfold-binned L2A series.",
+      "access_conditions": "DLR lists a proprietary licence. The GeoService collection is binned to roughly 10 nm. EOWEB also offers full spectral resolution."
+    },
+    "url": "https://geoservice.dlr.de/eoc/ogc/stac/v1/collections/DESIS_HSI_L2A"
+  },
+  {
+    "products": [
+      "enmap-l2a"
+    ],
+    "title": "DLR ENMAP_HSI_L2A collection metadata",
+    "values": {
+      "archive_period": "DLR lists a collection start of 27 April 2022 for land-corrected L2A data."
+    },
+    "url": "https://geoservice.dlr.de/eoc/ogc/stac/v1/collections/ENMAP_HSI_L2A"
+  },
+  {
+    "products": [
+      "opera-rtc-sentinel1"
+    ],
+    "title": "NASA Earthdata, OPERA RTC-S1 v1",
+    "values": {
+      "archive_period": "NASA lists 14 April 2016 as the start of the validated RTC-S1 v1 collection. Coverage varies by burst.",
+      "access_url": "https://search.earthdata.nasa.gov/search/granules?p=C2777436413-ASF"
+    },
+    "url": "https://cmr.earthdata.nasa.gov/search/collections.json?concept_id=C2777436413-ASF"
+  },
+  {
+    "products": [
+      "opera-disp-sentinel1"
+    ],
+    "title": "NASA Earthdata, OPERA DISP-S1 v1",
+    "values": {
+      "archive_period": "NASA lists 1 July 2016 as the start of the validated DISP-S1 v1 collection. Coverage varies by location.",
+      "access_url": "https://search.earthdata.nasa.gov/search/granules?p=C3294057315-ASF"
+    },
+    "url": "https://cmr.earthdata.nasa.gov/search/collections.json?concept_id=C3294057315-ASF"
+  },
+  {
+    "products": [
+      "ga-sentinel1-nrb"
+    ],
+    "title": "GA agency report to WGCV-55, slide 23",
+    "values": {
+      "geographic_coverage_display": "Australia and Antarctica are the planned back-processing area. Archive completeness is unverified.",
+      "information_url": "https://ceos.org/document_management/Working_Groups/WGCV/Meetings/WGCV-55/Presentations/1.6%20M%20Thankappan%20WGCV-55%20GA%20Agency%20Report.pdf#page=23"
+    },
+    "url": "https://ceos.org/document_management/Working_Groups/WGCV/Meetings/WGCV-55/Presentations/1.6%20M%20Thankappan%20WGCV-55%20GA%20Agency%20Report.pdf#page=23"
+  },
+  {
+    "products": [
+      "theos1-sr"
+    ],
+    "title": "GISTDA self-assessment, pp. 29–32",
+    "values": {
+      "atmospheric_correction": "Aerosol and Rayleigh scattering corrections plus water vapour correction.",
+      "geometric_accuracy_display": "GISTDA reports better than 15 m in urban areas and better than 30 m in rural areas after manual orthorectification. No statistical metric is specified."
+    },
+    "note": "Provider statement only. No comparable scalar or independent validation is inferred."
+  },
+  {
+    "products": [
+      "catalyst-sentinel1-rtc",
+      "ga-sentinel1-nrb",
+      "opera-rtc-sentinel1",
+      "opera-disp-sentinel1",
+      "dea-sentinel1-rtc"
+    ],
+    "title": "Copernicus Sentinel-1 repeat intervals",
+    "url": "https://sentiwiki.copernicus.eu/web/s1-applications",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": 6,
+      "nominal_revisit_display": "6 days with two satellites, 12 days with one (same track)",
+      "revisit_days": 6,
+      "revisit_display": "6 days with two satellites, 12 days with one (same track)",
+      "revisit_basis": "constellation"
+    }
+  },
+  {
+    "products": [
+      "alos2-palsar2-25m-scansar-nrb",
+      "alos2-palsar2-global-mosaics-rtc"
+    ],
+    "title": "JAXA ALOS-2 orbit characteristics",
+    "url": "https://global.jaxa.jp/activity/pr/brochure/files/sat29.pdf#page=2",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": 14,
+      "nominal_revisit_display": "14 days on the same track (source observations)",
+      "revisit_days": 14,
+      "revisit_display": "14 days on the same track (source observations)",
+      "revisit_basis": "mission"
+    }
+  },
+  {
+    "products": [
+      "radarsat1-nrb"
+    ],
+    "title": "Canadian Space Agency RADARSAT FAQ",
+    "url": "https://www.asc-csa.gc.ca/eng/satellites/radarsat/faq.asp",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": 24,
+      "nominal_revisit_display": "24 days for an exact revisit",
+      "revisit_days": 24,
+      "revisit_display": "24 days for an exact revisit",
+      "revisit_basis": "mission"
+    }
+  },
+  {
+    "products": [
+      "nrcan-rcm-nrb",
+      "nrcan-rcm-pol"
+    ],
+    "title": "Canadian Space Agency RADARSAT FAQ",
+    "url": "https://www.asc-csa.gc.ca/eng/satellites/radarsat/faq.asp",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": 4,
+      "nominal_revisit_display": "4 days for an exact revisit with three satellites",
+      "revisit_days": 4,
+      "revisit_display": "4 days for an exact revisit with three satellites",
+      "revisit_basis": "constellation"
+    }
+  },
+  {
+    "products": [
+      "enmap-l2a"
+    ],
+    "title": "EnMAP specifications",
+    "url": "https://www.enmap.org/data/doc/EnMAP_Specs.pdf#page=2",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": 4,
+      "nominal_revisit_display": "4 days within ±30° off nadir, 21 days within ±5°",
+      "revisit_days": 4,
+      "revisit_display": "4 days within ±30° off nadir, 21 days within ±5°",
+      "revisit_basis": "mission"
+    }
+  },
+  {
+    "products": [
+      "desis-l2a"
+    ],
+    "title": "DLR DESIS FAQ, average revisit",
+    "url": "https://www.dlr.de/en/eoc/research-transfer/projects-missions/desis/data-access/20200223_DESIS_FAQ_V2.pdf/%40%40download/file#page=4",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": null,
+      "nominal_revisit_display": "Variable ISS orbit. Average 10 days at 30° latitude or 12 days at 15° latitude for viewing angles up to 25°.",
+      "revisit_days": null,
+      "revisit_display": "Variable ISS orbit. Average 10 days at 30° latitude or 12 days at 15° latitude for viewing angles up to 25°.",
+      "revisit_basis": "mission"
+    }
+  },
+  {
+    "products": [
+      "catalyst-spot5-hrg-2-5m"
+    ],
+    "title": "NUS CRISP SPOT-5 mission specifications",
+    "url": "https://crisp.nus.edu.sg/~research/tutorial/spot5.htm",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": null,
+      "nominal_revisit_display": "1–3 days with off-nadir pointing",
+      "revisit_days": null,
+      "revisit_display": "1–3 days with off-nadir pointing",
+      "revisit_basis": "mission"
+    }
+  },
+  {
+    "products": [
+      "novasar1-rtc"
+    ],
+    "title": "NRSC NovaSAR-1 mission overview",
+    "url": "https://www.nrsc.gov.in/sites/default/files/pdf/Announcements/NovaSAR_satellite_06092023.pdf#page=1",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": null,
+      "nominal_revisit_display": "3–4 days on average globally",
+      "revisit_days": null,
+      "revisit_display": "3–4 days on average globally",
+      "revisit_basis": "mission"
+    }
+  },
+  {
+    "products": [
+      "proba-v-l3-toc"
+    ],
+    "title": "ESA PROBA-V mission and collections",
+    "url": "https://highway.esa.int/missions/proba-v",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": null,
+      "nominal_revisit_display": "Global coverage every 2 days at full swath, every 5 days at 100 m",
+      "revisit_days": null,
+      "revisit_display": "Global coverage every 2 days at full swath, every 5 days at 100 m",
+      "revisit_basis": "mission"
+    }
+  },
+  {
+    "products": [
+      "theos1-sr"
+    ],
+    "title": "WMO OSCAR THEOS multispectral instrument",
+    "url": "https://space.oscar.wmo.int/instruments/view/ms_theos",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": null,
+      "nominal_revisit_display": "26-day orbital repeat. Pointing can shorten the interval.",
+      "revisit_days": null,
+      "revisit_display": "26-day orbital repeat. Pointing can shorten the interval.",
+      "revisit_basis": "mission"
+    }
+  },
+  {
+    "products": [
+      "risat1a-eos04-nrb",
+      "risat1a-eos04-india-mosaic"
+    ],
+    "title": "CEOS MIM RISAT-1A mission 712",
+    "url": "https://ceos-capabilities.org/api/mission/712",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": null,
+      "nominal_revisit_display": "12-day orbital repeat. Acquisition interval depends on the imaging plan.",
+      "revisit_days": null,
+      "revisit_display": "12-day orbital repeat. Acquisition interval depends on the imaging plan.",
+      "revisit_basis": "mission"
+    }
+  },
+  {
+    "products": [
+      "synspective-strix-nrb"
+    ],
+    "title": "Synspective StriX data",
+    "url": "https://www.synspective.com/data/synspective-sar-data/",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "nominal_revisit_days": 1,
+      "nominal_revisit_display": "Daily visits possible with the constellation",
+      "revisit_days": 1,
+      "revisit_display": "Daily visits possible with the constellation",
+      "revisit_basis": "constellation"
+    }
+  },
+  {
+    "products": [
+      "aircas-l8-sr"
+    ],
+    "title": "CEOS MIM instrument 897",
+    "url": "https://ceos-capabilities.org/api/instrument/897",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "spatial_resolution_display": "30 m OLI reflective bands (output grid unconfirmed)",
+      "spatial_resolution_basis": "instrument"
+    }
+  },
+  {
+    "products": [
+      "aircas-l8-st"
+    ],
+    "title": "CEOS MIM instrument 1524",
+    "url": "https://ceos-capabilities.org/api/instrument/1524",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "spatial_resolution_display": "100 m native TIRS thermal bands (output grid unconfirmed)",
+      "spatial_resolution_basis": "instrument"
+    }
+  },
+  {
+    "products": [
+      "theos1-sr"
+    ],
+    "title": "CEOS MIM instrument 858",
+    "url": "https://ceos-capabilities.org/api/instrument/858",
+    "source": "mission_instrument_documentation",
+    "confidence": "mission_or_instrument_level_only",
+    "values": {
+      "spatial_resolution_display": "15 m THEOS multispectral bands (output grid unconfirmed)",
+      "spatial_resolution_basis": "instrument"
+    }
+  },
+  {
+    "products": [
+      "radarsat1-nrb"
+    ],
+    "title": "NRCan self-assessment, p. 1",
+    "values": {
+      "spatial_resolution_display": "10 m in the Fine-mode sample. Other modes unconfirmed.",
+      "spatial_resolution_basis": "product"
+    },
+    "note": "Sample only. No family-wide grid is inferred."
+  },
+  {
+    "products": [
+      "alos2-palsar2-global-mosaics-rtc"
+    ],
+    "title": "Earth Engine JAXA annual mosaic v2.5.0",
+    "url": "https://developers.google.com/earth-engine/datasets/catalog/JAXA_ALOS_PALSAR_YEARLY_SAR_EPOCH",
+    "values": {
+      "archive_period": "2015–2024 for the Earth Engine v2.5.0 annual mosaics. Check the version and acquisition date for each pixel."
+    }
+  }
+]

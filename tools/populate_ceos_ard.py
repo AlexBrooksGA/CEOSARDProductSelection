@@ -128,6 +128,10 @@ item("sentinel2-level2a", "Sentinel-2 Level-2A", "Surface Reflectance", "v5.0", 
 item("synspective-strix-nrb", "Synspective StriX Series NRB", "SAR-NRB", "v1.2", "Synspective", ["StriX Series"], "2026-05-04", info="https://synspective.com/data/synspective-sar-data/", self_assessment="http://ceos.org/ard/files/Peer%20Reviews/SAR/v1.2/SynspectiveStrixNRB/CEOS-ARD_PFS_SAR_v1.2_Synspective_Submission_Peer_Review.pdf", peer="http://ceos.org/ard/files/Peer%20Reviews/SAR/v1.2/SynspectiveStrixNRB/Synspective%20NRB%20SAR%20-%20CEOS%20ARD%20Review%20Summary.pdf"),
 ])
 
+P.extend([
+item("radarsat1-nrb", "RADARSAT-1 (NRB)", "SAR-NRB", "v1.3.1", "NRCan/CSA", ["RADARSAT-1"], "2026-08-17", access="https://browser.moregeo.it/external/eodms-sgdot.nrcan-rncan.gc.ca/search/collections/r1-ard", info="https://eodms-sgdot.nrcan-rncan.gc.ca/search/collections/r1-ard", self_assessment="https://ceos.org/ard/files/Self%20Assessments/SAR/v1.3.1/NRCan-Radarsat1/CCRS_RADARSAT1_Self_Assesment_CEOS_ARD_Peer_review.pdf", peer="https://ceos.org/ard/files/Peer%20Reviews/SAR/v1.3.1/NRCan-Radarsat1/RADARSAT1_CEOS_ARD_Review_Summary.pdf", instruments=["C-band SAR"]),
+item("theos1-sr", "THEOS-1 Surface Reflectance", "Surface Reflectance", "v5.0.2", "GISTDA", ["THEOS-1"], "2026-09-21", access="https://awagad.gistda.or.th/", info="https://sites.google.com/gistda.or.th/gistda-ard/satellite-services/theos-1", self_assessment="https://ceos.org/ard/files/Self%20Assessments/SR/v5.0.2/Peer_Review_CEOS-ARD-PFS-SR-v5.0.2_THEOS-1.pdf", peer="https://ceos.org/ard/files/Peer%20Reviews/SR/v5.0.2/THEOS-1_Peer_review_summary.pdf", instruments=["TOP (MS)"]),
+])
 BY_ID = {p["id"]: p for p in P}
 FIELD_PROVENANCE = {}
 FIELD_CHECKED = {}
@@ -269,10 +273,38 @@ for identifier, names in INSTRUMENTS.items():
         "Canonical associated instrument/payload name; not treated as a separate CEOS product record.",
     )
 
-# The original prototype's active values are preserved where official product evidence replaced them;
-# unverified AIR-CAS values remain visibly qualified rather than silently discarded.
+# Preserve earlier review history and date the new evidence separately.
+
+REVIEW_DATE = "2026-12-13"
+NEW_IDS = {"radarsat1-nrb", "theos1-sr"}
+for identifier in NEW_IDS:
+    product = BY_ID[identifier]
+    enrich(identifier, "CEOS-ARD peer review outcome", product["peer_review_url"],
+           evidence="peer_review_summary", ard_tier="Threshold", ard_tier_display="Threshold",
+           ceos_ard_assessment_level="Threshold", ard_tier_notes="Threshold compliance verified. Goal was not assessed.")
+    enrich(identifier, "Provider self-assessment, instrument", product["self_assessment_url"],
+           evidence="provider_self_assessment", instruments=product["instruments"])
+
+# Apply scoped evidence after the historical approved edits. Never backdate a new assertion.
+for entry in json.loads((ROOT / "tools/data/catalogue_evidence.json").read_text(encoding="utf-8")):
+    for identifier in entry["products"]:
+        product = BY_ID[identifier]
+        url = entry.get("url") or product["self_assessment_url"]
+        values = entry["values"]
+        for field, value in values.items():
+            if field not in product and field not in {"measurement_detail", "archive_period", "access_conditions"}:
+                raise ValueError(f"Unknown evidence field {field}")
+            product[field] = value
+            FIELD_CHECKED[(identifier, field)] = REVIEW_DATE
+            FIELD_PROVENANCE[(identifier, field)] = (
+                entry["title"], url.replace("http://ceos.org/", "https://ceos.org/"),
+                entry.get("source", "provider_product_documentation" if "url" in entry else "provider_self_assessment"),
+                entry.get("confidence", "confirmed_product_level") if value is not None else "not_found",
+                entry.get("note", ""),
+            )
 
 RESEARCHED_FIELDS = [
+    "measurement_detail", "archive_period", "access_conditions",
     "ceos_ard_status", "pfs_type", "pfs_version", "approval_date", "agency", "missions", "instruments",
     "ard_tier", "ard_tier_display", "ard_tier_notes", "ceos_ard_assessment_level", "spatial_resolution_m", "spatial_resolution_options_m", "spatial_resolution_display", "spatial_resolution_basis",
     "nominal_revisit_days", "nominal_revisit_display", "product_update_frequency_days",
@@ -313,19 +345,21 @@ def research_rows():
                 "field_name": field, "recorded_value": rendered(value), "source_title": title,
                 "source_url": url or "", "source_type": "primary" if evidence != "other_authoritative_source" else "authoritative_supplementary",
                 "evidence_level": evidence, "confidence": confidence, "notes": note,
-                "date_checked": FIELD_CHECKED.get((p["id"], field), CHECKED),
+                "date_checked": FIELD_CHECKED.get((p["id"], field), REVIEW_DATE if p["id"] in NEW_IDS or field in {"measurement_detail", "archive_period", "access_conditions"} else CHECKED),
             })
     return rows
 
 
 MANUAL = [
+    {"product": "RADARSAT-1 (NRB)", "issue": "Archive extent and version", "competing_values_or_possible_matches": "Collection start predates launch. One Fine-mode item lists NRB 1.1 against SAR assessment v1.3.1.", "recommended_manual_action": "Verify archive start and grid for each delivered version and mode with NRCan."},
+    {"product": "THEOS-1 Surface Reflectance", "issue": "Archive and delivered grid", "competing_values_or_possible_matches": "15 m is a sensor value. GISTDA lists a portal but the collection is unconfirmed.", "recommended_manual_action": "Obtain a matching scene and guide for the assessed MS product."},
     {"product": "PROBA-V L3 0.1/0.333/1 km TOC", "issue": "Resolution wording conflict", "competing_values_or_possible_matches": "CEOS assessed name says 0.333 km; current provider page describes the middle product as 300 m.", "recommended_manual_action": "Check the exact assessed Collection 2 product metadata/version and decide whether 300 m or 333 m should drive filtering."},
-    {"product": "RISAT-1A EOS-04 NRB", "issue": "Resolution versus pixel-spacing ambiguity", "competing_values_or_possible_matches": "Official mission documents describe MRS as 33 m (another specification table gives 25 m × 8 m) and CRS as 50 m × 8 m; the assessed ARD package covers MRS/CRS.", "recommended_manual_action": "Inspect the assessment sample metadata and record product pixel spacing separately from effective resolution."},
-    {"product": "L8 SR (Aerospace Information Research Institute)", "issue": "Legacy demo technical fields not product-confirmed", "competing_values_or_possible_matches": "30 m, 16-day revisit and 12-bit values are retained as product-grid/mission/instrument context; other demo processing fields were not promoted.", "recommended_manual_action": "Extract the AIR-CAS self-assessment/sample metadata and replace qualified legacy values with product-level evidence."},
+    {"product": "RISAT-1A EOS-04 NRB", "issue": "Resolution versus pixel-spacing ambiguity", "competing_values_or_possible_matches": "Official mission documents describe MRS as 33 m (another specification table gives 25 m × 8 m) and CRS as 50 m × 8 m; the assessed ARD package covers MRS/CRS.", "recommended_manual_action": "Keep confirmed 18 m and 36 m grid spacing separate from effective resolution."},
+    {"product": "L8 SR (Aerospace Information Research Institute)", "issue": "Legacy demo technical fields not product-confirmed", "competing_values_or_possible_matches": "Prototype grid removed. Revisit and quantisation are mission and sensor context only.", "recommended_manual_action": "Extract the AIR-CAS self-assessment/sample metadata and replace qualified legacy values with product-level evidence."},
     {"product": "L8 ST (Aerospace Information Research Institute)", "issue": "Sparse public technical metadata", "competing_values_or_possible_matches": "CEOS register and assessment links are confirmed, but scalar uncertainty and output encoding were not established.", "recommended_manual_action": "Inspect the AIR-CAS self-assessment and sample package for ST grid, uncertainty and encoding."},
     {"product": "Landsat Collection 2 Surface Reflectance", "issue": "Existing mission-specific demo variants consolidated", "competing_values_or_possible_matches": "The four Landsat 8/9 SR demo cards map to two official multi-mission assessments (global C2 SR and U.S. ARD SR).", "recommended_manual_action": "Keep the official assessment cards as canonical; add mission-variant views only if the UI later supports variants without duplicate cards."},
-    {"product": "EarthDaily Constellation", "issue": "Assessment predates evolving constellation/product documentation", "competing_values_or_possible_matches": "Current official documentation reports 5/10/80/120 m outputs and active deployment; exact assessed-version boundaries should be checked.", "recommended_manual_action": "Confirm that current L2A specification is identical to the October 2025 assessed version before treating every band-resolution option as assessed."},
-    {"product": "Synspective StriX Series NRB", "issue": "Assessed configurations not public in a simple table", "competing_values_or_possible_matches": "Provider lists multiple current acquisition modes and resolutions; exact CEOS-assessed NRB modes are not unambiguously stated on the register.", "recommended_manual_action": "Read the full peer-review package and sample metadata before setting a single spatial-resolution filter value."},
+    {"product": "EarthDaily Constellation", "issue": "Assessment predates evolving constellation/product documentation", "competing_values_or_possible_matches": "Guide includes VNIR and extended SWIR variants. The 120 m thermal layer is excluded from reflectance.", "recommended_manual_action": "Confirm that current L2A specification is identical to the October 2025 assessed version before treating every band-resolution option as assessed."},
+    {"product": "Synspective StriX Series NRB", "issue": "Assessed configurations not public in a simple table", "competing_values_or_possible_matches": "Provider lists multiple current acquisition modes and resolutions; exact CEOS-assessed NRB modes are not unambiguously stated on the register.", "recommended_manual_action": "Keep 5 m and 1.25 m sample configurations separate until an exhaustive mode table is confirmed."},
 ]
 
 
@@ -341,15 +375,33 @@ def write_outputs():
         writer = csv.DictWriter(handle, fieldnames=list(MANUAL[0]))
         writer.writeheader(); writer.writerows(MANUAL)
 
+    # Report only product-level evidence. Keep the historical pre-update audit intact.
+    with (REPORTS / "ceos_ard_remaining_gaps.csv").open("w", newline="", encoding="utf-8-sig") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["id", "product", "fields_to_research", "self_assessment", "provider_reference"])
+        for product in P:
+            checks = {
+                "grid": product["spatial_resolution_basis"] == "product" and product["spatial_resolution_display"],
+                "area": product["coverage_basis"] == "product",
+                "period": product.get("archive_period"),
+                "revisit": product["nominal_revisit_display"],
+                "format": product["data_format"],
+                "access": product["access_url"],
+                "access guidance": product.get("access_conditions"),
+                "sample": product["sample_product_url"],
+            }
+            gaps = ", ".join(name for name, value in checks.items() if not value)
+            writer.writerow([product["id"], product["product_name"], gaps, product["self_assessment_url"], product["information_url"]])
+
     tier_count = sum(bool(p["ard_tier"]) for p in P)
     spatial_count = sum(p["spatial_resolution_m"] is not None and p["spatial_resolution_basis"] == "product" for p in P)
-    timing_count = sum(bool((p["revisit_basis"] == "product" and p["nominal_revisit_display"]) or p["product_update_frequency_display"]) for p in P)
-    bit_count = sum(p["radiometric_bit_depth"] is not None and p["bit_depth_basis"] == "output_product" for p in P)
+    timing_count = sum(bool(p["nominal_revisit_display"]) for p in P)
+    bit_count = sum(p["output_storage_bit_depth"] is not None for p in P)
     geom_count = sum(bool(p["geometric_accuracy_display"]) for p in P)
     rad_count = sum(bool(p["radiometric_accuracy_display"]) for p in P)
     summary = f"""# CEOS-ARD catalogue population summary
 
-Catalogue synthesis checked: {CHECKED}
+Latest evidence review: {REVIEW_DATE}. See the field log for individual check dates.
 Approved review document: reports/ceos_ard_changes_2026-09-14.csv
 
 ## Outcome
@@ -357,39 +409,45 @@ Approved review document: reports/ceos_ard_changes_2026-09-14.csv
 - Supplied assessments: **{len(P)}**
 - Added as canonical researched catalogue records: **{len(P)}**
 - Existing demo records matched: **7 of 7** (consolidated into 5 canonical assessment records)
-- Existing values silently overwritten: **0**
+- Evidence updates are applied after the historical review. See tools/data/catalogue_evidence.json.
 - Manual-review issues: **{len(MANUAL)}**
 - Products with an explicitly confirmed overall tier: **{tier_count}**
 - Products with confirmed product-level primary spatial resolution: **{spatial_count}**
-- Products with confirmed product-level revisit or update information: **{timing_count}**
-- Products with confirmed output-product bit-depth information: **{bit_count}**
+- Products with revisit context including qualified orbital repeats: **{timing_count}**
+- Products with output storage bit-depth information: **{bit_count}**
 - Products with geometric accuracy information: **{geom_count}**
 - Products with radiometric/temperature accuracy information: **{rad_count}**
 - User-approved review rows applied: **{sum(1 for value in FIELD_PROVENANCE.values() if value[0] == 'User-approved CEOS-ARD change review')}**
 - Blank rows in the edited review document ignored: **intentional removals**
 - Review before-value conflicts: **{len(REVIEW_CONFLICTS)}**
 
+## Coverage after the December review
+
+See the [remaining gaps by product](ceos_ard_remaining_gaps.csv) and [field evidence](../data/ceos_ard_research_log.csv). Counts include only populated fields. Links may lead to a portal or ordering instructions. No local scene availability is implied.
+
+| Field | Records |
+|---|---:|
+| Measurement or quality notes | {sum(bool(p.get("measurement_detail")) for p in P)} |
+| Archive period | {sum(bool(p.get("archive_period")) for p in P)} |
+| Access route | {sum(bool(p["access_url"]) for p in P)} |
+| Access guidance | {sum(bool(p.get("access_conditions")) for p in P)} |
+| Format or qualified example | {sum(bool(p["data_format"]) for p in P)} |
+| Geographic coverage | {sum(p["coverage_basis"] == "product" for p in P)} |
+| Sample link | {sum(bool(p["sample_product_url"]) for p in P)} |
+
 ## Existing-record matching and duplicate handling
 
-The application now loads the 26 canonical official assessments rather than appending them to the seven demo cards. Landsat 8/9 Collection 2 cards map to the official multi-mission Landsat Collection 2 SR assessment; the two Landsat 8/9 U.S. ARD cards map to the official multi-mission U.S. ARD SR assessment. Sentinel-2, EarthDaily, and AIR-CAS each map to an official record. Matching demo IDs are retained in `existing_demo_record_ids`. The two official Landsat temperature assessments are new because the demo contained only SR variants.
+The application now loads the {len(P)} canonical official assessments rather than appending them to the seven demo cards. Landsat 8/9 Collection 2 cards map to the official multi-mission Landsat Collection 2 SR assessment; the two Landsat 8/9 U.S. ARD cards map to the official multi-mission U.S. ARD SR assessment. Sentinel-2, EarthDaily, and AIR-CAS each map to an official record. Matching demo IDs are retained in `existing_demo_record_ids`. The two official Landsat temperature assessments are new because the demo contained only SR variants.
 
 The original demo's defensible Landsat, Sentinel-2 and EarthDaily values were replaced by more precise official product documentation. AIR-CAS values that could not be product-confirmed remain visibly marked as mission/instrument-level or ambiguous; unsupported processing fields were not promoted into the canonical record.
 
 ## Commonly unavailable fields
 
-Overall ARD tier, output radiometric bit depth, scalar geometric accuracy, scalar radiometric accuracy, product-specific revisit/update frequency, and exact DEM/grid details were most often unavailable in concise public product documentation. Missing values remain null. Storage types such as INT16/UInt16 are described but are not automatically treated as radiometric resolution.
+All assessments have tier evidence. Archive dates and access conditions remain incomplete. MIM mission lifetimes are shown separately where archive dates are missing. Sensor capability cannot establish these fields.
 
-## Important conflicts and cautions
+## Mission and instrument data
 
-- PROBA-V's official CEOS name uses 0.333 km while the current provider page says 300 m.
-- EOS-04 documentation uses different concepts/numbers for MRS resolution and pixel dimensions; no single filter value is forced.
-- Mission revisit is retained only with a mission/constellation basis and is not described as product latency.
-- Mosaics use update frequency (annual for JAXA) instead of mission revisit.
-- Commercial/tasked products are not labelled global merely because their missions can acquire worldwide.
-
-## API use
-
-No MIM fields were used. `MIMS_API_BASE_URL`, `MIMS_API_USERNAME`, and `MIMS_API_PASSWORD` were not configured on the check date. The existing cached, opt-in MIM adapter remains unchanged and the catalogue operates offline.
+The bundled CEOS MIM snapshot supplies display context. The catalogue uses provider evidence for product fields. See reports/mim_reconciliation.md for linked identities.
 
 ## Authoritative sources consulted
 

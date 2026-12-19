@@ -49,6 +49,9 @@ class Product:
     elevation_model: str | None = None
     coordinate_system: str | None = None
     data_format: str | None = None
+    measurement_detail: str | None = None
+    archive_period: str | None = None
+    access_conditions: str | None = None
     launch_or_start_year: int | None = None
     sensor_or_instrument_type: str | None = None
     ceos_ard_status: str = "Status unknown"
