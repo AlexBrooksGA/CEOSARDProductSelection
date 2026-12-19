@@ -1,0 +1,24 @@
+[
+  {
+    "key": "Landsat scene",
+    "aliases": [],
+    "mimId": 547,
+    "productIds": [
+      "landsat-c2-sr"
+    ],
+    "source": "https://science.nasa.gov/earth/earth-observatory/mysteries-remain-about-bahama-whiting-events-150866/",
+    "assetUrl": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/150000/150866/bahamas_oli_2015094_lrg.jpg",
+    "caption": "Great Bahama Bank · Landsat 8 OLI · 4 Apr 2015 · Natural colour",
+    "subject": "Whiting event on the western Great Bahama Bank, Bahamas",
+    "type": "Illustrative mission image",
+    "holder": "NASA Earth Observatory, Joshua Stevens, with U.S. Geological Survey Landsat data",
+    "licence": "NASA informational use with credit and without implied endorsement",
+    "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "credit": "Joshua Stevens, NASA Earth Observatory · USGS Landsat data",
+    "verifiedOn": "2026-12-20",
+    "alt": "Turquoise shallows with pale patches of suspended calcium carbonate beside the deep blue ocean.",
+    "file": "us-scene.webp",
+    "status": "verified",
+    "notes": "Natural-colour illustration of a Landsat 8 OLI observation. The source identifies the sensor, mission, date, location and representation, without specifying Collection 2 surface reflectance processing. The illustrated area is outside the U.S. ARD coverage."
+  }
+]

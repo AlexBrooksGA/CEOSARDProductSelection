@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
+	import { onMount, tick } from 'svelte';
+	import ProductDetail from '$lib/components/product-detail-v2/ProductDetail.svelte';
+	import { layoutPreference } from '$lib/components/product-detail-v2/preference';
 	import AgencyMark from '$lib/components/AgencyMark.svelte';
 	import AssessmentBadge from '$lib/components/AssessmentBadge.svelte';
 	import Disclosure from '$lib/components/Disclosure.svelte';
@@ -75,6 +78,15 @@
 		setTimeout(() => document.getElementById('cqas')?.focus({ preventScroll: true }), 0);
 	}
 	let cameFromResults = $state(false);
+	let useNewLayout = $state(false);
+	function selectLayout(enabled: boolean) {
+		useNewLayout = enabled;
+		if (location.hash === '#cqas') evidenceOpen = true;
+		if (location.hash) void tick().then(() => {
+			document.getElementById(location.hash.slice(1))?.scrollIntoView();
+		});
+	}
+	onMount(() => layoutPreference.subscribe(selectLayout));
 	afterNavigate(({ from, to }) => {
 		if (from?.url.pathname !== to?.url.pathname) evidenceOpen = true;
 		if (location.hash === '#cqas') {
@@ -119,7 +131,12 @@
 </svelte:head>
 
 <div class="frame page">
-	<p><a href={store.href('/')} onclick={back}>← Back to results</a></p>
+	<div class="layout-choice">
+		<p><a href={store.href('/')} onclick={back}>← Back to results</a></p>
+		{#if product}
+			<label><input type="checkbox" checked={useNewLayout} onchange={(event) => layoutPreference.set(event.currentTarget.checked)} /> Use new layout for all products</label>
+		{/if}
+	</div>
 
 	{#if !product}
 		<div class="panel stack">
@@ -135,6 +152,13 @@
 			{/if}
 		</div>
 	{:else}
+		{#if useNewLayout}
+			{#key product.id}
+				<ProductDetail {product} {prov} {presented} {outside} {mim} {mimSummary} {recordId}
+					{access} {links} {mimLinks} {shortlisted} {compared} {cqas} {checkedDates}
+					evidenceFields={EVIDENCE_FIELDS} reports={data.cqasV3Reports} series={data.cqasSeries} alerts={data.cqasAlerts} />
+			{/key}
+		{:else}
 		<nav class="jump row" aria-label="Product sections">
 			<a href="#overview">Overview</a><a href="#facts-heading">Specifications</a>
 			<a href="#mission">Mission</a><a href="#technical-heading">Format &amp; processing</a>
@@ -357,10 +381,15 @@
 			</Disclosure>
 		</section>
 		{#if (mim || mimSummary) && store.mimSource}<MimFootnote source={store.mimSource} />{/if}
+		{/if}
 	{/if}
 </div>
 
 <style>
+	.layout-choice { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+	.layout-choice label { display: flex; gap: 8px; align-items: center; font-size: .92rem; cursor: pointer; }
+	.layout-choice input { margin: 0; width: 18px; height: 18px; accent-color: var(--accent); }
+	@media (max-width: 540px) { .layout-choice { flex-direction: column; align-items: start; } }
 	.jump { background: var(--panel); padding: 10px 16px; border-block: 1px solid var(--line); gap: 8px 20px; font-weight: 600; font-size: .92rem; }
 	.page { gap: 18px; }
 	summary { cursor: pointer; font-weight: 600; }

@@ -1,0 +1,180 @@
+[
+  {
+    "key": "ALOS-2",
+    "aliases": [
+      "DAICHI-2",
+      "ALOS 2"
+    ],
+    "mimId": 629,
+    "productIds": [
+      "alos2-palsar2-25m-scansar-nrb",
+      "alos2-palsar2-global-mosaics-rtc"
+    ],
+    "source": "https://global.jaxa.jp/projects/sat/alos2/",
+    "assetUrl": "https://global.jaxa.jp/projects/sat/alos2/images/alos2_main_001.jpg",
+    "caption": "Advanced Land Observing Satellite-2 “DAICHI-2” (ALOS-2) (mission heading)",
+    "subject": "ALOS-2 carrying PALSAR-2",
+    "type": "Agency rendering",
+    "holder": "Japan Aerospace Exploration Agency",
+    "licence": "JAXA Site Policy §2. Educational and scientific use with credit and no modifications. Business or commercial use requires prior permission.",
+    "termsUrl": "https://global.jaxa.jp/policy.html",
+    "credit": "Illustration · Courtesy of JAXA",
+    "alt": "JAXA rendering of ALOS-2 above Earth, with its radar antenna and solar arrays extended.",
+    "file": "other-alos2.jpg",
+    "status": "verified",
+    "notes": "Unmodified 480 × 320 agency image. Preserve the entire frame and aspect ratio. Both catalogue products use ALOS-2 PALSAR-2, as identified by the respective ScanSAR and Global Mosaic reviews and MIM products 133 and 35. See https://www.eorc.jaxa.jp/ALOS/en/alos-2/a2_about_e.htm.",
+    "verifiedOn": "2026-12-20"
+  },
+  {
+    "key": "EarthDaily Constellation",
+    "aliases": [
+      "EarthDaily"
+    ],
+    "mimId": 1514,
+    "productIds": [
+      "earthdaily-constellation"
+    ],
+    "source": "https://ceos-capabilities.org/api/mission/1514/visual",
+    "assetUrl": "https://ceos-capabilities.org/api/images/satellites/earthdaily-constellation/earthdaily-constellation-icon.svg",
+    "caption": "Earthdaily Constellation Icon SVG",
+    "subject": "EarthDaily Constellation spacecraft design",
+    "type": "Family silhouette",
+    "holder": "CEOS MIM Database",
+    "licence": "CC BY 4.0. The MIM API describes its silhouette icons as original artwork.",
+    "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Silhouette · CEOS MIM Database (CC BY 4.0)",
+    "alt": "Silhouette of the EarthDaily Constellation spacecraft design.",
+    "file": "other-earthdaily.svg",
+    "status": "fallback",
+    "notes": "MIM 139, mission 1514, constellation 11. The bundled silhouette matches the specific icon in the live MIM API. See https://ceos-capabilities.org/api/openapi.json and https://database.eohandbook.com/about.aspx. EarthDaily describes the imaging payload at https://earthdaily.com/constellation-data. No specific unit asserted. The operator’s https://earthdaily.com/terms-of-use does not authorise republication of its imagery. MIM supplies no rights for the separate rendered picture. The linked surface reflectance self-assessment gives VNIR and SWIR as example instrument identifiers. The constellation also carries thermal imagers, which should not be inferred as contributors to surface reflectance.",
+    "verifiedOn": "2026-12-20"
+  },
+  {
+    "key": "RISAT-1A EOS-04",
+    "aliases": [
+      "RISAT-1A",
+      "EOS-04",
+      "RISAT-1A (EOS-04)",
+      "EOS-04 (RISAT-1A)"
+    ],
+    "mimId": 712,
+    "productIds": [
+      "risat1a-eos04-nrb",
+      "risat1a-eos04-india-mosaic"
+    ],
+    "source": "https://www.isro.gov.in/mission_PSLV_C52_EOS_04.html",
+    "assetUrl": "https://www.isro.gov.in/media_isro/image/media/Missions/PSLV/more/resized/eos-04_medium.jpg.webp",
+    "caption": "EOS-04",
+    "subject": "ISRO EOS-04 (RISAT-1A) with deployed C-band SAR antenna",
+    "type": "Agency rendering",
+    "holder": "Department of Space / Indian Space Research Organisation",
+    "licence": "ISRO permits accurate reproduction with prominent source acknowledgement. Do not use in a misleading or derogatory context.",
+    "termsUrl": "https://www.isro.gov.in/Copyright_Policy.html",
+    "credit": "Illustration · DOS/ISRO",
+    "alt": "ISRO rendering of EOS-04 with two solar panels and a deployed radar antenna.",
+    "file": "other-eos-04.webp",
+    "status": "verified",
+    "notes": "MIM 58 and 59 link both NRB products to mission 712. Original ISRO medium WebP. The alias and C-band SAR are confirmed at https://www.isro.gov.in/ISRO_HINDI/High-Resolution_Operational_Soil_Moisture_Product.html.",
+    "verifiedOn": "2026-12-20"
+  },
+  {
+    "key": "StriX Series",
+    "aliases": [
+      "StriX Constellation",
+      "StriX"
+    ],
+    "mimId": 1570,
+    "productIds": [
+      "synspective-strix-nrb"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:StriX_Satellite_Model.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/StriX_Satellite_Model.jpg",
+    "caption": "1/6 scale model of a Synspective StriX SAR satellite on display at the 2026 Space Symposium.",
+    "subject": "Synspective StriX family scale model, photographed 15 April 2026",
+    "type": "Photograph of a family model",
+    "holder": "Blervis",
+    "licence": "CC0 1.0, dedicated by the photographer",
+    "termsUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "credit": "StriX scale model · Blervis (CC0)",
+    "alt": "Photograph of a one-sixth scale StriX satellite model on a Synspective exhibition stand.",
+    "file": "other-strix-model.jpg",
+    "status": "verified",
+    "notes": "The model label identifies StriX at series level. No specific flight model or generation claimed. https://www.synspective.com/data/synspective-sar-data/ confirms X-band SAR. Current CEOS constellation mission 1570 is separate from the snapshot links for product 136, which list constellation 16 and missions 1357 (StriX-a) and 1358 (StriX-ß). Those two records have generic icons only. Local copy is the unaltered Wikimedia 960 px rendition. Synspective’s self-assessment identifies sample datasets from StriX-4 and StriX-3. The two snapshot MIM links are not evidence of the sample platforms. See https://ceos.org/ard/files/Peer%20Reviews/SAR/v1.2/SynspectiveStrixNRB/CEOS-ARD_PFS_SAR_v1.2_Synspective_Submission_Peer_Review.pdf.",
+    "verifiedOn": "2026-12-20"
+  },
+  {
+    "key": "THEOS-1",
+    "aliases": [
+      "THEOS",
+      "Thaichote",
+      "Thailand Earth Observation System"
+    ],
+    "mimId": 475,
+    "productIds": [
+      "theos1-sr"
+    ],
+    "source": "https://www.unescap.org/sites/default/d8files/event-documents/01.Thailand_Country_Statement_Presentation.pdf#page=14",
+    "assetUrl": "https://www.unescap.org/sites/default/d8files/event-documents/01.Thailand_Country_Statement_Presentation.pdf#page=14",
+    "caption": "THEOS-1",
+    "subject": "Thaichote (THEOS-1)",
+    "type": "Agency presentation illustration",
+    "holder": "Thailand country presentation, original artwork rights unconfirmed",
+    "licence": "No explicit republication terms verified. No image bundled.",
+    "termsUrl": "https://www.gistda.or.th/news/theos-constellation-a-national-earth-observation-initiative-for-thailand/",
+    "credit": "GISTDA",
+    "alt": "Illustration of the original Thai Earth observation satellite THEOS-1.",
+    "file": null,
+    "status": "unresolved",
+    "notes": "MIM product 130 links to mission 475. The provider identifies the multispectral product at https://sites.google.com/gistda.or.th/gistda-ard/satellite-services/theos-1. The agency identifies Thaichote as THEOS-1, distinct from THEOS-2. GISTDA reserves rights on its website, and the country statement provides no separate image grant. The MIM API supplies only a generic optical illustration.",
+    "verifiedOn": "2026-12-20"
+  },
+  {
+    "key": "CEOS-ARD tick",
+    "aliases": [],
+    "mimId": null,
+    "productIds": [
+      "alos2-palsar2-25m-scansar-nrb",
+      "alos2-palsar2-global-mosaics-rtc",
+      "catalyst-sentinel1-rtc",
+      "catalyst-spot5-hrg-2-5m",
+      "constellr-lstprecision",
+      "desis-l2a",
+      "earthdaily-constellation",
+      "enmap-l2a",
+      "aircas-l8-sr",
+      "aircas-l8-st",
+      "landsat-c2-sr",
+      "landsat-c2-st",
+      "landsat-c2-usard-sr",
+      "landsat-c2-usard-st",
+      "novasar1-rtc",
+      "nrcan-rcm-nrb",
+      "nrcan-rcm-pol",
+      "opera-rtc-sentinel1",
+      "proba-v-l3-toc",
+      "risat1a-eos04-nrb",
+      "risat1a-eos04-india-mosaic",
+      "ga-sentinel1-nrb",
+      "opera-disp-sentinel1",
+      "dea-sentinel1-rtc",
+      "sentinel2-level2a",
+      "synspective-strix-nrb",
+      "radarsat1-nrb",
+      "theos1-sr"
+    ],
+    "source": "https://ceos.org/ard/",
+    "assetUrl": "https://ceos.org/ard/files/CEOS-ARD%20Logo.zip",
+    "caption": "CEOS Analysis Ready Data",
+    "subject": "CEOS-ARD approval logo",
+    "type": "Official mark",
+    "holder": "Committee on Earth Observation Satellites",
+    "licence": "CEOS ARD Governance Framework §6.3, conditional non-exclusive licence to identify assessed and approved datasets.",
+    "termsUrl": "https://ceos.org/ard/files/CEOS_ARD_Governance_Framework_18-October-2021.pdf#page=6",
+    "credit": "CEOS",
+    "alt": "CEOS Analysis Ready Data",
+    "file": "other-tick.png",
+    "status": "verified",
+    "notes": "Unmodified CEOS_ARD_Logo_green_lowres.png from the official logo package. Use only for approved assessed products. Product listing or quality checks alone do not establish eligibility.",
+    "verifiedOn": "2026-12-20"
+  }
+]

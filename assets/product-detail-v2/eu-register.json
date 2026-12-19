@@ -1,0 +1,313 @@
+[
+  {
+    "key": "Sentinel-1A",
+    "aliases": [
+      "Sentinel-1 A",
+      "Sentinel 1A"
+    ],
+    "mimId": 575,
+    "productIds": [
+      "catalyst-sentinel1-rtc",
+      "opera-rtc-sentinel1",
+      "ga-sentinel1-nrb",
+      "opera-disp-sentinel1",
+      "dea-sentinel1-rtc"
+    ],
+    "source": "https://www.esa.int/media/sentinel-1-radar-satellite",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2024/10/sentinel-1_radar_satellite/26396511-1-eng-GB/282276/image-thumb__282276__fit_large/Sentinel-1_radar_satellite.70d40913.webp",
+    "caption": "Sentinel-1 radar satellite",
+    "subject": "Sentinel-1 radar mission, A through D",
+    "type": "Family illustration",
+    "holder": "ESA/Mlabspace",
+    "licence": "CC BY-SA 3.0 IGO",
+    "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "credit": "Family illustration · © ESA/Mlabspace",
+    "alt": "Sentinel-1 family rendering with solar arrays and radar antenna deployed above Earth.",
+    "file": "eu-sentinel1.webp",
+    "notes": "ESA identifies A, B, C and D, including the C/D enhancements. C-band SAR reference https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/instrument. Catalogue and CEOS MIM edition e574f0c2 link these five products to all four platforms. Provider documentation such as https://www.jpl.nasa.gov/go/opera/products/rtc-product/ and https://www.jpl.nasa.gov/go/opera/products/disp-product-suite/ confirms the family. Do not infer platform use for an individual scene or assessment from these links. The older MIM cutout comes from https://commons.wikimedia.org/wiki/File:Sentinel_1-IMG_5874-white.jpg by Rama, an incomplete model without the radar antenna. Excluded.",
+    "verifiedOn": "2026-12-20",
+    "status": "verified"
+  },
+  {
+    "key": "Sentinel-1B",
+    "aliases": [
+      "Sentinel-1 B",
+      "Sentinel 1B"
+    ],
+    "mimId": 576,
+    "productIds": [
+      "catalyst-sentinel1-rtc",
+      "opera-rtc-sentinel1",
+      "ga-sentinel1-nrb",
+      "opera-disp-sentinel1",
+      "dea-sentinel1-rtc"
+    ],
+    "source": "https://www.esa.int/media/sentinel-1-radar-satellite",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2024/10/sentinel-1_radar_satellite/26396511-1-eng-GB/282276/image-thumb__282276__fit_large/Sentinel-1_radar_satellite.70d40913.webp",
+    "caption": "Sentinel-1 radar satellite",
+    "subject": "Sentinel-1 radar mission, A through D",
+    "type": "Family illustration",
+    "holder": "ESA/Mlabspace",
+    "licence": "CC BY-SA 3.0 IGO",
+    "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "credit": "Family illustration · © ESA/Mlabspace",
+    "alt": "Sentinel-1 family rendering with solar arrays and radar antenna deployed above Earth.",
+    "file": "eu-sentinel1.webp",
+    "notes": "ESA identifies A, B, C and D, including the C/D enhancements. C-band SAR reference https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/instrument. Catalogue and CEOS MIM edition e574f0c2 link these five products to all four platforms. Provider documentation such as https://www.jpl.nasa.gov/go/opera/products/rtc-product/ and https://www.jpl.nasa.gov/go/opera/products/disp-product-suite/ confirms the family. Do not infer platform use for an individual scene or assessment from these links. The older MIM cutout comes from https://commons.wikimedia.org/wiki/File:Sentinel_1-IMG_5874-white.jpg by Rama, an incomplete model without the radar antenna. Excluded.",
+    "verifiedOn": "2026-12-20",
+    "status": "verified"
+  },
+  {
+    "key": "Sentinel-1C",
+    "aliases": [
+      "Sentinel-1 C",
+      "Sentinel 1C"
+    ],
+    "mimId": 577,
+    "productIds": [
+      "catalyst-sentinel1-rtc",
+      "opera-rtc-sentinel1",
+      "ga-sentinel1-nrb",
+      "opera-disp-sentinel1",
+      "dea-sentinel1-rtc"
+    ],
+    "source": "https://www.esa.int/media/sentinel-1-radar-satellite",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2024/10/sentinel-1_radar_satellite/26396511-1-eng-GB/282276/image-thumb__282276__fit_large/Sentinel-1_radar_satellite.70d40913.webp",
+    "caption": "Sentinel-1 radar satellite",
+    "subject": "Sentinel-1 radar mission, A through D",
+    "type": "Family illustration",
+    "holder": "ESA/Mlabspace",
+    "licence": "CC BY-SA 3.0 IGO",
+    "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "credit": "Family illustration · © ESA/Mlabspace",
+    "alt": "Sentinel-1 family rendering with solar arrays and radar antenna deployed above Earth.",
+    "file": "eu-sentinel1.webp",
+    "notes": "ESA identifies A, B, C and D, including the C/D enhancements. C-band SAR reference https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/instrument. Catalogue and CEOS MIM edition e574f0c2 link these five products to all four platforms. Provider documentation such as https://www.jpl.nasa.gov/go/opera/products/rtc-product/ and https://www.jpl.nasa.gov/go/opera/products/disp-product-suite/ confirms the family. Do not infer platform use for an individual scene or assessment from these links.",
+    "verifiedOn": "2026-12-20",
+    "status": "verified"
+  },
+  {
+    "key": "Sentinel-1D",
+    "aliases": [
+      "Sentinel-1 D",
+      "Sentinel 1D"
+    ],
+    "mimId": 814,
+    "productIds": [
+      "catalyst-sentinel1-rtc",
+      "opera-rtc-sentinel1",
+      "ga-sentinel1-nrb",
+      "opera-disp-sentinel1",
+      "dea-sentinel1-rtc"
+    ],
+    "source": "https://www.esa.int/media/sentinel-1-radar-satellite",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2024/10/sentinel-1_radar_satellite/26396511-1-eng-GB/282276/image-thumb__282276__fit_large/Sentinel-1_radar_satellite.70d40913.webp",
+    "caption": "Sentinel-1 radar satellite",
+    "subject": "Sentinel-1 radar mission, A through D",
+    "type": "Family illustration",
+    "holder": "ESA/Mlabspace",
+    "licence": "CC BY-SA 3.0 IGO",
+    "termsUrl": "https://creativecommons.org/licenses/by-sa/3.0/igo/",
+    "credit": "Family illustration · © ESA/Mlabspace",
+    "alt": "Sentinel-1 family rendering with solar arrays and radar antenna deployed above Earth.",
+    "file": "eu-sentinel1.webp",
+    "notes": "ESA identifies A, B, C and D, including the C/D enhancements. C-band SAR reference https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/copernicus/sentinel-1/instrument. Catalogue and CEOS MIM edition e574f0c2 link these five products to all four platforms. Provider documentation such as https://www.jpl.nasa.gov/go/opera/products/rtc-product/ and https://www.jpl.nasa.gov/go/opera/products/disp-product-suite/ confirms the family. Do not infer platform use for an individual scene or assessment from these links.",
+    "verifiedOn": "2026-12-20",
+    "status": "verified"
+  },
+  {
+    "key": "Sentinel-2A",
+    "aliases": [
+      "Sentinel-2 A",
+      "Sentinel 2A"
+    ],
+    "mimId": 552,
+    "productIds": [
+      "sentinel2-level2a"
+    ],
+    "source": "https://commons.wikimedia.org/wiki/File:Sentinel-2A_satellite_-_Fully_deployed.jpg",
+    "assetUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Sentinel-2A_satellite_-_Fully_deployed.jpg/960px-Sentinel-2A_satellite_-_Fully_deployed.jpg",
+    "caption": "Sentinel-2A satellite - Fully deployed",
+    "subject": "Sentinel-2A, 31 March 2015",
+    "type": "Photograph",
+    "holder": "ESA/M. Pedoussaut",
+    "licence": "CC BY-SA 2.0",
+    "termsUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "credit": "© ESA/M. Pedoussaut",
+    "alt": "Ground test of Sentinel-2A with the solar wing fully deployed.",
+    "file": "eu-sentinel2a.jpg",
+    "notes": "ESA_events original https://www.flickr.com/photos/esa_events/17084812662/ and Wikimedia licence review. Wikimedia 960 px rendition. MIM 552 and 553 match the two platforms listed for this product. MSI product specification https://sentiwiki.copernicus.eu/web/s2-products.",
+    "verifiedOn": "2026-12-20",
+    "status": "verified"
+  },
+  {
+    "key": "Sentinel-2B",
+    "aliases": [
+      "Sentinel-2 B",
+      "Sentinel 2B"
+    ],
+    "mimId": 553,
+    "productIds": [
+      "sentinel2-level2a"
+    ],
+    "source": "https://www.esa.int/media/sentinel-2b-entering-lss",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2016/06/sentinel-2b_entering_lss/16044076-2-eng-GB/189082/image-thumb__189082__fit_large/Sentinel-2B_entering_LSS.54618633.webp",
+    "caption": "Sentinel-2B entering LSS",
+    "subject": "Sentinel-2B during ground testing",
+    "type": "Photograph",
+    "holder": "ESA–G. Porter",
+    "licence": "ESA Standard Licence",
+    "termsUrl": "https://www.esa.int/terms-and-conditions/terms-and-conditions-for-images-and-videos",
+    "credit": "© ESA–G. Porter",
+    "alt": "Sentinel-2B suspended above the Large Space Simulator before testing.",
+    "file": "eu-sentinel2b.webp",
+    "notes": "Informational use only. MIM 552 and 553 match the two platforms listed for this product. MSI product specification https://sentiwiki.copernicus.eu/web/s2-products.",
+    "verifiedOn": "2026-12-20",
+    "status": "verified"
+  },
+  {
+    "key": "PROBA-V",
+    "aliases": [
+      "Proba-V",
+      "PROBA V"
+    ],
+    "mimId": 737,
+    "productIds": [
+      "proba-v-l3-toc"
+    ],
+    "source": "https://www.esa.int/media/proba-v-en-149114",
+    "assetUrl": "https://media.esa.int/legacy/web/images/esa_multimedia/images/2013/04/proba-v2/12605974-2-eng-GB/149114/image-thumb__149114__fit_large/Proba-V.fd10de3f.webp",
+    "caption": "Proba-V",
+    "subject": "Proba-V vegetation mapper",
+    "type": "Illustration",
+    "holder": "ESA–ATG Medialab",
+    "licence": "ESA Standard Licence",
+    "termsUrl": "https://www.esa.int/terms-and-conditions/terms-and-conditions-for-images-and-videos",
+    "credit": "Illustration · © ESA–ATG Medialab",
+    "alt": "Rendering of the compact Proba-V satellite in orbit above Earth.",
+    "file": "eu-proba-v.webp",
+    "notes": "Informational use only. ESA identifies the Vegetation instrument. Product https://proba-v.vgt.vito.be/en/product-types/c2/level-3toc. The separate companion CubeSat is excluded.",
+    "verifiedOn": "2026-12-20",
+    "status": "verified"
+  },
+  {
+    "key": "SPOT-5",
+    "aliases": [
+      "SPOT 5"
+    ],
+    "mimId": 253,
+    "productIds": [
+      "catalyst-spot5-hrg-2-5m"
+    ],
+    "source": "https://cnes.fr/projets/spot/instruments",
+    "assetUrl": "https://cnes.fr/sites/default/files/2025-06/spot-schema-3d-localisation-instruments-spot-5.jpeg",
+    "caption": "Schéma 3D de la localisation des instruments sur le satellite SPOT-5",
+    "subject": "SPOT-5 instrument locations",
+    "type": "Technical illustration",
+    "holder": "CNES",
+    "licence": "Etalab 2.0",
+    "termsUrl": "https://github.com/etalab/licence-ouverte/blob/master/LO.md",
+    "credit": "Diagram · © CNES",
+    "alt": "CNES diagram showing the two HRG instruments atop SPOT-5 and the Vegetation and HRS sensors below.",
+    "file": "eu-spot-5.jpg",
+    "notes": "CNES footer covers content except third-party rights. The diagram is credited solely to CNES. The source identifies both HRG sensors and 2.5 m panchromatic mode. The catalogue and MIM link this specific platform to the CATALYST product.",
+    "verifiedOn": "2026-12-20",
+    "status": "verified"
+  },
+  {
+    "key": "EnMAP",
+    "aliases": [
+      "Environmental Mapping & Analysis Program"
+    ],
+    "mimId": 600,
+    "productIds": [
+      "enmap-l2a"
+    ],
+    "source": "https://www.dlr.de/en/images/2011/3/enmap-germany-s-hyperspectral-satellite-for-earth-observation_2671",
+    "assetUrl": "https://www.dlr.de/en/images/2011/3/enmap-germany-s-hyperspectral-satellite-for-earth-observation_2671/@@images/image",
+    "caption": "EnMAP - Germany's hyperspectral satellite for Earth observation",
+    "subject": "EnMAP, DLR pre-launch artwork",
+    "type": "Illustration",
+    "holder": "DLR",
+    "licence": "CC BY 3.0",
+    "termsUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "Pre-launch illustration · DLR",
+    "alt": "DLR concept rendering of the EnMAP hyperspectral satellite over Earth.",
+    "file": "eu-enmap.jpg",
+    "notes": "DLR artwork published in 2011. The HSI Level 2A product is documented in https://www.enmap.org/data/doc/EN-PCV-ICD-2009-2_HSI_Product_Specification_Level1_Level2.pdf.",
+    "verifiedOn": "2026-12-20",
+    "status": "verified"
+  },
+  {
+    "key": "NovaSAR-1",
+    "aliases": [
+      "NovaSAR 1"
+    ],
+    "mimId": 856,
+    "productIds": [
+      "novasar1-rtc"
+    ],
+    "source": "https://github.com/ceos-capabilities/satellite-visuals/tree/e81c99f503cee83a43a5513546344bd4ff05b352/satellites/novasar-1",
+    "assetUrl": "https://raw.githubusercontent.com/ceos-capabilities/satellite-visuals/e81c99f503cee83a43a5513546344bd4ff05b352/satellites/novasar-1/novasar-1-icon.svg",
+    "caption": "NovaSAR-1 Icon SVG",
+    "subject": "NovaSAR-1",
+    "type": "Silhouette",
+    "holder": "CEOS MIM Database",
+    "licence": "CC BY 4.0",
+    "termsUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "credit": "Silhouette · CEOS MIM Database",
+    "alt": "Silhouette of NovaSAR-1.",
+    "file": "eu-novasar-1.svg",
+    "status": "fallback",
+    "notes": "SSTL identifies the spacecraft at https://www.sstl.co.uk/media-hub/images/novasar-1. No confirmed permission for its photograph or rendering. CSIRO S-band product https://research.csiro.au/cceo/novasar/. CEOS index identifies mission 856. The local SVG matches upstream after line-ending normalisation. See https://github.com/ceos-capabilities/satellite-visuals/blob/e81c99f503cee83a43a5513546344bd4ff05b352/ASSET-LICENSING.md.",
+    "verifiedOn": "2026-12-20"
+  },
+  {
+    "key": "SkyBee A01",
+    "aliases": [
+      "SkyBee-A01"
+    ],
+    "mimId": null,
+    "productIds": [
+      "constellr-lstprecision"
+    ],
+    "source": "https://www.constellr.com/",
+    "assetUrl": "https://cdn.prod.website-files.com/694266bf80292257d6fd8603/69678788f15adc042d86907c_render-constellrs-commercial-satellite-bus_nanoavionics.avif",
+    "caption": "Commercial Skybee satellite bus with extended solar panels against a dark background.",
+    "subject": "SkyBee family bus, individual platform unspecified",
+    "type": "Illustration",
+    "holder": "constellr GmbH / NanoAvionics, exact rights holder unconfirmed",
+    "licence": "Permission required",
+    "termsUrl": "https://www.constellr.com/imprint",
+    "credit": "Not cleared for reuse",
+    "alt": "SkyBee satellite bus with extended solar panels.",
+    "file": null,
+    "status": "unresolved",
+    "notes": "Text only. CEOS MIM ID 1542 is the HiVE Constellation, with a generic graphic and no individual mission IDs. The operator confirms first-generation VNIR and TIR cameras at https://constellr.github.io/product-lst/LST-precision-cal-val-procedure/. The family rendering does not specify A01 or A02 and reuse rights are unconfirmed.",
+    "verifiedOn": "2026-12-20"
+  },
+  {
+    "key": "SkyBee A02",
+    "aliases": [
+      "SkyBee-A02"
+    ],
+    "mimId": null,
+    "productIds": [
+      "constellr-lstprecision"
+    ],
+    "source": "https://www.constellr.com/",
+    "assetUrl": "https://cdn.prod.website-files.com/694266bf80292257d6fd8603/69678788f15adc042d86907c_render-constellrs-commercial-satellite-bus_nanoavionics.avif",
+    "caption": "Commercial Skybee satellite bus with extended solar panels against a dark background.",
+    "subject": "SkyBee family bus, individual platform unspecified",
+    "type": "Illustration",
+    "holder": "constellr GmbH / NanoAvionics, exact rights holder unconfirmed",
+    "licence": "Permission required",
+    "termsUrl": "https://www.constellr.com/imprint",
+    "credit": "Not cleared for reuse",
+    "alt": "SkyBee satellite bus with extended solar panels.",
+    "file": null,
+    "status": "unresolved",
+    "notes": "Text only. CEOS MIM ID 1542 is the HiVE Constellation, with a generic graphic and no individual mission IDs. The operator confirms first-generation VNIR and TIR cameras at https://constellr.github.io/product-lst/LST-precision-cal-val-procedure/. The family rendering does not specify A01 or A02 and reuse rights are unconfirmed.",
+    "verifiedOn": "2026-12-20"
+  }
+]

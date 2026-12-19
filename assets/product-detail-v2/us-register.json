@@ -1,0 +1,263 @@
+[
+  {
+    "key": "Landsat 4",
+    "aliases": [
+      "Landsat-4"
+    ],
+    "mimId": 88,
+    "productIds": [
+      "landsat-c2-sr",
+      "landsat-c2-st",
+      "landsat-c2-usard-sr",
+      "landsat-c2-usard-st"
+    ],
+    "source": "https://www.usgs.gov/media/images/rendering-landsat-4-and-landsat-5",
+    "assetUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/thumbnails/image/landsat-4-5.jpg?itok=wdk0lqgg",
+    "caption": "Rendering of Landsat 4 and Landsat 5",
+    "subject": "Landsat 4 and Landsat 5",
+    "type": "Family illustration",
+    "holder": "U.S. Geological Survey, Landsat Missions",
+    "licence": "Public domain, per USGS Sources/Usage",
+    "termsUrl": "https://www.usgs.gov/media/images/rendering-landsat-4-and-landsat-5",
+    "credit": "Family illustration · USGS",
+    "verifiedOn": "2026-12-20",
+    "alt": "Family rendering of the Landsat 4 and 5 design with its elevated antenna.",
+    "file": "us-landsat45.webp",
+    "status": "verified",
+    "notes": "TM. Collection 2 and U.S. ARD mission coverage: https://www.usgs.gov/faqs/how-do-landsat-collection-2-level-2-products-compare-products-collection-1 and https://www.usgs.gov/landsat-missions/landsat-us-analysis-ready-data. The USGS caption explicitly covers both missions. The MIM snapshot uses a generic optical satellite."
+  },
+  {
+    "key": "Landsat 5",
+    "aliases": [
+      "Landsat-5"
+    ],
+    "mimId": 226,
+    "productIds": [
+      "landsat-c2-sr",
+      "landsat-c2-st",
+      "landsat-c2-usard-sr",
+      "landsat-c2-usard-st"
+    ],
+    "source": "https://www.usgs.gov/media/images/rendering-landsat-4-and-landsat-5",
+    "assetUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/thumbnails/image/landsat-4-5.jpg?itok=wdk0lqgg",
+    "caption": "Rendering of Landsat 4 and Landsat 5",
+    "subject": "Landsat 4 and Landsat 5",
+    "type": "Family illustration",
+    "holder": "U.S. Geological Survey, Landsat Missions",
+    "licence": "Public domain, per USGS Sources/Usage",
+    "termsUrl": "https://www.usgs.gov/media/images/rendering-landsat-4-and-landsat-5",
+    "credit": "Family illustration · USGS",
+    "verifiedOn": "2026-12-20",
+    "alt": "Family rendering of the Landsat 4 and 5 design with its elevated antenna.",
+    "file": "us-landsat45.webp",
+    "status": "verified",
+    "notes": "TM. Collection 2 and U.S. ARD mission coverage: https://www.usgs.gov/faqs/how-do-landsat-collection-2-level-2-products-compare-products-collection-1 and https://www.usgs.gov/landsat-missions/landsat-us-analysis-ready-data. The USGS caption explicitly covers both missions. The MIM snapshot uses a generic optical satellite."
+  },
+  {
+    "key": "Landsat 7",
+    "aliases": [
+      "Landsat-7"
+    ],
+    "mimId": 349,
+    "productIds": [
+      "landsat-c2-sr",
+      "landsat-c2-st",
+      "landsat-c2-usard-sr",
+      "landsat-c2-usard-st"
+    ],
+    "source": "https://www.usgs.gov/media/images/illustration-landsat-7-orbit",
+    "assetUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/thumbnails/image/landsat7_orbit2.jpg?itok=mngoetb1",
+    "caption": "Illustration of Landsat 7 in orbit",
+    "subject": "Landsat 7 in orbit",
+    "type": "Illustration",
+    "holder": "U.S. Geological Survey, EROS",
+    "licence": "Public domain, per USGS Sources/Usage",
+    "termsUrl": "https://www.usgs.gov/media/images/illustration-landsat-7-orbit",
+    "credit": "Illustration · USGS EROS",
+    "verifiedOn": "2026-12-20",
+    "alt": "Landsat 7 with its solar array extended over Earth.",
+    "file": "us-landsat7.webp",
+    "status": "verified",
+    "notes": "ETM+. Collection 2 and U.S. ARD mission coverage: https://www.usgs.gov/faqs/how-do-landsat-collection-2-level-2-products-compare-products-collection-1 and https://www.usgs.gov/landsat-missions/landsat-us-analysis-ready-data. The shared MIM alternative is a modified NASA model showing the deployed array, https://science.nasa.gov/image-detail/amf-f330ecc5-31f3-4f4b-8be1-5b7fcfb14f90/."
+  },
+  {
+    "key": "Landsat 8",
+    "aliases": [
+      "Landsat-8"
+    ],
+    "mimId": 547,
+    "productIds": [
+      "landsat-c2-sr",
+      "landsat-c2-st",
+      "landsat-c2-usard-sr",
+      "landsat-c2-usard-st",
+      "aircas-l8-sr",
+      "aircas-l8-st"
+    ],
+    "source": "https://www.usgs.gov/media/images/landsat-8-image-7",
+    "assetUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/thumbnails/image/Landsat%208.jpg?itok=vlg16D2Y",
+    "caption": "Artist rendering Landsat 8",
+    "subject": "Landsat 8",
+    "type": "Illustration",
+    "holder": "U.S. Geological Survey, Office of Communications",
+    "licence": "Public domain, per USGS Sources/Usage",
+    "termsUrl": "https://www.usgs.gov/media/images/landsat-8-image-7",
+    "credit": "Illustration · USGS",
+    "verifiedOn": "2026-12-20",
+    "alt": "Landsat 8 above Earth with a long blue solar panel.",
+    "file": "us-landsat8.webp",
+    "status": "verified",
+    "notes": "OLI and TIRS. Collection 2 and U.S. ARD mission coverage: https://www.usgs.gov/faqs/how-do-landsat-collection-2-level-2-products-compare-products-collection-1 and https://www.usgs.gov/landsat-missions/landsat-us-analysis-ready-data. AIRCAS also uses Landsat-8, as documented in its two self-assessments linked from the catalogue. The shared MIM picture is a separate LDCM spacecraft model by NASA Goddard’s Conceptual Image Lab, https://commons.wikimedia.org/wiki/File:LDCM_Landsat_8_spacecraft_model.png."
+  },
+  {
+    "key": "Landsat 9",
+    "aliases": [
+      "Landsat-9"
+    ],
+    "mimId": 772,
+    "productIds": [
+      "landsat-c2-sr",
+      "landsat-c2-st",
+      "landsat-c2-usard-sr",
+      "landsat-c2-usard-st"
+    ],
+    "source": "https://www.usgs.gov/media/images/rendering-landsat-9",
+    "assetUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/styles/full_width/public/thumbnails/image/Rendering%20of%20L9.png?itok=C-wDDwpK",
+    "caption": "A Rendering of the Landsat 9 spacecraft.",
+    "subject": "Landsat 9",
+    "type": "Illustration",
+    "holder": "U.S. Geological Survey, EROS",
+    "licence": "Public domain, per USGS Sources/Usage",
+    "termsUrl": "https://www.usgs.gov/media/images/rendering-landsat-9",
+    "credit": "Illustration · USGS EROS",
+    "verifiedOn": "2026-12-20",
+    "alt": "Landsat 9 with a deployed solar array and Earth below.",
+    "file": "us-landsat9.webp",
+    "status": "verified",
+    "notes": "OLI-2 and TIRS-2. Collection 2 and U.S. ARD mission coverage: https://www.usgs.gov/faqs/how-do-landsat-collection-2-level-2-products-compare-products-collection-1 and https://www.usgs.gov/landsat-missions/landsat-us-analysis-ready-data. The shared MIM alternative credits NASA and Ross Walter for Landsat 9 Still 5, https://commons.wikimedia.org/wiki/File:Landsat_9_Still_%E2%80%93_5.png. The new view uses the separately credited USGS EROS rendering."
+  },
+  {
+    "key": "ISS",
+    "aliases": [
+      "DESIS-on-ISS",
+      "International Space Station"
+    ],
+    "mimId": 776,
+    "productIds": [
+      "desis-l2a"
+    ],
+    "source": "https://www.nasa.gov/image-article/station-pictured-from-spacex-crew-dragon-16/",
+    "assetUrl": "https://www.nasa.gov/wp-content/uploads/2023/03/jsc2021e064214_alt.jpg",
+    "caption": "The station pictured from the SpaceX Crew Dragon",
+    "subject": "International Space Station, host of DESIS",
+    "type": "Photographic mosaic",
+    "holder": "NASA",
+    "licence": "NASA informational use with credit and without implied endorsement",
+    "termsUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "credit": "Host platform · NASA",
+    "verifiedOn": "2026-12-20",
+    "alt": "International Space Station viewed from Crew Dragon Endeavour.",
+    "file": "us-iss.webp",
+    "status": "verified",
+    "notes": "NASA image jsc2021e064214_alt. DESIS is mounted on the MUSES platform on the ISS. This view shows the host station as a whole. See https://www.dlr.de/en/eoc/research-transfer/projects-missions/desis/mission/platform."
+  },
+  {
+    "key": "RADARSAT-1",
+    "aliases": [
+      "Radarsat 1"
+    ],
+    "mimId": 243,
+    "productIds": [
+      "radarsat1-nrb"
+    ],
+    "source": "https://www.asc-csa.gc.ca/eng/multimedia/search/image/131",
+    "assetUrl": "https://www.asc-csa.gc.ca/images/recherche/tiles/6_hr.jpg",
+    "caption": "RADARSAT-1 Canada's first Earth observation satellite",
+    "subject": "RADARSAT-1",
+    "type": "Illustration",
+    "holder": "Canadian Space Agency",
+    "licence": "Informational non-commercial reproduction with credit, accurate context and no implied endorsement, misleading or partisan use. Commercial redistribution requires prior written permission.",
+    "termsUrl": "https://www.asc-csa.gc.ca/eng/terms.asp",
+    "credit": "Illustration · © Canadian Space Agency",
+    "verifiedOn": "2026-12-20",
+    "alt": "RADARSAT-1 above Earth with its radar antenna and two solar wings.",
+    "file": "us-radarsat1.webp",
+    "status": "verified",
+    "notes": "C-band SAR. See https://www.asc-csa.gc.ca/eng/satellites/radarsat/technical-features/radarsat-comparison.asp. The 1995 mission, separate from RADARSAT-2 and RCM."
+  },
+  {
+    "key": "RCM-1",
+    "aliases": [
+      "RCM 1"
+    ],
+    "mimId": 584,
+    "productIds": [
+      "nrcan-rcm-nrb",
+      "nrcan-rcm-pol"
+    ],
+    "source": "https://www.asc-csa.gc.ca/eng/multimedia/search/image/9303",
+    "assetUrl": "https://www.asc-csa.gc.ca/images/recherche/tiles/81abb8a9-974b-489a-9d7a-b8f18246fee1.jpg",
+    "caption": "Image of the RADARSAT Constellation",
+    "subject": "RADARSAT Constellation Mission, all three satellites",
+    "type": "Constellation illustration",
+    "holder": "Canadian Space Agency",
+    "licence": "Informational non-commercial reproduction with credit, accurate context and no implied endorsement, misleading or partisan use. Commercial redistribution requires prior written permission.",
+    "termsUrl": "https://www.asc-csa.gc.ca/eng/terms.asp",
+    "credit": "Constellation illustration · © Canadian Space Agency",
+    "verifiedOn": "2026-12-20",
+    "alt": "The three RADARSAT Constellation satellites spaced along a common orbit.",
+    "file": "us-rcm.webp",
+    "status": "verified",
+    "notes": "C-band SAR. See https://www.asc-csa.gc.ca/eng/satellites/radarsat/technical-features/radarsat-comparison.asp. The CSA gallery explicitly shows all three spacecraft. The three MIM mission IDs are linked to both NRCan products in data/mim/links.json."
+  },
+  {
+    "key": "RCM-2",
+    "aliases": [
+      "RCM 2"
+    ],
+    "mimId": 585,
+    "productIds": [
+      "nrcan-rcm-nrb",
+      "nrcan-rcm-pol"
+    ],
+    "source": "https://www.asc-csa.gc.ca/eng/multimedia/search/image/9303",
+    "assetUrl": "https://www.asc-csa.gc.ca/images/recherche/tiles/81abb8a9-974b-489a-9d7a-b8f18246fee1.jpg",
+    "caption": "Image of the RADARSAT Constellation",
+    "subject": "RADARSAT Constellation Mission, all three satellites",
+    "type": "Constellation illustration",
+    "holder": "Canadian Space Agency",
+    "licence": "Informational non-commercial reproduction with credit, accurate context and no implied endorsement, misleading or partisan use. Commercial redistribution requires prior written permission.",
+    "termsUrl": "https://www.asc-csa.gc.ca/eng/terms.asp",
+    "credit": "Constellation illustration · © Canadian Space Agency",
+    "verifiedOn": "2026-12-20",
+    "alt": "The three RADARSAT Constellation satellites spaced along a common orbit.",
+    "file": "us-rcm.webp",
+    "status": "verified",
+    "notes": "C-band SAR. See https://www.asc-csa.gc.ca/eng/satellites/radarsat/technical-features/radarsat-comparison.asp. The CSA gallery explicitly shows all three spacecraft. The three MIM mission IDs are linked to both NRCan products in data/mim/links.json."
+  },
+  {
+    "key": "RCM-3",
+    "aliases": [
+      "RCM 3"
+    ],
+    "mimId": 586,
+    "productIds": [
+      "nrcan-rcm-nrb",
+      "nrcan-rcm-pol"
+    ],
+    "source": "https://www.asc-csa.gc.ca/eng/multimedia/search/image/9303",
+    "assetUrl": "https://www.asc-csa.gc.ca/images/recherche/tiles/81abb8a9-974b-489a-9d7a-b8f18246fee1.jpg",
+    "caption": "Image of the RADARSAT Constellation",
+    "subject": "RADARSAT Constellation Mission, all three satellites",
+    "type": "Constellation illustration",
+    "holder": "Canadian Space Agency",
+    "licence": "Informational non-commercial reproduction with credit, accurate context and no implied endorsement, misleading or partisan use. Commercial redistribution requires prior written permission.",
+    "termsUrl": "https://www.asc-csa.gc.ca/eng/terms.asp",
+    "credit": "Constellation illustration · © Canadian Space Agency",
+    "verifiedOn": "2026-12-20",
+    "alt": "The three RADARSAT Constellation satellites spaced along a common orbit.",
+    "file": "us-rcm.webp",
+    "status": "verified",
+    "notes": "C-band SAR. See https://www.asc-csa.gc.ca/eng/satellites/radarsat/technical-features/radarsat-comparison.asp. The CSA gallery explicitly shows all three spacecraft. The three MIM mission IDs are linked to both NRCan products in data/mim/links.json."
+  }
+]
