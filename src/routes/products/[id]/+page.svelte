@@ -154,7 +154,7 @@
 	{:else}
 		{#if useNewLayout}
 			{#key product.id}
-				<ProductDetail {product} {prov} {presented} {outside} {mim} {mimSummary} {recordId}
+				<ProductDetail {product} {prov} {presented} {outside} {mim} {mimSummary} {recordId} visuals={data.missionVisuals}
 					{access} {links} {mimLinks} {shortlisted} {compared} {cqas} {checkedDates}
 					evidenceFields={EVIDENCE_FIELDS} reports={data.cqasV3Reports} series={data.cqasSeries} alerts={data.cqasAlerts} />
 			{/key}

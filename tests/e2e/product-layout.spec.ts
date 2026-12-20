@@ -108,6 +108,37 @@ test('direct report fragment, selection, keyboard, hover, dismissal and scroll t
 	await expect(page.locator('#cqas-heading')).toBeInViewport();
 });
 
+test('mission timeline selects the matching outline and observation, with optional measurements', async ({page}) => {
+	await open(page, landsat);
+	await checkbox(page).check();
+	const profile = page.locator('#mission-profile');
+	await expect(page.locator('.mission-row .bar')).toHaveCount(5);
+	await expect(page.locator('.mission-row .bar.live')).toHaveCount(2);
+	await expect(profile).toContainText('Landsat 9');
+	const eight = page.locator('.mission-row').filter({hasText:'Landsat 8'});
+	await eight.press('Enter');
+	await expect(eight).toHaveAttribute('aria-pressed','true');
+	await expect(profile.locator('img.silhouette')).toHaveAttribute('alt','Landsat 8 silhouette');
+	await expect(profile).toContainText('North Stradbroke Island');
+	await profile.locator('.enlarge').click();
+	await expect(page.getByRole('dialog')).toContainText('OLI');
+	await page.keyboard.press('Escape');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
+	const disclosure = page.locator('.measurements').first();
+	await expect(page.locator('.measurements[open]')).toHaveCount(0);
+	await disclosure.locator('summary').click();
+	await expect(disclosure.locator('li').first()).toBeVisible();
+	await disclosure.locator('summary').click();
+	await expect(disclosure.locator('li').first()).toBeHidden();
+	await page.setViewportSize({width:390,height:850});
+	await open(page, '/products/landsat-c2-st');
+	await expect(profile).toContainText('Thermal infrared');
+	await open(page, '/products/ga-sentinel1-nrb');
+	await page.locator('.mission-row').filter({hasText:'Sentinel-1A'}).click();
+	await expect(profile).toContainText('Stripmap radar');
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 for (const theme of ['light','dark'] as const) {
 	test('responsive product layout and accessibility · ' + theme, async ({ page }) => {
 		await useTheme(page, theme);

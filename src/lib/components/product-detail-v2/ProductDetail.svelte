@@ -32,7 +32,7 @@
 	import { app } from '$lib/state/app.svelte';
 
 	import type { Product, ProvenanceRow } from '$lib/domain/types';
-	import type { MimDetails, MimSummary } from '$lib/domain/mim';
+	import type { MimDetails, MimSummary, MissionVisual } from '$lib/domain/mim';
 	import type { PresentedResult } from '$lib/domain/presentation';
 	import type { Exclusion } from '$lib/domain/filters';
 	import type { CqasReport } from '$lib/domain/cqas';
@@ -40,7 +40,8 @@
 	import type { ReportV3 } from '$lib/domain/cqas-v3';
 	import { CEOS_ARD_URL } from '$lib/domain/guidance';
 	import { conversion, headline } from './detail';
-	import { imageUrl, sceneFor } from './images';
+	import { sceneFor } from './images';
+	import Observation from './Observation.svelte';
 	import Sections from './Sections.svelte';
 	import Missions from './Missions.svelte';
 	import QualityReport from './QualityReport.svelte';
@@ -53,6 +54,7 @@
 		presented: PresentedResult | null;
 		outside: Exclusion[] | null;
 		mim: MimDetails | null;
+		visuals?: Record<string, MissionVisual>;
 		mimSummary: MimSummary | null;
 		recordId?: number | string;
 		access: ReturnType<typeof accessAction> | null;
@@ -68,7 +70,7 @@
 		evidenceFields: [string, string][];
 	}
 
-	let { product, prov, presented, outside, mim, mimSummary, recordId, access, links, mimLinks,
+	let { product, prov, presented, outside, mim, mimSummary, recordId, visuals = {}, access, links, mimLinks,
 		shortlisted, compared, cqas, reports, series, alerts, checkedDates, evidenceFields }: Props = $props();
 	const store = app();
 	let status = $derived(assessmentLabel(product));
@@ -133,12 +135,7 @@
 			</div>
 			{#if access?.fallback}<p class="hint">{access.explanation}</p>{/if}
 		</div>
-		{#if scene}
-			<figure>
-				<img src={imageUrl(scene.file)} alt={scene.alt} width="922" height="888" />
-				<figcaption><strong>{scene.caption}</strong>{scene.type} · <ExternalLink href={scene.source}>{scene.credit}</ExternalLink></figcaption>
-			</figure>
-		{/if}
+		{#if scene}<Observation {scene} />{/if}
 	</header>
 	{#if outside}<p class="notice warn">Outside current results · {outside.map(reason => reason.reason).join(' ')}</p>{/if}
 	<div class="spread">
@@ -210,11 +207,13 @@
 
 {#snippet missions()}
 	<h2 id="mission">Missions &amp; sensors</h2>
-	<section class="panel stack" aria-labelledby="mission">
-		<FactList facts={[listFact(product, 'Missions', 'missions'), listFact(product, 'Instruments', 'instruments'), instrumentClass(product, mimSummary), withMimFill(instrumentResolutionFact(product), mimInstrumentResolutionFill(mimSummary))]} />
-		<p class="hint">Sensor resolution can differ from the delivered grid. Mission links alone do not establish which spacecraft supplied a scene.</p>
-		{#if mim}<Missions details={mim} {product} />{/if}
-	</section>
+	{#if mim}
+		<Missions details={mim} {product} {visuals} />
+	{:else}
+		<section class="panel stack" aria-labelledby="mission">
+			<FactList facts={[listFact(product, 'Missions', 'missions'), listFact(product, 'Instruments', 'instruments'), instrumentClass(product, mimSummary), withMimFill(instrumentResolutionFact(product), mimInstrumentResolutionFill(mimSummary))]} />
+		</section>
+	{/if}
 {/snippet}
 
 {#snippet processing()}
@@ -372,11 +371,6 @@
 	h1 { font-size:clamp(2rem,2.7vw,2.65rem); line-height:1.08; letter-spacing:-.044em; text-wrap:balance; margin:18px 0 22px; }
 	.actions { gap:9px; }
 	.actions :global(.button) { font-size:.94rem; padding-inline:13px; }
-	figure { margin:0; position:relative; min-height:245px; display:flex; align-items:end; isolation:isolate; }
-	figure img { position:absolute; inset:0; height:100%; width:100%; object-fit:cover; z-index:-1; }
-	figcaption { background:linear-gradient(transparent,rgba(4,18,32,.88) 38%); padding:55px 17px 16px; color:white; font-size:.8rem; width:100%; }
-	figcaption strong { display:block; font-size:.93rem; margin-bottom:3px; }
-	figcaption :global(a) { color:white; }
 	.mobile { display:none; }
 	.characteristics, .assessment { padding:0; }
 	.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr); padding-block:18px; }
@@ -416,7 +410,6 @@
 		.stamp { margin-top:0; }
 		.evidence-table { display:block; overflow-x:auto; }
 		.evidence-table :is(th,td) { min-width:8rem; }
-		figure { min-height:215px; }
 	}
 	@container record (max-width:448px) {
 		.summary > div { grid-template-columns:1fr; gap:5px; }

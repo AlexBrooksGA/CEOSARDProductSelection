@@ -6,7 +6,10 @@ import { parseReportV3 } from '../../src/lib/domain/cqas-v3';
 import { parseSeries } from '../../src/lib/domain/cqas-sidecars';
 import { mimDetailsFor, parseMimSnapshot } from '../../src/lib/domain/mim';
 import { conversion, readingProgress } from '../../src/lib/components/product-detail-v2/detail';
-import { imageUrl, missionRows, register } from '../../src/lib/components/product-detail-v2/images';
+import { existsSync } from 'node:fs';
+import { imageUrl, missionRows, register, sceneFor } from '../../src/lib/components/product-detail-v2/images';
+import { lifetimes } from '../../src/lib/components/product-detail-v2/timeline';
+import observations from '../../assets/product-detail-v2/observations.json';
 import ProductDetail from '../../src/lib/components/product-detail-v2/ProductDetail.svelte';
 import products from '../../data/ceos_ard_products.json';
 import snapshot from '../../data/mim/snapshot.json';
@@ -52,10 +55,38 @@ describe('alternate product page', () => {
 		for (const item of register) {
 			if (item.status === 'unresolved') expect(item.file).toBeNull();
 			else {
-				expect(imageUrl(item.file!)).toBeTruthy();
+				expect(existsSync('assets/product-detail-v2/' + item.file)).toBe(true);
+				expect(imageUrl(item.file!)).toBeUndefined();
 				expect(item.credit && item.source && item.termsUrl).toBeTruthy();
 			}
 		}
+	});
+	it('matches credited observations by both product and mission', () => {
+		for (const s of observations) {
+			expect(imageUrl(s.file), s.file).toBeTruthy();
+			expect(s.credit && s.source && s.licence && s.alt && s.acquired).toBeTruthy();
+			expect(s.status).toBe('verified');
+			for (const id of s.productIds) expect(products.some(p => p.id === id)).toBe(true);
+		}
+		expect(products.filter(p => sceneFor(p.id))).toHaveLength(22);
+		expect(sceneFor(product.id, 'Landsat 8')?.sensor).toBe('OLI');
+		expect(sceneFor('landsat-c2-st', 'Landsat 8')?.sensor).toBe('TIRS');
+		expect(sceneFor('ga-sentinel1-nrb', 'Sentinel-1C')?.sensor).toBe('C-SAR');
+		expect(sceneFor('nrcan-rcm-nrb', 'RCM-1')).toBeUndefined();
+		expect(sceneFor('theos1-sr')).toBeUndefined();
+	});
+	it('plots completed and operating missions only to known dates', () => {
+		const operating = { launch_date:'2013-02-11', status:'Operational', eol_date:'2030-01-01' };
+		const timeline = lifetimes([
+			{ launch_date:'1982-07-16', status:'Mission complete', eol_date:'1993-08-01' },
+			operating, { ...operating, launch_date:null }
+		], '2026-10-23')!;
+		expect(timeline.year).toBe(1982);
+		expect(timeline.end).toBe('2026-10-23');
+		expect(timeline.bars[0]?.complete).toBe(true);
+		expect(timeline.bars[1]!.left + timeline.bars[1]!.width).toBeCloseTo(100);
+		expect(timeline.bars[2]).toBeNull();
+		expect(lifetimes([operating], null)).toBeNull();
 	});
 	it('preserves measured quality without a report and gives monitoring alone one target', () => {
 		const empty = render(ProductDetail, { props }).body;

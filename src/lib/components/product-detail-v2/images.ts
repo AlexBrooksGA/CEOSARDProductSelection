@@ -3,12 +3,16 @@ import type { Product } from '$lib/domain/types';
 import america from '../../../../assets/product-detail-v2/us-register.json';
 import europe from '../../../../assets/product-detail-v2/eu-register.json';
 import other from '../../../../assets/product-detail-v2/other-register.json';
-import scenes from '../../../../assets/product-detail-v2/us-scene.json';
+import observations from '../../../../assets/product-detail-v2/observations.json';
 
-const files = import.meta.glob<string>('../../../../assets/product-detail-v2/*.{png,svg,jpg,webp}', { eager: true, import: 'default', query: '?url' });
+const files = import.meta.glob<string>('../../../../assets/product-detail-v2/obs-*.{png,jpg,webp}', { eager: true, import: 'default', query: '?url' });
 export const imageUrl = (file: string) => files['../../../../assets/product-detail-v2/' + file];
 export const register = [...america, ...europe, ...other];
-export const sceneFor = (id: string) => scenes.find(scene => scene.productIds.includes(id) && scene.status === 'verified');
+export type Observation = (typeof observations)[number];
+export function sceneFor(id: string, mission?: string) {
+	return observations.find(scene => scene.status === 'verified' && scene.productIds.includes(id)
+		&& (!mission || scene.mission === mission) && imageUrl(scene.file));
+}
 
 // Restrict mission associations to the curated combinations in the audit.
 // An instrument linked to the product in MIM alone does not identify its platform.
