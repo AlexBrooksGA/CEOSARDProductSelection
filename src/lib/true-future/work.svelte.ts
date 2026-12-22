@@ -34,13 +34,10 @@ const ids = Object.keys(prompts) as Prompt[];
 /** Whose work the poster shows: the finished example, the forest story or the student's own question. */
 export type PosterOf = 'circles' | 'forest' | 'own';
 
-/** A place marked on the Palaw pictures, in image pixels. */
-export type Spot = { x: number; y: number };
 /** Taps, votes and settings. Stored beside the typed answers, under its own name. */
 const choices = () => ({
 	picks: {} as Record<string, string>,
 	sure: 68,
-	spots: [] as Spot[],
 	poster: 'print' as 'print' | 'phone',
 	posterOf: undefined as PosterOf | undefined,
 	language: 'en' as 'en' | 'es' | 'no'
@@ -59,7 +56,7 @@ export class Workbook {
 	/** The student's own poster picture. It stays in memory and is never stored or sent. */
 	picture = $state.raw<{ image: ImageBitmap; url: string }>();
 	temporary = $state(false);
-	started = $derived(Object.values(this.answers).some(Boolean) || this.choices.spots.length > 0 || Object.keys(this.choices.picks).length > 0);
+	started = $derived(Object.values(this.answers).some(Boolean) || Object.keys(this.choices.picks).length > 0);
 
 	restore() {
 		if (this.temporary) return;
@@ -73,7 +70,6 @@ export class Workbook {
 			const next = choices();
 			for (const [name, value] of Object.entries(saved?.picks ?? {})) if (typeof value === 'string') next.picks[name] = value;
 			if (Number.isFinite(saved?.sure)) next.sure = Math.min(100, Math.max(0, saved.sure));
-			if (Array.isArray(saved?.spots)) next.spots = saved.spots.filter((s: Spot) => Number.isFinite(s?.x) && Number.isFinite(s?.y)).slice(0, 5);
 			if (saved?.poster === 'phone') next.poster = 'phone';
 			if (['circles', 'forest', 'own'].includes(saved?.posterOf)) next.posterOf = saved.posterOf;
 			if (saved?.language === 'es' || saved?.language === 'no') next.language = saved.language;

@@ -36,7 +36,7 @@ export const sources = [
 			['Mangroves in Myanmar', 'https://science.nasa.gov/earth/earth-observatory/a-global-rebound-for-mangroves/'],
 			['Landsat surface reflectance', 'https://www.usgs.gov/landsat-missions/landsat-surface-reflectance']
 		],
-		credit: 'Landsat 5, 14 February 2010, and Landsat 9, 2 February 2026. Collection 2 Level-2, courtesy of USGS. Both use the same colour settings, with pink and orange soil toned down to sand. Greenness is mean NDVI × 100. Patch A is an 840 m square, and your own spots average about 900 m.'
+		credit: 'Landsat 5, 14 February 2010, and Landsat 9, 2 February 2026. Collection 2 Level-2, courtesy of USGS. Both use the same colour settings, with pink and orange soil toned down to sand. Greenness is mean NDVI × 100. Patch A is an 840 m square, and a circle you move averages about 900 m.'
 	},
 	{
 		title: 'Palaw, the haze test',

@@ -51,7 +51,7 @@
 		<div class="view split"><div class="map"><img src={art(before.src)} srcset={srcset(before)} sizes="130vw" alt={before.alt ?? ''} draggable="false" {width} {height} /></div></div>
 	{/if}
 	<div class="shade"></div>
-	{#if onpick}<button class="surface" type="button" aria-label="Mark a place on the picture" onclick={pick}></button>{/if}
+	{#if onpick}<button class="surface" type="button" aria-label="Move the circle" onclick={pick}></button>{/if}
 	{#if before}
 		<input class="slider" type="range" min="3" max="97" step="1" bind:value={cut} aria-label={label} />
 		<div class="line" aria-hidden="true">

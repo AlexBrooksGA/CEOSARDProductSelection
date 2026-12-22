@@ -232,20 +232,22 @@ test('spot: move the line by key and pointer, and measure any place', async ({ p
 	await page.mouse.move(400, knob.y + 20, { steps: 4 });
 	await page.mouse.up();
 	expect(Math.abs((await at()) - 400)).toBeLessThan(6);
-	await expect(page.locator('.found')).toContainText('Spot 1. Much greener than it was.');
+	await expect(page.locator('.found')).toContainText('Much greener than it was.');
 	await expect(page.locator('.swatches')).toHaveText(/2010\s*26\s*2026\s*79/);
-	// Tap beside ring 1, inside the same regrown block.
-	const ring = (await page.locator('.ring').first().boundingBox())!;
-	await page.mouse.click(ring.x + ring.width / 2 + 30, ring.y + ring.height / 2);
-	await expect(page.locator('.found')).toContainText('Spot 2. Much greener than it was.');
+	// A tap moves the one circle. This one lands inside the same regrown block.
+	const middle = async () => { const ring = (await page.locator('.ring').boundingBox())!; return { x: ring.x + ring.width / 2, y: ring.y + ring.height / 2 }; };
+	const first = await middle();
+	await page.mouse.click(first.x + 30, first.y);
+	expect(Math.abs((await middle()).x - first.x - 30)).toBeLessThan(2);
+	await expect(page.locator('.found')).toContainText('Much greener than it was.');
 	// The keyboard has no position, so it takes a suggested place.
-	await page.getByRole('button', { name: 'Mark a place on the picture' }).press('Enter');
-	await expect(page.locator('.found')).toContainText('Spot 3. Hardly changed.');
-	await page.getByRole('button', { name: 'Pick one for me' }).click();
+	const surface = page.getByRole('button', { name: 'Move the circle' });
+	await surface.press('Enter');
+	await expect(page.locator('.swatches')).toHaveText(/2010\s*26\s*2026\s*79/);
+	await surface.press('Enter');
+	await expect(page.locator('.found')).toContainText('Hardly changed.');
+	await surface.press('Enter');
 	await expect(page.locator('.found')).toContainText('That’s water.');
-	await page.reload();
-	await expect(page.locator('.ring')).toHaveCount(4);
-	await page.getByRole('button', { name: 'Clear my spots' }).click();
 	await expect(page.locator('.ring')).toHaveCount(1);
 });
 
