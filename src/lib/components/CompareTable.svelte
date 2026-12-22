@@ -2,7 +2,7 @@
 	import { onMount, tick } from 'svelte';
 	import { advice, role, methods } from '$lib/domain/pilot';
 	import { buildComparison, OPTIONAL_GROUP_IDS } from '$lib/domain/comparison';
-	import { guidanceStatus, outputNote, purposeSentence } from '$lib/domain/purpose';
+	import { outputNote } from '$lib/domain/purpose';
 	import type { Product } from '$lib/domain/types';
 	import { app } from '$lib/state/app.svelte';
 	import { compactFact } from '$lib/domain/facts';
@@ -20,17 +20,17 @@
 			store.provenanceMap,
 			store.purposeAnswers
 				? {
-						sentence: purposeSentence(store.purposeAnswers, store.guidance, { includePrivate: store.purposeContext?.kind === 'ok' && store.purposeContext.source === 'session' }),
-						statusLabel: guidanceStatus(store.guidance, store.purposeAnswers).label,
+						sentence: store.purposeText,
+						statusLabel: store.purposeStatus,
 						outputNote: outputNote(store.guidance, store.purposeAnswers),
 						guidance: store.guidance,
 						answers: store.purposeAnswers,
 						checks: store.purposeChecks,
 						outcome: (productId, checkId) => store.checkOutcome(productId, checkId),
-						detailHref: (product) => store.href(`/products/${encodeURIComponent(product.id)}`)
+						detailHref: (product) => store.productHref(product.id)
 					}
 				: null,
-			{ summaries: store.cqasSummaries, detailHref: (product) => store.href(`/products/${encodeURIComponent(product.id)}`) },
+			{ summaries: store.cqasSummaries, detailHref: (product) => store.productHref(product.id) },
 			store.mimSummaries
 		)
 	);
@@ -116,7 +116,7 @@
 					<th class="corner" scope="col">Characteristic</th>
 					{#each products as product (product.id)}
 						<th scope="col">
-							<a href={store.href(`/products/${encodeURIComponent(product.id)}`)}>{product.product_name}</a>
+							<a href={store.productHref(product.id)}>{product.product_name}</a>
 							<span class="small secondary col-provider">{product.provider ?? 'Provider not reported'}</span>
 							<button type="button" class="button small plain" onclick={() => store.toggleCompare(product.id)}>×<span class="visually-hidden">Remove column {product.product_name} (stays on shortlist)</span></button>
 						</th>

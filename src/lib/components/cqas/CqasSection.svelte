@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import './cqas.css';
 	import {
 		channelLabel,
@@ -23,6 +25,7 @@
 	} from '$lib/domain/cqas';
 	import type { Product } from '$lib/domain/types';
 	import { app } from '$lib/state/app.svelte';
+	import ReportInfo from '../product-detail-v2/ReportInfo.svelte';
 	import GeoChart from './GeoChart.svelte';
 	import GeoGauge from './GeoGauge.svelte';
 	import RadChart from './RadChart.svelte';
@@ -32,7 +35,13 @@
 	import StatusText from './StatusText.svelte';
 	import { STATUS_META } from './chart';
 
-	let { report, product }: { report: CqasReport; product: Product } = $props();
+	interface Props {
+		report: CqasReport;
+		product: Product;
+		/** The new product layout: report notes sit in a popover and the provider's next steps are left out. */
+		newLayout?: boolean;
+	}
+	let { report, product, newLayout = false }: Props = $props();
 	const store = app();
 
 	let mode = $derived(store.explorer.cqasDetail);
@@ -64,7 +73,9 @@
 
 	/** Switch level; when the control that was used disappears, move focus to the section. */
 	function setMode(next: 'simple' | 'advanced', moveFocus = false) {
+		const fragment = location.hash;
 		void store.patch((draft) => void (draft.cqasDetail = next), 'replace').then(() => {
+			if (newLayout && fragment === '#cqas' && !location.hash) replaceState(fragment, page.state);
 			if (!moveFocus) return;
 			const section = document.getElementById('cqas');
 			section?.scrollIntoView({ block: 'start' });
@@ -87,11 +98,19 @@
 	}
 </script>
 
-<section class="panel stack cqas" id="cqas" tabindex="-1" aria-labelledby="cqas-heading">
+<section class="panel stack cqas" class:classic={!newLayout} id="cqas" tabindex="-1" aria-labelledby="cqas-heading">
 	<div class="cq-head">
 		<div class="stack-tight">
 			<p class="label">Independent quality checks <span class="cq-proposed">Proposed</span></p>
-			<h2 id="cqas-heading">C-QAS quality checks</h2>
+			{#if newLayout}
+				<div class="row">
+					<h2 id="cqas-heading">C-QAS quality checks</h2>
+					{#if isExample}<span class="badge info">Simulated</span>{/if}
+					{#if isExample || versionDiffers}<ReportInfo {report} {isExample} {versionDiffers} {assessedVersion} />{/if}
+				</div>
+			{:else}
+				<h2 id="cqas-heading">C-QAS quality checks</h2>
+			{/if}
 		</div>
 		<div class="segmented" role="radiogroup" aria-label="Level of detail">
 			<label><input type="radio" name="cq-mode" value="simple" checked={mode === 'simple'} onchange={() => setMode('simple')} /><span>Simple</span></label>
@@ -99,19 +118,19 @@
 		</div>
 	</div>
 
-	{#if report.data_status !== 'reviewed'}
+	{#if report.data_status !== 'reviewed' && !(newLayout && isExample)}
 		<div class="notice warn cq-banner" role="note">
 			<strong>{dataStatusLabel(report.data_status)}</strong>
 			<span>{report.status_note}</span>
 		</div>
 	{/if}
-	{#if versionDiffers}
+	{#if versionDiffers && !newLayout}
 		<p class="notice cq-version"><strong>Different PFS version</strong><span>These checks use the {report.pfs.name} PFS v{report.pfs.version}. This product's CEOS-ARD assessment used {assessedVersion}, so the two may not line up requirement for requirement.</span></p>
 	{/if}
 
 	{#if mode === 'simple'}
 		<div class="stack" data-mode="simple">
-			<div class="cq-top">
+			<div class="cq-top" class:with-provider={!newLayout}>
 				<div class="panel-subtle stack-tight">
 					<p class="label">Standard PFS checks · Threshold</p>
 					<p class="cq-big">{threshold.Met} Met <small>/</small> {threshold['Not met']} Not met</p>
@@ -145,11 +164,13 @@
 						{/each}
 					</div>
 				</div>
-				<div class="notice cq-provider">
-					<strong>For the data provider</strong>
-					<span>{report.next_action}</span>
-					<span class="small secondary">Next steps for the provider. Missing evidence on its own does not mean the data are poor for your use.</span>
-				</div>
+				{#if !newLayout}
+					<div class="notice cq-provider">
+						<strong>For the data provider</strong>
+						<span>{report.next_action}</span>
+						<span class="small secondary">Next steps for the provider. Missing evidence on its own does not mean the data are poor for your use.</span>
+					</div>
+				{/if}
 			</div>
 
 			<div class="cq-grid2">
@@ -379,7 +400,7 @@
 					</table>
 				</div>
 			</details>
-			{#if report.next_actions.length}
+			{#if report.next_actions.length && !newLayout}
 				<div class="notice cq-provider"><strong>For the data provider</strong><ul class="cq-actions">{#each report.next_actions as action (action)}<li>{action}</li>{/each}</ul></div>
 			{/if}
 			<details class="cq-data cq-provenance">
@@ -400,6 +421,10 @@
 	.cqas {
 		scroll-margin-top: calc(var(--nav-height) + 12px);
 		border-color: var(--line-strong);
+		border-top: 3px solid var(--accent);
+	}
+	.cqas.classic {
+		border-top: 1px solid var(--line-strong);
 		box-shadow: 0 0 0 3px var(--accent-soft);
 	}
 	.cqas:target {
@@ -428,9 +453,12 @@
 	}
 	.cq-top {
 		display: grid;
-		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--space-2);
 		align-items: stretch;
+	}
+	.cq-top.with-provider {
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
 	}
 	.cq-scope {
 		color: var(--text);
@@ -569,7 +597,8 @@
 		font-size: 0.95rem;
 	}
 	@media (max-width: 767px) {
-		.cq-top {
+		.cq-top,
+		.cq-top.with-provider {
 			grid-template-columns: 1fr;
 		}
 		.cq-results li {

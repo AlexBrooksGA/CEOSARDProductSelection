@@ -48,7 +48,7 @@
 			<FamilyMark compact family={product.product_family} />
 			<AgencyMark {product} />
 		</div>
-		<h3 id={titleId} class="card-title"><a href={store.href(`/products/${encodeURIComponent(product.id)}`)}>{product.product_name}</a></h3>
+		<h3 id={titleId} class="card-title"><a href={store.productHref(product.id)}>{product.product_name}</a></h3>
 		<p class="small secondary">
 			{product.provider ?? 'Provider not reported'}{#if isMimRecord(product)} · <span class="badge info">MIM record</span>{/if}
 		</p>
@@ -72,7 +72,7 @@
 		{/if}
 	</div>
 	<div class="card-actions">
-		<a class="button small details" href={store.href(`/products/${encodeURIComponent(product.id)}`)}>Details<span class="visually-hidden"> for {product.product_name}</span></a>
+		<a class="button small details" href={store.productHref(product.id)}>Details<span class="visually-hidden"> for {product.product_name}</span></a>
 		<button type="button" class="button small" aria-label="{shortlisted ? 'Remove from shortlist' : 'Add to shortlist'} {product.product_name}" aria-pressed={shortlisted} onclick={() => store.toggleShortlist(product.id)}>
 			{shortlisted ? '✓ Shortlist' : '+ Shortlist'}<span class="visually-hidden"> {product.product_name}</span>
 		</button>

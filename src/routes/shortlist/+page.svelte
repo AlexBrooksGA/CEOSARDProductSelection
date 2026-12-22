@@ -5,7 +5,7 @@
 	import ExternalLink from '$lib/components/ExternalLink.svelte';
 	import PurposeChecks from '$lib/components/purpose/PurposeChecks.svelte';
 	import PurposeSummary from '$lib/components/purpose/PurposeSummary.svelte';
-	import { assumptions, contextLines, guidanceStatus, outputLabel, outputNote, purposeSentence, qualitativeNotes } from '$lib/domain/purpose';
+	import { assumptions, contextLines, outputLabel, outputNote, qualitativeNotes } from '$lib/domain/purpose';
 	import { activeCriteria, describeCriterion } from '$lib/domain/criteria';
 	import { accessAction } from '$lib/domain/facts';
 	import { familyLabel } from '$lib/domain/guidance';
@@ -76,14 +76,13 @@
 			mimSource: store.mimSource,
 			purpose: store.purposeAnswers
 				? {
-						sentence: purposeSentence(store.purposeAnswers, store.guidance, { includePrivate: store.purposeContext?.kind === 'ok' && store.purposeContext.source === 'session' }),
-						statusLabel: guidanceStatus(store.guidance, store.purposeAnswers).label,
+						sentence: store.purposeText,
+						statusLabel: store.purposeStatus,
 						guidance: store.guidance,
-						source: store.purposeContext?.kind === 'ok' ? store.purposeContext.source : 'link',
+						source: store.ownPurpose ? 'session' : 'link',
 						output: outputLabel(store.purposeAnswers, store.guidance),
-						userNotes: store.purposeContext?.kind === 'ok' && store.purposeContext.source === 'session' ? store.purposeAnswers.notes : '',
-						area: contextLines(store.purposeAnswers, store.guidance).area,
-						period: contextLines(store.purposeAnswers, store.guidance).period,
+						userNotes: store.ownPurpose ? store.purposeAnswers.notes : '',
+						...contextLines(store.purposeAnswers, store.guidance),
 						assumptions: assumptions(store.guidance, store.purposeAnswers),
 						notes: qualitativeNotes(store.purposeAnswers),
 						outputNote: outputNote(store.guidance, store.purposeAnswers),
@@ -185,7 +184,7 @@
 						<div class="entry-head">
 							<div class="stack-tight">
 								{#if product}
-									<h3><a href={store.href(`/products/${encodeURIComponent(product.id)}`)}>{product.product_name}</a></h3>
+									<h3><a href={store.productHref(product.id)}>{product.product_name}</a></h3>
 									<p class="small secondary">{product.provider ?? 'Provider not reported'} · {familyLabel(product.product_family)} · <span class="mono">{product.id}</span></p>
 									<div class="row"><AssessmentBadge {product} /></div>
 									{@const outside = store.outsideReasons(product)}
@@ -239,7 +238,7 @@
 							<p class="hint">Does not filter results. Kept in this session only.</p>
 							{#if product && store.purposeAnswers}
 								<h4 class="checks-heading">Checks for your purpose</h4>
-								<PurposeChecks {product} detailHref={store.href(`/products/${encodeURIComponent(product.id)}`)} compact />
+								<PurposeChecks {product} detailHref={store.productHref(product.id)} compact />
 							{/if}
 						</details>
 					</li>

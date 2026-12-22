@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { missionEnded, type MimDetails, type MimMission, type MissionVisual } from '$lib/domain/mim';
+	import { missionEnded, orbitText, quantityText, type MimDetails, type MimMission, type MissionVisual } from '$lib/domain/mim';
 	import type { Product } from '$lib/domain/types';
 	import { missionRows, sceneFor } from './images';
 	import { displayDate, lifetimes } from './timeline';
 	import Observation from './Observation.svelte';
 	import ExternalLink from '../ExternalLink.svelte';
 	import MimMark from '../MimMark.svelte';
+	import RadarParameters from '../RadarParameters.svelte';
 
 	let { details, product, visuals }: { details: MimDetails; product: Product; visuals: Record<string, MissionVisual> } = $props();
 	let rows = $derived(missionRows(product, details.missions));
@@ -25,11 +26,6 @@
 		if (id) selected = Number(id);
 	}
 	onMount(followFragment);
-	const orbit = (m: MimMission) =>
-		[m.orbit_type, m.orbit_altitude_km !== null ? `${m.orbit_altitude_km} km` : null, m.orbit_inclination_deg !== null ? `${m.orbit_inclination_deg}° inclination` : null, m.orbit_lst ? `${m.orbit_sense ? `${m.orbit_sense.toLowerCase()} ` : ''}local time ${m.orbit_lst}` : null]
-			.filter(Boolean)
-			.join(' · ') || null;
-	const num = (value: number | null, unit: string) => (value === null ? '—' : `${Number(value.toPrecision(6))} ${unit}`);
 </script>
 
 <svelte:window onhashchange={followFragment} />
@@ -82,7 +78,7 @@
 						{#if sensors.length}<p>{sensors.map(ins => ins.name_full).filter(Boolean).join(' · ')}</p>{/if}
 						{#if !product.missions.includes(active.name)}<p>Related MIM record · individual contribution unconfirmed</p>{/if}
 						<p>{displayDate(m.launch_date)} – {ended ? displayDate(m.eol_date) : m.status ?? 'End unknown'}</p>
-						<p class="small secondary">{[orbit(m), m.repeat_cycle_days === null ? null : m.repeat_cycle_days + '-day orbit repeat', m.lead_agency].filter(Boolean).join(' · ')}</p>
+						<p class="small secondary">{[orbitText(m), m.repeat_cycle_days === null ? null : m.repeat_cycle_days + '-day orbit repeat', m.lead_agency].filter(Boolean).join(' · ')}</p>
 						{#if !ended && m.eol_date}<p class="small secondary">Planned end of life · {displayDate(m.eol_date)}</p>{/if}
 						<div class="row small">
 							<ExternalLink href={m.mission_url}>Mission site</ExternalLink>
@@ -131,7 +127,7 @@
 				<div class="instrument-title">
 					<h4><ExternalLink href="https://ceos-capabilities.org/instrument/{instrument.instrument_id}">{instrument.name_short ?? 'Instrument'}</ExternalLink></h4>
 					<span>{instrument.name_full ?? instrument.instrument_types ?? 'Type unavailable'}</span>
-					<span class="small secondary">{instrument.spatial_resolution_description ?? num(instrument.spatial_resolution_best_m, 'm')}</span>
+					<span class="small secondary">{instrument.spatial_resolution_description ?? quantityText(instrument.spatial_resolution_best_m, 'm')}</span>
 				</div>
 				<div class="options">
 					<details>
@@ -140,42 +136,13 @@
 							<div class="fact"><dt>Type</dt><dd>{instrument.instrument_types ?? '—'}<MimMark decorative /></dd></div>
 							<div class="fact"><dt>Operator</dt><dd>{instrument.operator ?? '—'}<MimMark decorative /></dd></div>
 							<div class="fact"><dt>Status</dt><dd>{[instrument.status, instrument.maturity].filter(Boolean).join(' · ') || '—'}<MimMark decorative /></dd></div>
-							<div class="fact"><dt>Spatial resolution<span class="display-only">instrument</span></dt><dd>{instrument.spatial_resolution_description ?? num(instrument.spatial_resolution_best_m, 'm')}<MimMark decorative /></dd></div>
-							<div class="fact"><dt>Swath</dt><dd>{instrument.swath_width_description ?? num(instrument.swath_width_max_km, 'km')}<MimMark decorative /></dd></div>
+							<div class="fact"><dt>Spatial resolution<span class="display-only">instrument</span></dt><dd>{instrument.spatial_resolution_description ?? quantityText(instrument.spatial_resolution_best_m, 'm')}<MimMark decorative /></dd></div>
+							<div class="fact"><dt>Swath</dt><dd>{instrument.swath_width_description ?? quantityText(instrument.swath_width_max_km, 'km')}<MimMark decorative /></dd></div>
 							<div class="fact"><dt>Wavebands</dt><dd>{instrument.waveband_description ?? '—'}<MimMark decorative /></dd></div>
 							{#if instrument.accuracy_description}<div class="fact wide"><dt>Accuracy (declared)</dt><dd>{instrument.accuracy_description}<MimMark decorative /><span class="basis">Agency-declared instrument accuracy; not independent validation of the product.</span></dd></div>{/if}
 							{#if instrument.data_format_info}<div class="fact"><dt>Data formats</dt><dd>{instrument.data_format_info}<MimMark decorative /></dd></div>{/if}
 						</dl>
-						{#if instrument.sar}
-							{@const sar = instrument.sar}
-							<h4 class="sar-heading">Radar parameters<MimMark decorative /></h4>
-							<dl class="facts">
-								<div class="fact"><dt>Band</dt><dd>{sar.band ?? '—'}{#if sar.centre_frequency_ghz !== null}<span class="basis">{sar.centre_frequency_ghz} GHz centre frequency</span>{/if}</dd></div>
-								<div class="fact"><dt>Polarisations</dt><dd>{sar.polarisations.join(', ') || '—'}{#if sar.polarisation_modes.length}<span class="basis">{sar.polarisation_modes.join(', ')}</span>{/if}</dd></div>
-								<div class="fact"><dt>Look direction</dt><dd>{sar.look_direction ?? '—'}</dd></div>
-							</dl>
-							{#if sar.imaging_modes.length}
-								<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-								<div class="table-wrap" role="region" tabindex="0" aria-labelledby="modes-{instrument.instrument_id}">
-									<table class="mim-table">
-										<caption id="modes-{instrument.instrument_id}">Imaging modes ({sar.imaging_modes.length})<MimMark decorative /></caption>
-										<thead><tr><th scope="col">Mode</th><th scope="col">Resolution (az × rg)</th><th scope="col">Swath</th><th scope="col">Incidence</th><th scope="col">NESZ</th></tr></thead>
-										<tbody>
-											{#each sar.imaging_modes as mode, i (i)}
-												<tr>
-													<th scope="row">{mode.name ?? '—'}{#if mode.code}<span class="mono small secondary mode-code">{mode.code}</span>{/if}</th>
-													<td>{mode.azimuth_resolution_m !== null || mode.range_resolution_m !== null ? `${mode.azimuth_resolution_m ?? '?'} × ${mode.range_resolution_m ?? '?'} m` : '—'}</td>
-													<td>{num(mode.swath_km, 'km')}</td>
-													<td>{mode.incidence_min_deg !== null && mode.incidence_max_deg !== null ? `${mode.incidence_min_deg}–${mode.incidence_max_deg}°` : '—'}</td>
-													<td>{num(mode.nesz_db, 'dB')}</td>
-												</tr>
-											{/each}
-										</tbody>
-									</table>
-								</div>
-							{/if}
-							{#if sar.source}<p class="hint">{sar.source}</p>{/if}
-						{/if}
+						{#if instrument.sar}<RadarParameters sar={instrument.sar} instrumentId={instrument.instrument_id} />{/if}
 					</details>
 					{#if instrument.measurements.length || instrument.measurement_description}
 						<details class="measurements">
@@ -275,43 +242,10 @@
 		.profile.profile:has(.silhouette) { grid-template-columns:55px minmax(0,1fr); }
 		.silhouette { align-self:start; height:64px; }
 	}
-	.table-wrap:focus-visible {
-		outline: var(--focus-width) solid var(--accent);
-		outline-offset: var(--focus-offset);
-	}
-
 	.compact-facts {
 		grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
 	}
 	.fact.wide {
 		grid-column: 1 / -1;
-	}
-	.mode-code {
-		margin-left: 0.5em;
-	}
-	.sar-heading {
-		margin-top: var(--space-1);
-		font-size: 0.95rem;
-	}
-	.table-wrap {
-		overflow-x: auto;
-	}
-	.mim-table {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: 0.85rem;
-		margin-top: var(--space-0);
-	}
-	.mim-table caption {
-		text-align: left;
-		font-weight: 600;
-		padding-bottom: 4px;
-	}
-	.mim-table th,
-	.mim-table td {
-		padding: 6px 8px;
-		border-bottom: 1px solid var(--line);
-		text-align: left;
-		vertical-align: top;
 	}
 </style>

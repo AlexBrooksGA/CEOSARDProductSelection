@@ -26,6 +26,7 @@ import {
 	buildCustomProfile,
 	customInputFromState,
 	newCustomProfileId,
+	normaliseProfileName,
 	previewProfile,
 	profileModified,
 	profileNameError,
@@ -40,6 +41,7 @@ import {
 	parsePurposeKey,
 	proposePurpose,
 	purposeKey,
+	purposeSentence,
 	resolveChecks,
 	sameSettings,
 	sanitiseAnswers,
@@ -47,6 +49,7 @@ import {
 	EXPERIENCE_DISCLOSURE,
 	type CheckOutcome,
 	type ExperienceLevel,
+	type JourneySettings,
 	type PurposeAnswers
 } from '$lib/domain/purpose';
 import type { ProductNote } from '$lib/domain/summary';
@@ -91,6 +94,12 @@ function localPath(path: string) {
 }
 function currentParams() {
 	return addressParams(localPath(page.url.pathname), page.url.searchParams);
+}
+
+/** The study task that matches a "How will you use the data?" answer from the original questions. */
+function studyTask(use: string | null): string | undefined {
+	if (use === 'change') return 'monitor';
+	return use === 'look' ? undefined : (use ?? undefined);
 }
 
 export type History = 'push' | 'replace';
@@ -177,6 +186,10 @@ export class AppStore {
 	query = $derived(queryString(this.explorer));
 	href(path: string): string {
 		return this.navigation(path, this.query);
+	}
+	/** Link to a product page that keeps the current public state. */
+	productHref(id: string): string {
+		return this.href(`/products/${encodeURIComponent(id)}`);
 	}
 
 	// Always stay under the host mount. Passthrough values belong to navigation only.
@@ -273,13 +286,12 @@ export class AppStore {
 				const subject = a.need === 'water-colour' ? 'aquatic' : a.theme === 'forests' && a.need === 'vegetation' ? 'forest' : undefined;
 				const prior = this.pilotDraft;
 				const same = prior.subject && purposeKey(proposeStudy('env', prior, this.explorer, GUIDANCE, a).answers) === purposeKey(a);
-				this.saveStudy(same ? prior : { subject, task: a.use === 'change' ? 'monitor' : a.use === 'look' ? undefined : (a.use ?? undefined) });
+				this.saveStudy(same ? prior : { subject, task: studyTask(a.use) });
 			}
 		}
 		if (this.way === 'v2' && this.journeyOpen && way !== 'v2' && !restart) {
 			const a = this.draft;
-			const task = a.use === 'change' ? 'monitor' : a.use === 'look' ? undefined : a.use;
-			this.saveStudy({ ...this.pilotDraft, task: this.pilotDraft.task ?? task ?? undefined });
+			this.saveStudy({ ...this.pilotDraft, task: this.pilotDraft.task ?? studyTask(a.use) });
 			if (a.resolution) this.setDraftLimit('spatial_resolution_m', a.resolution);
 			if (a.revisit) this.setDraftLimit('revisit_days', a.revisit);
 		}
@@ -310,18 +322,9 @@ export class AppStore {
 		const { answers, next } = this.studyPlan(method, s);
 		const previous = { ...this.explorer };
 		delete previous.guide;
-		this.undo = { query: queryString(previous), label: 'Applied study', path: '/', purposeBefore: $state.snapshot(this.session.purpose.applied) };
+		this.undo = { query: queryString(previous), label: 'Applied study', path: '/', purposeBefore: this.appliedPurposeSnapshot() };
 		this.updateSession((data) => {
-			data.purpose.applied = next.purpose
-				? {
-						answers,
-						key: next.purpose,
-						guidanceVersion: GUIDANCE.version,
-						mappingVersion: GUIDANCE.mapping_version,
-						appliedAt: new Date().toISOString(),
-						settings: currentJourneySettings(next)
-					}
-				: null;
+			data.purpose.applied = next.purpose ? this.appliedPurpose(answers, next.purpose, currentJourneySettings(next)) : null;
 			data.appliedCustomProfileId = null;
 			data.pilotDraft = encode(s);
 		});
@@ -458,7 +461,7 @@ export class AppStore {
 	}
 
 	saveCustomProfile(input: CustomProfileInput): { ok: true; profile: Profile } | { ok: false; error: string } {
-		const error = profileNameError(input.name.replace(/\s+/g, ' ').trim(), this.allProfiles, input.id);
+		const error = profileNameError(normaliseProfileName(input.name), this.allProfiles, input.id);
 		if (error) return { ok: false, error };
 		const profile = buildCustomProfile(input);
 		this.updateSession((s) => {
@@ -523,8 +526,7 @@ export class AppStore {
 
 	setNote(id: string, patch: Partial<Pick<ProductNote, 'rationale' | 'openChecks'>>): void {
 		this.updateSession((s) => {
-			const current = s.notes[id] ?? { rationale: '', openChecks: '', criteriaFingerprint: this.fingerprint, updatedAt: '' };
-			s.notes[id] = { ...current, ...patch, criteriaFingerprint: this.fingerprint, updatedAt: new Date().toISOString() };
+			s.notes[id] = { ...this.noteFor(id), ...patch, criteriaFingerprint: this.fingerprint, updatedAt: new Date().toISOString() };
 		});
 	}
 
@@ -646,6 +648,11 @@ export class AppStore {
 		return { kind: 'ok' as const, key, answers, source: own ? ('session' as const) : ('link' as const), applied: own };
 	});
 	purposeAnswers = $derived(this.purposeContext?.kind === 'ok' ? this.purposeContext.answers : null);
+	/** The purpose was described in this session (not read from a link), so its private wording may be shown. */
+	ownPurpose = $derived(this.purposeContext?.kind === 'ok' && this.purposeContext.source === 'session');
+	/** The attached purpose as one sentence, and the status of the guidance behind it; empty without a purpose. */
+	purposeText = $derived(this.purposeAnswers ? purposeSentence(this.purposeAnswers, GUIDANCE, { includePrivate: this.ownPurpose }) : '');
+	purposeStatus = $derived(this.purposeAnswers ? guidanceStatus(GUIDANCE, this.purposeAnswers).label : '');
 	/** Self-described experience (applied purpose first, then the draft); sets disclosure defaults only. */
 	experience = $derived<ExperienceLevel | null>(this.purposeAnswers?.experience ?? this.draft.experience ?? null);
 	purposeChecks = $derived(this.purposeAnswers ? resolveChecks(GUIDANCE, this.purposeAnswers) : []);
@@ -699,21 +706,23 @@ export class AppStore {
 		this.announce('Showing the catalogue. Your draft purpose is kept; use “Start with your purpose” to return.');
 	}
 
+	private appliedPurpose(answers: PurposeAnswers, key: string | null, settings: JourneySettings): AppliedPurpose {
+		return { answers, key, guidanceVersion: GUIDANCE.version, mappingVersion: GUIDANCE.mapping_version, appliedAt: new Date().toISOString(), settings };
+	}
+
+	/** A copy of the applied purpose for Undo. */
+	private appliedPurposeSnapshot(): AppliedPurpose | null {
+		return $state.snapshot(this.session.purpose.applied) as AppliedPurpose | null;
+	}
+
 	/** "Find candidate products": apply the reviewed settings exactly once (push history, Undo offered). */
 	async applyPurpose(): Promise<void> {
 		const before = queryString({ ...this.explorer, guide: undefined });
-		const purposeBefore = this.session.purpose.applied ? structuredClone($state.snapshot(this.session.purpose.applied)) : null;
+		const purposeBefore = this.appliedPurposeSnapshot();
 		const proposal = this.proposal;
 		const answers = structuredClone($state.snapshot(this.draft)) as PurposeAnswers;
 		this.updateSession((s) => {
-			s.purpose.applied = {
-				answers,
-				key: purposeKey(answers),
-				guidanceVersion: GUIDANCE.version,
-				mappingVersion: GUIDANCE.mapping_version,
-				appliedAt: new Date().toISOString(),
-				settings: structuredClone($state.snapshot(proposal.settings))
-			};
+			s.purpose.applied = this.appliedPurpose(answers, purposeKey(answers), structuredClone($state.snapshot(proposal.settings)));
 			s.purpose.skipped = false;
 			s.appliedCustomProfileId = null;
 		});
@@ -727,7 +736,7 @@ export class AppStore {
 	/** Remove the task context but keep filters, shortlist and notes. */
 	async clearPurpose(): Promise<void> {
 		const before = queryString({ ...this.explorer, guide: undefined });
-		const purposeBefore = this.session.purpose.applied ? structuredClone($state.snapshot(this.session.purpose.applied)) : null;
+		const purposeBefore = this.appliedPurposeSnapshot();
 		this.undo = { query: before, label: 'Cleared your purpose', path: page.url.pathname, purposeBefore };
 		this.updateSession((s) => {
 			s.purpose.applied = null;

@@ -61,7 +61,7 @@
 		<p>{c.example}</p>
 		{#each Object.entries(sources) as [name, url]}<a href={url} target="_blank" rel="noreferrer">{name} ↗</a>{/each}
 		{#if expanded}{#each hidden as p}<p>
-					<a href={store.href('/products/' + encodeURIComponent(p.id))}>{p.product_name}</a> · {store
+					<a href={store.productHref(p.id)}>{p.product_name}</a> · {store
 						.outsideReasons(p)
 						?.map((x) => x.reason)
 						.join(' ')}

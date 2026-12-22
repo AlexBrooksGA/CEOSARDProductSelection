@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { guidanceStatus, purposeSentence } from '$lib/domain/purpose';
 	import { app } from '$lib/state/app.svelte';
 
 	let { compact = false }: { compact?: boolean } = $props();
@@ -11,14 +10,13 @@
 </script>
 
 {#if context?.kind === 'ok'}
-	{@const answers = context.answers}
 	<section class="purpose-summary" aria-labelledby="purpose-summary-heading">
 		<div class="head">
 			<h2 id="purpose-summary-heading" tabindex="-1">Your purpose</h2>
-			<span class="badge progress">{guidanceStatus(g, answers).label}</span>
+			<span class="badge progress">{store.purposeStatus}</span>
 			{#if store.purposeAdjusted}<span class="badge info">Filters adjusted since setup</span>{/if}
 		</div>
-		<p class="sentence">{purposeSentence(answers, g, { includePrivate: context.source === 'session' })}</p>
+		<p class="sentence">{store.purposeText}</p>
 		{#if context.source === 'link'}<p class="small secondary">Purpose from a shared link. Private details such as your notes, scale and period are not shared.</p>{/if}
 		{#if !compact && store.experience === 'new'}
 			<p class="small secondary">New to Earth observation data? Open <strong>Details</strong> on a product to see what was reported and what is still to check; the <strong>Glossary</strong> at the top explains the terms.</p>

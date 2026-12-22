@@ -3,11 +3,11 @@
 	import FactList from '$lib/components/FactList.svelte';
 	import PurposeChecks from '$lib/components/purpose/PurposeChecks.svelte';
 	import CqasMonitoring from '$lib/components/cqas/CqasMonitoring.svelte';
+	import CqasSection from '$lib/components/cqas/CqasSection.svelte';
 	import CqasV3Section from '$lib/components/cqas/CqasV3Section.svelte';
 	import MimFootnote from '$lib/components/MimFootnote.svelte';
 	import MimMark from '$lib/components/MimMark.svelte';
 	import { mimFormatFill, mimInstrumentResolutionFill, mimSwathFill, sameUrl } from '$lib/domain/mim';
-	import { guidanceStatus, purposeSentence } from '$lib/domain/purpose';
 	import {
 		accessAction, assessmentLabel, conciseBasis, type ProductLink,
 		coverageFact,
@@ -44,7 +44,6 @@
 	import Observation from './Observation.svelte';
 	import Sections from './Sections.svelte';
 	import Missions from './Missions.svelte';
-	import QualityReport from './QualityReport.svelte';
 	import Fields from './Fields.svelte';
 	import tick from '../../../../assets/product-detail-v2/other-tick.png';
 
@@ -243,7 +242,7 @@
 	{#if reports.length}
 		<div class="panel"><CqasV3Section monitoringHref={store.href('/monitoring')} {reports} /></div>
 	{:else if cqas}
-		<QualityReport report={cqas} {product} />
+		<CqasSection report={cqas} {product} newLayout />
 	{/if}
 	{#if monitoring}
 		<div class="panel" id={reports.length || cqas ? undefined : 'cqas'} tabindex="-1"><CqasMonitoring {series} {alerts} /></div>
@@ -275,7 +274,7 @@
 	<section class="panel stack" aria-labelledby="requirements-heading">
 		<h2 id="requirements-heading">My requirements and open checks</h2>
 		{#if store.purposeAnswers}
-			<p class="small secondary">For your purpose: <strong>{purposeSentence(store.purposeAnswers, store.guidance, { includePrivate: store.purposeContext?.kind === 'ok' && store.purposeContext.source === 'session' })}</strong> · {guidanceStatus(store.guidance, store.purposeAnswers).label}</p>
+			<p class="small secondary">For your purpose: <strong>{store.purposeText}</strong> · {store.purposeStatus}</p>
 		{/if}
 		{#if presented && presented.reasons.length}
 			<ul class="reasons">
@@ -294,7 +293,7 @@
 		</ul>
 		{#if store.purposeAnswers}
 			<h3 class="purpose-checks-heading">Checks for your purpose</h3>
-			<PurposeChecks {product} detailHref={store.href(`/products/${encodeURIComponent(product.id)}`)} />
+			<PurposeChecks {product} detailHref={store.productHref(product.id)} />
 		{/if}
 		<p class="hint">Meeting your criteria, or holding a CEOS-ARD assessment, does not establish suitability for your application.</p>
 	</section>

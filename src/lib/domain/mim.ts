@@ -273,6 +273,26 @@ export function missionEnded(mission: Pick<MimMission, 'status' | 'eol_date'>, t
 	return Boolean(mission.eol_date && mission.eol_date < today);
 }
 
+/** "Sun-synchronous · 705 km · 98.2° inclination · descending local time 10:00", or null when no orbit is recorded. */
+export function orbitText(mission: MimMission): string | null {
+	const { orbit_type, orbit_altitude_km, orbit_inclination_deg, orbit_lst, orbit_sense } = mission;
+	return (
+		[
+			orbit_type,
+			orbit_altitude_km !== null ? `${orbit_altitude_km} km` : null,
+			orbit_inclination_deg !== null ? `${orbit_inclination_deg}° inclination` : null,
+			orbit_lst ? `${orbit_sense ? `${orbit_sense.toLowerCase()} ` : ''}local time ${orbit_lst}` : null
+		]
+			.filter(Boolean)
+			.join(' · ') || null
+	);
+}
+
+/** A reported number with its unit, without spurious digits, or a dash when it is missing. */
+export function quantityText(value: number | null, unit: string): string {
+	return value === null ? '—' : `${Number(value.toPrecision(6))} ${unit}`;
+}
+
 /** Compare links regardless of scheme, "www.", trailing slash and fragment. */
 export function sameUrl(a: string | null | undefined, b: string | null | undefined): boolean {
 	// Hosts are case-insensitive; paths are not.

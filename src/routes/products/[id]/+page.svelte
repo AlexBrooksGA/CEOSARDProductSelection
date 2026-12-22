@@ -18,7 +18,6 @@
 	import MimPanel from '$lib/components/MimPanel.svelte';
 	import { mimFormatFill, mimInstrumentResolutionFill, mimSwathFill, sameUrl } from '$lib/domain/mim';
 	import { channelLabel, formatNumber, geometricMetres, geometricTerm, headlineChannel, radValue } from '$lib/domain/cqas';
-	import { guidanceStatus, purposeSentence } from '$lib/domain/purpose';
 	import {
 		accessAction,
 		coverageFact,
@@ -313,7 +312,7 @@
 			<section class="panel stack" class:wide={Boolean(store.purposeAnswers)} aria-labelledby="requirements-heading">
 				<h2 id="requirements-heading">My requirements and open checks</h2>
 				{#if store.purposeAnswers}
-					<p class="small secondary">For your purpose: <strong>{purposeSentence(store.purposeAnswers, store.guidance, { includePrivate: store.purposeContext?.kind === 'ok' && store.purposeContext.source === 'session' })}</strong> · {guidanceStatus(store.guidance, store.purposeAnswers).label}</p>
+					<p class="small secondary">For your purpose: <strong>{store.purposeText}</strong> · {store.purposeStatus}</p>
 				{/if}
 				{#if presented && presented.reasons.length}
 					<ul class="reasons">
@@ -332,7 +331,7 @@
 				</ul>
 				{#if store.purposeAnswers}
 					<h3 class="purpose-checks-heading">Checks for your purpose</h3>
-					<PurposeChecks {product} detailHref={store.href(`/products/${encodeURIComponent(product.id)}`)} />
+					<PurposeChecks {product} detailHref={store.productHref(product.id)} />
 				{/if}
 				<p class="hint">Meeting your criteria, or holding a CEOS-ARD assessment, does not establish suitability for your application.</p>
 			</section>
