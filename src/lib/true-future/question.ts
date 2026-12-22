@@ -26,6 +26,8 @@ const tidy = (text: string) =>
 export const placeName = (where: string) => tidy(where).split(',')[0]!.replace(/^(in|on|at|near|around|by)\s+/i, '');
 
 const point = /\b(beach|coast|shore|shoreline|edge|lake|river|sea|school|park|station|airport|farm|bridge|pier|harbour|port|glacier)\b/i;
+/** Things that sit at a place, wherever it is: “the water’s edge at Keta”, but “Lake Chad in Chad”. */
+const brink = /\b(beach|coast|shore|shoreline|edge)\b/i;
 const placed = /^(in|on|at|near|around|by|along|across|under|outside|inside|behind|beside|next to|from|here|there|everywhere)\b/i;
 const timed = /\d{3,4}|\b(ago|year|years|month|months|week|weeks|day|days|today|yesterday|summer|winter|spring|autumn|season|last|before|then|when|was|were|century|decade|born|morning|night|january|february|march|april|may|june|july|august|september|october|november|december)\b/i;
 
@@ -51,7 +53,7 @@ export function compose(parts: Parts): Run[] {
 	const run = (part: Part, text: string, gap: string): Run => (text ? { text, part } : { text: gap, part, gap: true });
 	const thing = run('see', see, 'something');
 	const place = run('where', where, 'somewhere');
-	const at = !where || placed.test(where) ? ' ' : point.test(see + ' ' + where) ? ' at ' : ' in ';
+	const at = !where || placed.test(where) ? ' ' : point.test(where) || brink.test(see) ? ' at ' : ' in ';
 	if (when && !timed.test(when))
 		return [{ text: plural(see) ? 'How do ' : 'How does ' }, thing, { text: at }, place, { text: ' compare with ' }, { text: when, part: 'when' }, { text: '?' }];
 	return [{ text: plural(see) ? 'How have ' : 'How has ' }, thing, { text: ' changed' + at }, place, { text: ' ' }, run('when', when && time(when), 'since when'), { text: '?' }];
