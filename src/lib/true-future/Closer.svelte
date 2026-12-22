@@ -44,7 +44,7 @@
 	.closer { display: grid; grid-template-rows: auto 1fr; }
 	.backdrop { position: absolute; inset: 0; }
 	/* The picture may stop short of the left edge, where the words sit on plain night. */
-	.backdrop :global(.picture) { --fx: 0.632; --fy: 0.478; --over-w: 0.924; --shade: linear-gradient(90deg, #041d2c 8%, #041d2ce6 22%, #041d2c00 47%), linear-gradient(180deg, #021625cc 0, #02162500 16%); }
+	.backdrop :global(.picture) { --fx: 0.632; --fy: 0.478; --over-w: 0.924; --shade: linear-gradient(90deg, #041d2c 17.4%, #041d2cd1 29%, #041d2c00 49%), linear-gradient(180deg, #021625cc 0, #02162500 16%); }
 	.ring { position: absolute; width: clamp(40px, 3.9vw, 72px); aspect-ratio: 1; transform: translate(-50%, -50%); border: 4px solid var(--gold); border-radius: 50%; }
 	.space { position: absolute; z-index: 2; top: 88px; right: 28px; width: clamp(150px, 13.3vw, 240px); padding: 9px 9px 11px; border-radius: 6px; background: #fffdf8; }
 	.space img { height: auto; border-radius: 3px; }
