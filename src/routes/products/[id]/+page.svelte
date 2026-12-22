@@ -16,7 +16,7 @@
 	import MimFootnote from '$lib/components/MimFootnote.svelte';
 	import MimMark from '$lib/components/MimMark.svelte';
 	import MimPanel from '$lib/components/MimPanel.svelte';
-	import { mimFormatFill, mimInstrumentResolutionFill, mimInstrumentTypeFill, mimSwathFill, sameUrl } from '$lib/domain/mim';
+	import { mimFormatFill, mimInstrumentResolutionFill, mimSwathFill, sameUrl } from '$lib/domain/mim';
 	import { channelLabel, formatNumber, geometricMetres, geometricTerm, headlineChannel, radValue } from '$lib/domain/cqas';
 	import { guidanceStatus, purposeSentence } from '$lib/domain/purpose';
 	import {
@@ -53,7 +53,7 @@
 	let shortlisted = $derived(store.explorer.shortlist.includes(data.id));
 	let compared = $derived(store.explorer.compare.includes(data.id));
 	let access = $derived(product ? accessAction(product) : null);
-	let links = $derived(product ? productLinks(product).filter(link => ['documentation','sample'].includes(link.kind) && link.url !== access?.url) : []);
+	let links = $derived(product ? productLinks(product).filter((link) => ['documentation', 'sample'].includes(link.kind) && link.url !== access?.url) : []);
 	// Full C-QAS report from this page's load (example data until C-QAS produces real reports).
 	let cqas = $derived(product && !data.cqasV3Reports.length && data.cqasReport && data.id === product.id ? data.cqasReport : null);
 	// CEOS MIM database: full details for curated products, compact summary for gap fills.
@@ -65,8 +65,7 @@
 		const curated = [product.access_url, product.information_url, product.self_assessment_url, product.peer_review_url, product.sample_product_url];
 		return [
 			{ label: 'Access (recorded in MIM)', url: mim.product.access_url },
-			{ label: 'Documentation (recorded in MIM)', url: mim.product.instrument_links.find((l) => l.documentation_url)?.documentation_url ?? null },
-
+			{ label: 'Documentation (recorded in MIM)', url: mim.product.instrument_links.find((l) => l.documentation_url)?.documentation_url ?? null }
 		].filter((link): link is { label: string; url: string } => Boolean(link.url) && !curated.some((url) => sameUrl(url, link.url)));
 	});
 	let evidenceOpen = $state(true);
@@ -214,33 +213,33 @@
 			<p class="hint">Check the provider archive for images at your location and dates. Revisit describes observation opportunities.</p>
 		</section>
 
-		<div id="mission">{#if mim}<MimPanel details={mim} visuals={data.missionVisuals} />{:else}
-			<section class="panel stack"><h2>Missions and instruments</h2>
-				<FactList facts={[listFact(product, 'Missions', 'missions'), listFact(product, 'Instruments', 'instruments'), instrumentClass(product, mimSummary), withMimFill(instrumentResolutionFact(product), mimInstrumentResolutionFill(mimSummary))]} />
-				<p class="hint">Instrument values describe the sensor and can differ from the delivered product's grid or mode-specific resolution. They are never used for product matching.</p>
-			
-			</section>
-		{/if}
-
+		<div id="mission">
+			{#if mim}
+				<MimPanel details={mim} visuals={data.missionVisuals} />
+			{:else}
+				<section class="panel stack">
+					<h2>Missions and instruments</h2>
+					<FactList facts={[listFact(product, 'Missions', 'missions'), listFact(product, 'Instruments', 'instruments'), instrumentClass(product, mimSummary), withMimFill(instrumentResolutionFact(product), mimInstrumentResolutionFill(mimSummary))]} />
+					<p class="hint">Instrument values describe the sensor and can differ from the delivered product's grid or mode-specific resolution. They are never used for product matching.</p>
+				</section>
+			{/if}
 		</div>
 		<section class="panel stack" aria-labelledby="technical-heading">
 			<h2 id="technical-heading">Data format, processing and delivery</h2>
-			
-				<FactList
-					facts={[
-						textFact(product, 'Atmospheric or radiometric correction', 'atmospheric_correction', prov),
-						textFact(product, 'Elevation model', 'elevation_model', prov),
-						textFact(product, 'Coordinate reference system', 'coordinate_system', prov),
-						withMimFill(textFact(product, 'Data format', 'data_format', prov), mimFormatFill(mimSummary)),
-						outputEncodingFact(product, prov),
-						radiometricBitDepthFact(product, prov),
-						withMimFill(textFact(product, 'Swath width', 'swath_width', prov), mimSwathFill(mimSummary)),
-						textFact(product, 'Operational status', 'operational_status', prov)
-					]}
-				/>
-				
-			</section>
-			<section class="panel stack" aria-labelledby="links-heading">
+			<FactList
+				facts={[
+					textFact(product, 'Atmospheric or radiometric correction', 'atmospheric_correction', prov),
+					textFact(product, 'Elevation model', 'elevation_model', prov),
+					textFact(product, 'Coordinate reference system', 'coordinate_system', prov),
+					withMimFill(textFact(product, 'Data format', 'data_format', prov), mimFormatFill(mimSummary)),
+					outputEncodingFact(product, prov),
+					radiometricBitDepthFact(product, prov),
+					withMimFill(textFact(product, 'Swath width', 'swath_width', prov), mimSwathFill(mimSummary)),
+					textFact(product, 'Operational status', 'operational_status', prov)
+				]}
+			/>
+		</section>
+		<section class="panel stack" aria-labelledby="links-heading">
 			<h2 id="links-heading">Documentation and samples</h2>
 			{#if !links.length && !mimLinks.length}<p class="hint">No additional documentation or samples recorded.</p>{/if}
 			{#if links.length}
@@ -257,7 +256,6 @@
 				<p class="hint">Conformance with a named Product Family Specification (PFS). The PFS version is not the product's processing version. Threshold and Goal are PFS terms, not your Required/Preferred settings.</p>
 				<FactList
 					facts={[
-						
 						{ label: 'PFS and version', value: mim?.product.certification?.spec_version ? [product.pfs_type, mim.product.certification.spec_version].join(' ') : product.ceos_ard_pfs, mim: Boolean(mim?.product.certification?.spec_version) },
 						textFact(product, isMimRecord(product) ? 'MIM product status' : 'Assessment level', 'ceos_ard_assessment_level', prov),
 						{ label: 'Approval date', value: mim?.product.certification?.approval_date ?? product.approval_date, mim: Boolean(mim?.product.certification?.approval_date) },
@@ -266,13 +264,13 @@
 					]}
 				/>
 				<Disclosure key="detail:qualifications" label="Assessment evidence and qualifications">
-				<p class="small">
-					{#if product.self_assessment_url || product.peer_review_url}
-						{#if product.self_assessment_url}<ExternalLink href={product.self_assessment_url}>Self-assessment</ExternalLink>{/if}
-						{#if product.self_assessment_url && product.peer_review_url} · {/if}
-						{#if product.peer_review_url}<ExternalLink href={product.peer_review_url}>CEOS peer-review outcome</ExternalLink>{/if}
-					{:else}<span class="missing">No assessment documents linked</span>{/if}
-				</p>
+					<p class="small">
+						{#if product.self_assessment_url || product.peer_review_url}
+							{#if product.self_assessment_url}<ExternalLink href={product.self_assessment_url}>Self-assessment</ExternalLink>{/if}
+							{#if product.self_assessment_url && product.peer_review_url} · {/if}
+							{#if product.peer_review_url}<ExternalLink href={product.peer_review_url}>CEOS peer-review outcome</ExternalLink>{/if}
+						{:else}<span class="missing">No assessment documents linked</span>{/if}
+					</p>
 					{#if mim?.product.certification?.review_url && !sameUrl(product.peer_review_url, mim.product.certification.review_url)}<ExternalLink href={mim.product.certification.review_url}>MIM review record</ExternalLink><MimMark />{/if}
 					<p>{product.ard_tier_notes ?? missingState(product, 'ard_tier_notes', prov).text}</p>
 					{#if product.notes}<p class="small secondary">{product.notes}</p>{/if}
@@ -341,15 +339,15 @@
 		</div>
 
 		{#if data.cqasSeries.length || data.cqasAlerts.length || data.cqasV3Reports.length || cqas}
-		<details class="panel" bind:open={evidenceOpen}>
-			<summary>C-QAS quality checks and supporting evidence</summary>
-			{#if data.cqasSeries.length || data.cqasAlerts.length}<CqasMonitoring series={data.cqasSeries} alerts={data.cqasAlerts} />{/if}
-		{#if data.cqasV3Reports.length}<CqasV3Section monitoringHref={store.href('/monitoring')} reports={data.cqasV3Reports} />{/if}
-		{#if cqas && !data.cqasV3Reports.length}{#key product.id}<CqasSection report={cqas} {product} />{/key}{/if}
-
-		</details>
+			<details class="panel" bind:open={evidenceOpen}>
+				<summary>C-QAS quality checks and supporting evidence</summary>
+				{#if data.cqasSeries.length || data.cqasAlerts.length}<CqasMonitoring series={data.cqasSeries} alerts={data.cqasAlerts} />{/if}
+				{#if data.cqasV3Reports.length}<CqasV3Section monitoringHref={store.href('/monitoring')} reports={data.cqasV3Reports} />{/if}
+				{#if cqas && !data.cqasV3Reports.length}{#key product.id}<CqasSection report={cqas} {product} />{/key}{/if}
+			</details>
 		{/if}
-		<section id="sources" class="panel stack"><h2>Sources and provenance</h2>
+		<section id="sources" class="panel stack">
+			<h2>Sources and provenance</h2>
 			<Disclosure key="detail:provenance" label="Provenance">
 				<FactList
 					facts={[

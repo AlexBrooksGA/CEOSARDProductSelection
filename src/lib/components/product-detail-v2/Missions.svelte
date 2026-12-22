@@ -103,26 +103,25 @@
 {#if rows.some(r => !r.mission)}
 	<p><strong>Catalogue missions</strong> · {rows.filter(r => !r.mission).map(r => r.name).join(', ')}</p>
 {/if}
-	{#if details.note}<p class="hint">{details.note}</p>{/if}
-	{#if details.constellations.length}
-		<h3>Constellation{details.constellations.length > 1 ? 's' : ''}</h3>
-		<div class="mim-grid">
-			{#each details.constellations as constellation (constellation.constellation_id)}
-				<article class="panel-subtle stack-tight" aria-labelledby="mim-constellation-{constellation.constellation_id}">
-					<h4 id="mim-constellation-{constellation.constellation_id}">{constellation.name_full ?? constellation.name_short}<MimMark decorative /></h4>
-					<dl class="facts compact-facts">
-						<div class="fact"><dt>Status</dt><dd>{constellation.status ?? '—'}</dd></div>
-						<div class="fact"><dt>Satellites active</dt><dd>{constellation.active_unit_count ?? '—'}{#if constellation.target_unit_count !== null}<span class="basis">of {constellation.target_unit_count} planned</span>{/if}</dd></div>
-						<div class="fact"><dt>First launch</dt><dd>{constellation.first_launch_date ?? '—'}</dd></div>
-						<div class="fact"><dt>Latest launch</dt><dd>{constellation.latest_launch_date ?? '—'}</dd></div>
-						<div class="fact"><dt>Operator</dt><dd>{constellation.operator ?? '—'}</dd></div>
-						{#if constellation.orbit_description}<div class="fact wide"><dt>Orbit</dt><dd>{constellation.orbit_description}</dd></div>{/if}
-					</dl>
-				</article>
-			{/each}
-		</div>
-	{/if}
-
+{#if details.note}<p class="hint">{details.note}</p>{/if}
+{#if details.constellations.length}
+	<h3>Constellation{details.constellations.length > 1 ? 's' : ''}</h3>
+	<div class="mim-grid">
+		{#each details.constellations as constellation (constellation.constellation_id)}
+			<article class="panel-subtle stack-tight" aria-labelledby="mim-constellation-{constellation.constellation_id}">
+				<h4 id="mim-constellation-{constellation.constellation_id}">{constellation.name_full ?? constellation.name_short}<MimMark decorative /></h4>
+				<dl class="facts compact-facts">
+					<div class="fact"><dt>Status</dt><dd>{constellation.status ?? '—'}</dd></div>
+					<div class="fact"><dt>Satellites active</dt><dd>{constellation.active_unit_count ?? '—'}{#if constellation.target_unit_count !== null}<span class="basis">of {constellation.target_unit_count} planned</span>{/if}</dd></div>
+					<div class="fact"><dt>First launch</dt><dd>{constellation.first_launch_date ?? '—'}</dd></div>
+					<div class="fact"><dt>Latest launch</dt><dd>{constellation.latest_launch_date ?? '—'}</dd></div>
+					<div class="fact"><dt>Operator</dt><dd>{constellation.operator ?? '—'}</dd></div>
+					{#if constellation.orbit_description}<div class="fact wide"><dt>Orbit</dt><dd>{constellation.orbit_description}</dd></div>{/if}
+				</dl>
+			</article>
+		{/each}
+	</div>
+{/if}
 
 <div class="stack">
 	<h3 class="label">Contributing instruments · {details.instruments.length}<MimMark /></h3>
@@ -207,13 +206,13 @@
 				</div>
 			</div>
 		{/each}
-	<h3>MIM product record<MimMark decorative /></h3>
-	<dl class="facts">
-		<div class="fact"><dt>MIM product</dt><dd>{details.product.product_name ?? '—'}<span class="basis mono">MIM #{details.product.product_id}</span></dd></div>
-		<div class="fact"><dt>Level and type</dt><dd>{[details.product.level, details.product.type].filter(Boolean).join(' · ') || '—'}</dd></div>
-		{#each details.product.instrument_links.filter((l) => l.provider_product_name || l.provider_product_code) as link (link.instrument_id)}<div class="fact"><dt>Provider product</dt><dd>{link.provider_product_name ?? '—'}{#if link.provider_product_code}<span class="basis mono">{link.provider_product_code}</span>{/if}</dd></div>{/each}
-	</dl>
-	{#if details.product.source}<p class="hint">Recorded source · {details.product.source}</p>{/if}
+		<h3>MIM product record<MimMark decorative /></h3>
+		<dl class="facts">
+			<div class="fact"><dt>MIM product</dt><dd>{details.product.product_name ?? '—'}<span class="basis mono">MIM #{details.product.product_id}</span></dd></div>
+			<div class="fact"><dt>Level and type</dt><dd>{[details.product.level, details.product.type].filter(Boolean).join(' · ') || '—'}</dd></div>
+			{#each details.product.instrument_links.filter((l) => l.provider_product_name || l.provider_product_code) as link (link.instrument_id)}<div class="fact"><dt>Provider product</dt><dd>{link.provider_product_name ?? '—'}{#if link.provider_product_code}<span class="basis mono">{link.provider_product_code}</span>{/if}</dd></div>{/each}
+		</dl>
+		{#if details.product.source}<p class="hint">Recorded source · {details.product.source}</p>{/if}
 	</div>
 </details>
 

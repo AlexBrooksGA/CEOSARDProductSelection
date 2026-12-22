@@ -44,32 +44,32 @@
 
 <article class="card" class:selected={shortlisted} aria-labelledby={titleId}>
 	<div class="card-body">
-	<div class="card-top">
-		<FamilyMark compact family={product.product_family} />
-		<AgencyMark {product} />
-	</div>
-	<h3 id={titleId} class="card-title"><a href={store.href(`/products/${encodeURIComponent(product.id)}`)}>{product.product_name}</a></h3>
-	<p class="small secondary">
-		{product.provider ?? 'Provider not reported'}{#if isMimRecord(product)} · <span class="badge info">MIM record</span>{/if}
-	</p>
-	<div class="row badges"><AssessmentBadge {product} showPfs={false} /></div>
-	<FactList {facts} compact />
-	<dl class="extent">
-		<div><dt>Coverage</dt><dd>{coverage.value?.startsWith('Commercial processing;') ? 'Unconfirmed' : coverage.value ?? 'Unconfirmed'}{#if coverage.mim}<MimMark />{/if}</dd></div>
-		<div><dt>{period.mim ? period.label : 'Archive'}</dt><dd>{period.value ?? 'Unconfirmed'}{#if period.mim}<MimMark /> · archive unconfirmed{/if}</dd></div>
-	</dl>
-	{#if showReasons}
-		<div class="reasons">
-			<p class="small"><strong>Why shown:</strong> {item.headline}</p>
-			{#if item.reasons.length}
-				<ul class="reason-list small">
-					{#each item.reasons as reason (reason.name)}
-						<li><span class="state {reason.state}">{reason.state === 'met' ? '✓' : reason.state === 'outside' ? '△' : '?'}</span> {reason.text}</li>
-					{/each}
-				</ul>
-			{/if}
+		<div class="card-top">
+			<FamilyMark compact family={product.product_family} />
+			<AgencyMark {product} />
 		</div>
-	{/if}
+		<h3 id={titleId} class="card-title"><a href={store.href(`/products/${encodeURIComponent(product.id)}`)}>{product.product_name}</a></h3>
+		<p class="small secondary">
+			{product.provider ?? 'Provider not reported'}{#if isMimRecord(product)} · <span class="badge info">MIM record</span>{/if}
+		</p>
+		<div class="row badges"><AssessmentBadge {product} showPfs={false} /></div>
+		<FactList {facts} compact />
+		<dl class="extent">
+			<div><dt>Coverage</dt><dd>{coverage.value?.startsWith('Commercial processing;') ? 'Unconfirmed' : coverage.value ?? 'Unconfirmed'}{#if coverage.mim}<MimMark />{/if}</dd></div>
+			<div><dt>{period.mim ? period.label : 'Archive'}</dt><dd>{period.value ?? 'Unconfirmed'}{#if period.mim}<MimMark /> · archive unconfirmed{/if}</dd></div>
+		</dl>
+		{#if showReasons}
+			<div class="reasons">
+				<p class="small"><strong>Why shown:</strong> {item.headline}</p>
+				{#if item.reasons.length}
+					<ul class="reason-list small">
+						{#each item.reasons as reason (reason.name)}
+							<li><span class="state {reason.state}">{reason.state === 'met' ? '✓' : reason.state === 'outside' ? '△' : '?'}</span> {reason.text}</li>
+						{/each}
+					</ul>
+				{/if}
+			</div>
+		{/if}
 	</div>
 	<div class="card-actions">
 		<a class="button small details" href={store.href(`/products/${encodeURIComponent(product.id)}`)}>Details<span class="visually-hidden"> for {product.product_name}</span></a>

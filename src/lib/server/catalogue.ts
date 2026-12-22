@@ -9,7 +9,18 @@ import { CatalogueError, loadCatalogue, loadProfiles, type CatalogueLoadResult }
 import { loadSidecars, type Series, type Alerts } from '$lib/domain/cqas-sidecars';
 import { loadReportsV3, type ReportV3 } from '$lib/domain/cqas-v3';
 import { cqasSummary, loadCqasReports, type CqasReport, type CqasSummary } from '$lib/domain/cqas';
-import { mimDetailsFor, MimSnapshotError, mimSummary, parseMimSnapshot, productVisual, type MimCredit, type MimSnapshot, type MimSummary, type MissionVisual, type ProductVisual } from '$lib/domain/mim';
+import {
+	mimDetailsFor,
+	MimSnapshotError,
+	mimSummary,
+	parseMimSnapshot,
+	productVisual,
+	type MimCredit,
+	type MimSnapshot,
+	type MimSummary,
+	type MissionVisual,
+	type ProductVisual
+} from '$lib/domain/mim';
 import { buildProvenanceIndex } from '$lib/domain/provenance';
 import type { Product, Profile, ProvenanceIndex } from '$lib/domain/types';
 
@@ -22,15 +33,27 @@ const alertFiles = import.meta.glob('/data/cqas-alerts/**/*.json', { eager: true
 // CEOS MIM database snapshot for curated products (tools/build_mim_snapshot.mjs).
 const mimFiles = import.meta.glob('/data/mim/snapshot.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 // Vendored mission icons and credited pictures (tools/fetch_mission_visuals.mjs).
-const visualFiles = import.meta.glob('/assets/mission_visuals/*.{png,svg}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const visualManifest = import.meta.glob('/assets/mission_visuals/manifest.json', { eager: true, import: 'default' }) as Record<string, { missions?: Record<string, { acronym?: string | null; icon?: string; image?: string | null; image_credit?: MimCredit | null }> }>;
-const logoFiles = import.meta.glob('/assets/agency_logos/*.{png,svg,jpg,webp,ico}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
-const logoManifest = import.meta.glob('/assets/agency_logos/manifest.json', { eager: true, import: 'default' }) as Record<string, { agencies?: Record<string, { file?: string; display_treatment?: string }> }>;
+const visualFiles = import.meta.glob('/assets/mission_visuals/*.{png,svg}', { eager: true, query: '?url', import: 'default' }) as Record<
+	string,
+	string
+>;
+const visualManifest = import.meta.glob('/assets/mission_visuals/manifest.json', { eager: true, import: 'default' }) as Record<
+	string,
+	{ missions?: Record<string, { acronym?: string | null; icon?: string; image?: string | null; image_credit?: MimCredit | null }> }
+>;
+const logoFiles = import.meta.glob('/assets/agency_logos/*.{png,svg,jpg,webp,ico}', { eager: true, query: '?url', import: 'default' }) as Record<
+	string,
+	string
+>;
+const logoManifest = import.meta.glob('/assets/agency_logos/manifest.json', { eager: true, import: 'default' }) as Record<
+	string,
+	{ agencies?: Record<string, { file?: string; display_treatment?: string }> }
+>;
 
 export interface BundledData {
- cqasSeries: Record<string,Series[]>;
- cqasAlerts: Alerts[];
- cqasV3Reports: Record<string, ReportV3[]>;
+	cqasSeries: Record<string, Series[]>;
+	cqasAlerts: Alerts[];
+	cqasV3Reports: Record<string, ReportV3[]>;
 	catalogue: CatalogueLoadResult;
 	profiles: Profile[];
 	provenance: ProvenanceIndex;
@@ -64,7 +87,9 @@ function build(): BundledData {
 	const profiles = loadProfiles(rawProfiles);
 	if (!profiles.length) throw new CatalogueError('No built-in profiles are available.');
 	const csv = csvFiles['/data/ceos_ard_research_log.csv'];
-	const log = csv ? buildProvenanceIndex(csv) : { index: {}, rowCount: 0, warnings: ['Research log is missing; field-level provenance is unavailable.'] };
+	const log = csv
+		? buildProvenanceIndex(csv)
+		: { index: {}, rowCount: 0, warnings: ['Research log is missing; field-level provenance is unavailable.'] };
 	const known = new Set(catalogue.products.map((product) => product.id));
 	const provenance: ProvenanceIndex = Object.fromEntries(Object.entries(log.index).filter(([id]) => known.has(id)));
 	const manifest = Object.values(logoManifest)[0]?.agencies ?? {};
@@ -75,14 +100,21 @@ function build(): BundledData {
 	}
 	// A bad C-QAS file is skipped with a warning; it never takes down discovery or matching.
 	const cqas = loadCqasReports(cqasFiles, known);
- const v3 = loadReportsV3(v3Files, known);
- const monitoring = loadSidecars({...v3Files,...alertFiles}, known);
- const cqasSummaries: Record<string, CqasSummary> = Object.fromEntries(Object.entries(cqas.reports).map(([id, report]) => [id, cqasSummary(report)]));
- for (const [id, reports] of Object.entries(v3.reports)) cqasSummaries[id] = {
-  data_status: 'provisional',
-  lines: [`Pipeline evidence for ${reports.length} product versions.`, 'Results retain source IDs and method maturity.', 'Provisional evidence; see each product version.'],
-  provenance: 'cqas-report/3 — proposed format'
- };
+	const v3 = loadReportsV3(v3Files, known);
+	const monitoring = loadSidecars({ ...v3Files, ...alertFiles }, known);
+	const cqasSummaries: Record<string, CqasSummary> = Object.fromEntries(
+		Object.entries(cqas.reports).map(([id, report]) => [id, cqasSummary(report)])
+	);
+	for (const [id, reports] of Object.entries(v3.reports))
+		cqasSummaries[id] = {
+			data_status: 'provisional',
+			lines: [
+				`Pipeline evidence for ${reports.length} product versions.`,
+				'Results retain source IDs and method maturity.',
+				'Provisional evidence; see each product version.'
+			],
+			provenance: 'cqas-report/3 — proposed format'
+		};
 	// Like C-QAS, a bad MIM snapshot is skipped with a warning; it never stops the explorer.
 	let mimSnapshot: MimSnapshot | null = null;
 	const mimWarnings: string[] = [];
@@ -109,7 +141,24 @@ function build(): BundledData {
 		const visual = productVisual(details, missionVisuals);
 		if (visual) productVisuals[product.id] = visual;
 	}
-	return { cqasSeries: monitoring.series, cqasAlerts: monitoring.alerts, cqasV3Reports: v3.reports, catalogue, profiles, provenance, provenanceWarnings: log.warnings, agencyMarks, cqasReports: cqas.reports, cqasSummaries, cqasWarnings: [...cqas.warnings, ...v3.warnings, ...monitoring.warnings], mimSnapshot, mimSummaries, missionVisuals, productVisuals, mimWarnings };
+	return {
+		cqasSeries: monitoring.series,
+		cqasAlerts: monitoring.alerts,
+		cqasV3Reports: v3.reports,
+		catalogue,
+		profiles,
+		provenance,
+		provenanceWarnings: log.warnings,
+		agencyMarks,
+		cqasReports: cqas.reports,
+		cqasSummaries,
+		cqasWarnings: [...cqas.warnings, ...v3.warnings, ...monitoring.warnings],
+		mimSnapshot,
+		mimSummaries,
+		missionVisuals,
+		productVisuals,
+		mimWarnings
+	};
 }
 
 /** Validated bundled data, or a clear error message when the bundled files are unusable. */
@@ -117,7 +166,13 @@ export function bundledData(): { data: BundledData } | { error: string } {
 	if (!cached) {
 		try {
 			cached = { data: build() };
-			for (const warning of [...cached.data.catalogue.warnings, ...cached.data.provenanceWarnings, ...cached.data.cqasWarnings, ...cached.data.mimWarnings]) console.warn(`Catalogue: ${warning}`);
+			for (const warning of [
+				...cached.data.catalogue.warnings,
+				...cached.data.provenanceWarnings,
+				...cached.data.cqasWarnings,
+				...cached.data.mimWarnings
+			])
+				console.warn(`Catalogue: ${warning}`);
 		} catch (error) {
 			cached = { error: error instanceof CatalogueError ? error.message : 'The bundled catalogue could not be loaded.' };
 			console.error(`Catalogue: ${(cached as { error: string }).error}`);

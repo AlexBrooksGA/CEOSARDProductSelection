@@ -9,8 +9,8 @@
 	import { hasMeaningfulState } from '$lib/state/url';
 	import { page } from '$app/state';
 	import { entryStage } from '$lib/domain/collections';
-import Versions from '$lib/components/purpose/Versions.svelte';
-import SiteHeader from '$lib/components/SiteHeader.svelte';
+	import Versions from '$lib/components/purpose/Versions.svelte';
+	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import { AppStore, setAppStore } from '$lib/state/app.svelte';
 
 	let { data, children } = $props();
@@ -19,11 +19,11 @@ import SiteHeader from '$lib/components/SiteHeader.svelte';
 	// svelte-ignore state_referenced_locally
 	const store = setAppStore(new AppStore(data));
 
-	afterNavigate(({type})=>{
-		if(type==='popstate' || (type==='link' && store.explorer.explore === 'themes')){
-			if(type === 'link') window.scrollTo(0, 0);
-			store.switchReturn=null;
-			store.journeyOpen=Boolean(store.explorer.guide)||entryStage(store.explorer.explore)||!hasMeaningfulState(store.parsed);
+	afterNavigate(({ type }) => {
+		if (type === 'popstate' || (type === 'link' && store.explorer.explore === 'themes')) {
+			if (type === 'link') window.scrollTo(0, 0);
+			store.switchReturn = null;
+			store.journeyOpen = Boolean(store.explorer.guide) || entryStage(store.explorer.explore) || !hasMeaningfulState(store.parsed);
 		}
 	});
 	onMount(() => {

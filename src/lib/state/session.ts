@@ -167,7 +167,7 @@ export function validateSession(raw: unknown): { data: SessionData; issues: stri
 			if (typeof value === 'boolean' && key.length <= 100) data.disclosure[key] = value;
 		}
 	}
-	data.draftLimits = text(record.draftLimits,500);
+	data.draftLimits = text(record.draftLimits, 500);
 	data.pilotDraft = text(record.pilotDraft, 250);
 	data.lastQuery = text(record.lastQuery, 16_000);
 	data.appliedCustomProfileId = typeof record.appliedCustomProfileId === 'string' && data.customProfiles.some((p) => p.id === record.appliedCustomProfileId) ? record.appliedCustomProfileId : null;

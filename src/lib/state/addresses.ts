@@ -29,22 +29,58 @@ for (const [way, name] of methods) {
 routes.set('/results', {});
 export const isDiscoveryPath = (path: string) => routes.has(path);
 
-const keys = new Map(Object.entries({
-	q: 'search', fam: 'family', prov: 'provider', ops: 'status', src: 'source', mim: 'include-missions',
-	unk: 'unknown-values', sl: 'selected', cmp: 'compare', p: 'profile', pu: 'purpose', gv: 'guidance-version',
-	way: 'method', look: 'layout', explore: 'collection', res: 'resolution-metres', rev: 'revisit-days',
-	bits: 'bit-depth', cov: 'coverage', cqas: 'quality-view'
-}));
-const reverse = (map: Map<string, string>) => new Map([...map].map(([a,b]) => [b,a]));
+const keys = new Map(
+	Object.entries({
+		q: 'search',
+		fam: 'family',
+		prov: 'provider',
+		ops: 'status',
+		src: 'source',
+		mim: 'include-missions',
+		unk: 'unknown-values',
+		sl: 'selected',
+		cmp: 'compare',
+		p: 'profile',
+		pu: 'purpose',
+		gv: 'guidance-version',
+		way: 'method',
+		look: 'layout',
+		explore: 'collection',
+		res: 'resolution-metres',
+		rev: 'revisit-days',
+		bits: 'bit-depth',
+		cov: 'coverage',
+		cqas: 'quality-view'
+	})
+);
+const reverse = (map: Map<string, string>) => new Map([...map].map(([a, b]) => [b, a]));
 const internal = reverse(keys);
 const values = new Map<string, Map<string, string>>([
-	['way', methods], ['guide', methods],
-	['look', new Map([['a','coast-to-canopy'], ['b','question-first']])],
-	['mim', new Map([['1','yes']])],
-	['fam', new Map(Object.entries({ sr: 'surface-reflectance', st: 'surface-temperature', sar: 'synthetic-aperture-radar',
-		'sr-sar': 'surface-reflectance-and-radar', ar: 'aquatic-reflectance', ntl: 'night-time-lights' }))]
+	['way', methods],
+	['guide', methods],
+	[
+		'look',
+		new Map([
+			['a', 'coast-to-canopy'],
+			['b', 'question-first']
+		])
+	],
+	['mim', new Map([['1', 'yes']])],
+	[
+		'fam',
+		new Map(
+			Object.entries({
+				sr: 'surface-reflectance',
+				st: 'surface-temperature',
+				sar: 'synthetic-aperture-radar',
+				'sr-sar': 'surface-reflectance-and-radar',
+				ar: 'aquatic-reflectance',
+				ntl: 'night-time-lights'
+			})
+		)
+	]
 ]);
-const criteria = new Set(['res','rev','bits','cov']);
+const criteria = new Set(['res', 'rev', 'bits', 'cov']);
 const studyKeys = new Set<string>(schema);
 export function isSetting(key: string) {
 	return KNOWN_PARAMS.has(key) || internal.has(key) || (key.startsWith('study-') && studyKeys.has(key.slice(6)));
@@ -66,15 +102,22 @@ export function addressParams(path: string, search: URLSearchParams) {
 			continue;
 		}
 		const aliases = values.get(key);
-		let value = aliases ? reverse(aliases).get(raw) ?? raw : raw;
-		if (criteria.has(key)) value = value.replace(/^required-/, 'req:').replace(/^preferred-/, 'pref:').replace(/^unused-/, 'ign:');
+		let value = aliases ? (reverse(aliases).get(raw) ?? raw) : raw;
+		if (criteria.has(key))
+			value = value
+				.replace(/^required-/, 'req:')
+				.replace(/^preferred-/, 'pref:')
+				.replace(/^unused-/, 'ign:');
 		params.append(key, value);
 	}
 	for (const [key, list] of lists) params.set(key, list.join(','));
 	if (Object.keys(study).length) params.set('study', encode(study));
 	const route = routes.get(path);
-	if (route) for (const [key,value] of Object.entries(route)) params.set(key, value);
-	if (!params.has('v') && (path === '/shortlist' || route || [...search.keys()].some(key => isSetting(key) && key !== 'quality-view' && key !== 'cqas'))) {
+	if (route) for (const [key, value] of Object.entries(route)) params.set(key, value);
+	if (
+		!params.has('v') &&
+		(path === '/shortlist' || route || [...search.keys()].some((key) => isSetting(key) && key !== 'quality-view' && key !== 'cqas'))
+	) {
 		params.set('v', URL_VERSION);
 	}
 	return params;
@@ -89,7 +132,7 @@ export function publicAddress(path: string, query: string) {
 		const collection = stages.get(state.get('explore') + '/' + (state.get('application') ?? ''));
 		if (guide && methods.has(guide)) path = '/guide/' + methods.get(guide);
 		else if (collection) path = collection;
-		else if (way && methods.has(way) && [...state.keys()].every(k => ['way','look','cqas'].includes(k))) path = '/explore/by-' + methods.get(way);
+		else if (way && methods.has(way) && [...state.keys()].every((k) => ['way', 'look', 'cqas'].includes(k))) path = '/explore/by-' + methods.get(way);
 		else path = state.size ? '/results' : '/';
 		for (const [key, value] of Object.entries(routes.get(path) ?? {})) {
 			if (state.get(key) === value) state.delete(key);
@@ -101,10 +144,14 @@ export function publicAddress(path: string, query: string) {
 		if (key === 'sl' || key === 'cmp') {
 			for (const id of raw.split(',')) params.append(name, decodeURIComponent(productPath(id).slice('/products/'.length)));
 		} else if (key === 'study') {
-			for (const [k,v] of Object.entries(decode(raw))) params.set('study-' + k, v);
+			for (const [k, v] of Object.entries(decode(raw))) params.set('study-' + k, v);
 		} else {
 			let value = values.get(key)?.get(raw) ?? raw;
-			if (criteria.has(key)) value = value.replace(/^req:/, 'required-').replace(/^pref:/, 'preferred-').replace(/^ign:/, 'unused-');
+			if (criteria.has(key))
+				value = value
+					.replace(/^req:/, 'required-')
+					.replace(/^pref:/, 'preferred-')
+					.replace(/^ign:/, 'unused-');
 			params.append(name, value);
 		}
 	}

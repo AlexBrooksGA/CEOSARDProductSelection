@@ -4,7 +4,7 @@
 import { advice, decode, methods, role, label, signal } from './pilot';
 import { cases, chair, sources } from './chair';
 import { activeCriteria, describeCriterion } from './criteria';
-import {collectionFor,application,rationale} from './collections';
+import { collectionFor, application, rationale } from './collections';
 import type { ExplorerState } from './explorer';
 import { accessAction, assessmentLabel, revisitFact, spatialFact } from './facts';
 import { familyLabel } from './guidance';
@@ -72,17 +72,30 @@ export function buildSelectionSummary(input: SummaryInput): string {
 	);
 	lines.push(`Link (reproduces selections and criteria, not an immutable catalogue): ${input.shareUrl}`);
 	const purpose = input.purpose;
-	const collection=collectionFor(state.explore);
-	if (collection) lines.push(
-		'', methods.env + ' · ' + collection.theme + ' · ' + collection.title + ' · ' + (application(collection, state.application)?.name ?? 'All applications'),
-		'Illustrative pilot ' + chair.version + ' · unreviewed. Compare measurement type, site coverage and processing needs.',
-		...rationale(collection, state.application), collection.check,
-		'Specifications: ' + sources['CEOS Analysis Ready Data · Specifications']
-	);
-	if (state.way==='env' && state.study && !state.purpose) {
- const s=decode(state.study);
- lines.push('',methods.env+' · '+label('topic',s.topic!)+' · illustrative, unreviewed '+chair.version,'Catalogue browsing only. No verified measurement recommendation for this topic. Check application suitability independently.');
- }else if (state.way && state.way !== 'v2' && state.study && purpose) {
+	const collection = collectionFor(state.explore);
+	if (collection)
+		lines.push(
+			'',
+			methods.env +
+				' · ' +
+				collection.theme +
+				' · ' +
+				collection.title +
+				' · ' +
+				(application(collection, state.application)?.name ?? 'All applications'),
+			'Illustrative pilot ' + chair.version + ' · unreviewed. Compare measurement type, site coverage and processing needs.',
+			...rationale(collection, state.application),
+			collection.check,
+			'Specifications: ' + sources['CEOS Analysis Ready Data · Specifications']
+		);
+	if (state.way === 'env' && state.study && !state.purpose) {
+		const s = decode(state.study);
+		lines.push(
+			'',
+			methods.env + ' · ' + label('topic', s.topic!) + ' · illustrative, unreviewed ' + chair.version,
+			'Catalogue browsing only. No verified measurement recommendation for this topic. Check application suitability independently.'
+		);
+	} else if (state.way && state.way !== 'v2' && state.study && purpose) {
 		const s = decode(state.study);
 		const a = advice(state.way, s);
 		lines.push(
@@ -90,7 +103,9 @@ export function buildSelectionSummary(input: SummaryInput): string {
 			methods[state.way] + ' · ' + cases[s.subject!].name + ' · illustrative, unreviewed ' + chair.version,
 			'Measurement: ' + label('signal', signal(s)),
 			s.task ? 'Task: ' + label('task', s.task) : 'No task specified',
-			s.output ? 'Requested output: ' + label('output', s.output) + '. No finished layer has been verified.' : 'Review processing needs before interpreting observations.',
+			s.output
+				? 'Requested output: ' + label('output', s.output) + '. No finished layer has been verified.'
+				: 'Review processing needs before interpreting observations.',
 			'Comparison priority: ' + a.priority,
 			'Unresolved checks: ' + a.check,
 			'Next: ' + a.action,

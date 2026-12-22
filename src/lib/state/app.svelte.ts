@@ -6,24 +6,22 @@
  * session adapter (session.ts). Components consume derived domain results from here and
  * never implement their own matching rules.
  */
-import type { CqasSummary } from '$lib/domain/cqas';
-import type { MimSource, MimSummary, ProductVisual } from '$lib/domain/mim';
 import { getContext, setContext } from 'svelte';
-import { base } from '$app/paths';
-import { decode, discoveryTopic, encode, proposeStudy, type Study, type Way, type Method } from '$lib/domain/pilot';
-import { candidates, collectionFor, entryStage, application } from '$lib/domain/collections';
-import { productId, productPath } from '$lib/domain/product-links';
-import { addressParams, isSetting, publicAddress } from './addresses';
-
 import { goto } from '$app/navigation';
+import { base } from '$app/paths';
 import { page } from '$app/state';
 import { deduplicateProducts } from '$lib/domain/catalogue';
+import { candidates, collectionFor, entryStage, application } from '$lib/domain/collections';
+import type { CqasSummary } from '$lib/domain/cqas';
 import { criteriaFingerprint } from '$lib/domain/criteria';
 import { NEUTRAL_STATE, type ActiveSetting, clearCriteria, matchingCriteria, toFilterState, type ExplorerState } from '$lib/domain/explorer';
 import { MIM_SOURCE_TYPE } from '$lib/domain/facts';
 import { exclusions, metadataFilter, type Exclusion } from '$lib/domain/filters';
 import { groupAndSort } from '$lib/domain/matching';
+import type { MimSource, MimSummary, ProductVisual } from '$lib/domain/mim';
+import { decode, discoveryTopic, encode, proposeStudy, type Study, type Way, type Method } from '$lib/domain/pilot';
 import { presentResults, presentResult, type PresentedResult } from '$lib/domain/presentation';
+import { productId, productPath } from '$lib/domain/product-links';
 import {
 	buildCustomProfile,
 	customInputFromState,
@@ -52,8 +50,9 @@ import {
 	type PurposeAnswers
 } from '$lib/domain/purpose';
 import type { ProductNote } from '$lib/domain/summary';
-import { GUIDANCE } from '$lib/guidance';
 import type { Product, Profile, ProvenanceRow } from '$lib/domain/types';
+import { GUIDANCE } from '$lib/guidance';
+import { addressParams, isSetting, publicAddress } from './addresses';
 import { browserStorage, createSessionAdapter, emptySession, type AppliedPurpose, type SessionAdapter, type SessionData } from './session';
 import { hasMeaningfulState, parseUrlState, queryString } from './url';
 
@@ -200,20 +199,21 @@ export class AppStore {
 	}
 
 	collection = $derived(collectionFor(this.explorer.explore));
-	async explore(stage:string,interest?:string) {
-		this.switchReturn=null;
-		this.undo=null;
-		await this.patch(d=>{
-			d.way='env';
+	/** Open an environment stage or topic collection, leaving any guided study behind. */
+	async explore(stage: string, interest?: string) {
+		this.switchReturn = null;
+		this.undo = null;
+		await this.patch((d) => {
+			d.way = 'env';
 			delete d.guide;
 			delete d.study;
-			d.purpose=null;
-			d.guidanceVersion=null;
-			d.explore=stage;
-			d.application=interest;
-		},'push');
-		this.journeyOpen=entryStage(stage);
-		window.scrollTo(0,0);
+			d.purpose = null;
+			d.guidanceVersion = null;
+			d.explore = stage;
+			d.application = interest;
+		}, 'push');
+		this.journeyOpen = entryStage(stage);
+		window.scrollTo(0, 0);
 	}
 	way = $derived(this.explorer.guide ?? this.explorer.way ?? (this.explorer.purpose ? 'v2' : 'env'));
 	discovery = $derived(!this.explorer.purpose && this.explorer.study ? discoveryTopic(decode(this.explorer.study)) : undefined);
@@ -262,13 +262,12 @@ export class AppStore {
 			this.resetDraft();
 			if (notes) this.updateDraft({ notes });
 		} else if (!this.journeyOpen) {
-			if(this.collection){
- const c=this.collection;
- const subject=application(c,this.explorer.application)?.subject;
- this.saveStudy({...this.pilotDraft,priority:c.priority,topic:c.id,...(subject?{subject}:{})});
- }
- else if (this.discovery) this.saveStudy({...this.pilotDraft,...decode(this.explorer.study)});
-else if (this.study) this.saveStudy(this.study.answers);
+			if (this.collection) {
+				const c = this.collection;
+				const subject = application(c, this.explorer.application)?.subject;
+				this.saveStudy({ ...this.pilotDraft, priority: c.priority, topic: c.id, ...(subject ? { subject } : {}) });
+			} else if (this.discovery) this.saveStudy({ ...this.pilotDraft, ...decode(this.explorer.study) });
+			else if (this.study) this.saveStudy(this.study.answers);
 			else if (this.purposeAnswers) {
 				const a = this.purposeAnswers;
 				const subject = a.need === 'water-colour' ? 'aquatic' : a.theme === 'forests' && a.need === 'vegetation' ? 'forest' : undefined;
@@ -313,21 +312,23 @@ else if (this.study) this.saveStudy(this.study.answers);
 		delete previous.guide;
 		this.undo = { query: queryString(previous), label: 'Applied study', path: '/', purposeBefore: $state.snapshot(this.session.purpose.applied) };
 		this.updateSession((data) => {
-			data.purpose.applied = next.purpose ? {
-				answers,
-				key: next.purpose,
-				guidanceVersion: GUIDANCE.version,
-				mappingVersion: GUIDANCE.mapping_version,
-				appliedAt: new Date().toISOString(),
-				settings: currentJourneySettings(next)
-			} : null;
+			data.purpose.applied = next.purpose
+				? {
+						answers,
+						key: next.purpose,
+						guidanceVersion: GUIDANCE.version,
+						mappingVersion: GUIDANCE.mapping_version,
+						appliedAt: new Date().toISOString(),
+						settings: currentJourneySettings(next)
+					}
+				: null;
 			data.appliedCustomProfileId = null;
 			data.pilotDraft = encode(s);
 		});
 		await this.setExplorer(next, 'push', '/');
 		this.switchReturn = null;
 		this.journeyOpen = false;
-		this.announce(next.purpose?'Study applied. Compare the measurement groups and unresolved checks.':'Showing catalogue products. Suitability for this topic is unverified.');
+		this.announce(next.purpose ? 'Study applied. Compare the measurement groups and unresolved checks.' : 'Showing catalogue products. Suitability for this topic is unverified.');
 	}
 	async relax(name: keyof ExplorerState['criteria']) {
 		this.undo = { query: this.query, label: 'Relaxed requirement', path: '/' };
@@ -346,20 +347,22 @@ else if (this.study) this.saveStudy(this.study.answers);
 	available = $derived(this.explorer.includeMim ? this.allProducts.filter((p) => !this.linkedMimIds.has(p.id)) : this.curated);
 	criteria = $derived(matchingCriteria(this.explorer));
 	/** Criteria plus purpose: a change to either flags existing rationale and checks for review. */
-	fingerprint = $derived(`${criteriaFingerprint(this.explorer.criteria)}|purpose=${this.explorer.purpose ?? ''}${this.explorer.study ?? ''}${this.collection ? '|collection='+this.collection.id+'/'+(this.explorer.application??'') : ''}`);
+	fingerprint = $derived(
+		`${criteriaFingerprint(this.explorer.criteria)}|purpose=${this.explorer.purpose ?? ''}${this.explorer.study ?? ''}${this.collection ? '|collection=' + this.collection.id + '/' + (this.explorer.application ?? '') : ''}`
+	);
 	filterState = $derived(toFilterState(this.explorer));
 	metadataProducts = $derived(metadataFilter(this.available, this.filterState));
-	filtered = $derived(this.collection ? candidates(this.metadataProducts,this.collection,this.explorer.application) : this.metadataProducts);
+	filtered = $derived(this.collection ? candidates(this.metadataProducts, this.collection, this.explorer.application) : this.metadataProducts);
 	grouped = $derived(groupAndSort(this.filtered, { criteria: this.criteria }));
 	presented = $derived(presentResults(this.grouped, this.criteria));
 	// Keep out-of-filter discovery cards separate from matches, counts and study recommendations.
- alternatives = $derived.by(() => {
- if (this.filtered.length || !(this.explorer.purpose || this.discovery || this.collection)) return [];
- const criteria = matchingCriteria(NEUTRAL_STATE);
- const catalogue = metadataFilter(this.curated, toFilterState(NEUTRAL_STATE));
- return presentResults(groupAndSort(catalogue, { criteria }), criteria).sections.flatMap((section) => section.items);
- });
- presentedById = $derived(
+	alternatives = $derived.by(() => {
+		if (this.filtered.length || !(this.explorer.purpose || this.discovery || this.collection)) return [];
+		const criteria = matchingCriteria(NEUTRAL_STATE);
+		const catalogue = metadataFilter(this.curated, toFilterState(NEUTRAL_STATE));
+		return presentResults(groupAndSort(catalogue, { criteria }), criteria).sections.flatMap((section) => section.items);
+	});
+	presentedById = $derived(
 		Object.fromEntries(this.presented.sections.flatMap((section) => section.items.map((item) => [item.result.product.id, { item, section: section.key }]))) as Record<
 			string,
 			{ item: PresentedResult; section: string }
@@ -382,8 +385,9 @@ else if (this.study) this.saveStudy(this.study.answers);
 	outsideReasons(product: Product): Exclusion[] | null {
 		if (this.filtered.includes(product)) return null;
 		const reasons = exclusions(product, this.filterState);
-		if(this.collection && !candidates([product],this.collection,this.explorer.application).length)
-			reasons.push({kind:'family',reason:'Outside the selected application or collection for '+this.collection.title+'.'});
+		if (this.collection && !candidates([product], this.collection, this.explorer.application).length) {
+			reasons.push({ kind: 'family', reason: 'Outside the selected application or collection for ' + this.collection.title + '.' });
+		}
 		if (!this.explorer.includeMim && product.source_type === MIM_SOURCE_TYPE) {
 			reasons.unshift({ kind: 'source', reason: 'MIM records are not included in the current results.' });
 		}
@@ -716,7 +720,7 @@ else if (this.study) this.saveStudy(this.study.answers);
 		this.undo = { query: before, label: 'Applied your purpose', path: '/', purposeBefore };
 		this.journeyOpen = false;
 		this.switchReturn = null;
-		await this.setExplorer({ ...proposal.next, guide: undefined, study: undefined, explore:undefined, application:undefined, way: 'v2' }, 'push', '/');
+		await this.setExplorer({ ...proposal.next, guide: undefined, study: undefined, explore: undefined, application: undefined, way: 'v2' }, 'push', '/');
 		this.announce('Applied your purpose. Showing candidate products; your filters are now editable. Undo is available.');
 	}
 

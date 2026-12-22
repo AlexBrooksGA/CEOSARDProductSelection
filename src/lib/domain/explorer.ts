@@ -4,6 +4,7 @@
  */
 import { CRITERIA, NO_COVERAGE_REQUIREMENT, isActiveMode } from './criteria';
 import { ALL_FAMILIES, activeFromCriteria, type MetadataFilterState } from './filters';
+import type { Way } from './pilot';
 import type { CeosFilter, Criteria, CriterionMode, CriterionName } from './types';
 
 export interface ActiveSetting {
@@ -12,9 +13,9 @@ export interface ActiveSetting {
 }
 
 export interface ExplorerState {
-	look?: 'a'|'b';
-	way?: import('./pilot').Way;
-	guide?: import('./pilot').Way;
+	look?: 'a' | 'b';
+	way?: Way;
+	guide?: Way;
 	study?: string;
 	explore?: string;
 	application?: string;

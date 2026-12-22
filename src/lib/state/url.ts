@@ -3,7 +3,7 @@
  * See docs/STATE_CONTRACT.md. Notes, drafts, custom-profile definitions, credentials and
  * upstream responses are never encoded here.
  */
-import { collectionFor,entryStage,application } from '$lib/domain/collections';
+import { collectionFor, entryStage, application } from '$lib/domain/collections';
 import { isWay, decode, encode, unanswered, isDiscoveryCode, discoveryTopic } from '$lib/domain/pilot';
 import { COVERAGE_LEVELS, CRITERION_BY_NAME } from '$lib/domain/criteria';
 import { NEUTRAL_STATE, cloneState, type ExplorerState } from '$lib/domain/explorer';
@@ -250,18 +250,18 @@ export function parseUrlState(params: URLSearchParams): ParsedUrlState {
 	const study = params.get('study');
 	if (study) {
 		const s = decode(study);
-		if(way==='env' && !state.purpose && isDiscoveryCode(study))state.study=study;
-else if (state.purpose && isWay(way) && way !== 'v2' && s.subject && encode(s) === study && !unanswered(way, s) && !(way==='env' && discoveryTopic(s))) state.study = study;
+		if (way === 'env' && !state.purpose && isDiscoveryCode(study)) state.study = study;
+		else if (state.purpose && isWay(way) && way !== 'v2' && s.subject && encode(s) === study && !unanswered(way, s) && !(way === 'env' && discoveryTopic(s))) state.study = study;
 		else issues.push('Study version or answers unavailable. Your filters were kept.');
 	}
-	const explore=params.get('explore')??undefined;
-	if(explore && !state.purpose && !state.study){
-		const c=collectionFor(explore);
-		if(c || entryStage(explore) || explore==='all'){
-			state.explore=explore;
-			const selected=c && application(c,params.get('application')??undefined);
-			if(selected)state.application=selected.id;
-		}else issues.push('The linked collection is unavailable. Your filters were kept.');
+	const explore = params.get('explore') ?? undefined;
+	if (explore && !state.purpose && !state.study) {
+		const c = collectionFor(explore);
+		if (c || entryStage(explore) || explore === 'all') {
+			state.explore = explore;
+			const selected = c && application(c, params.get('application') ?? undefined);
+			if (selected) state.application = selected.id;
+		} else issues.push('The linked collection is unavailable. Your filters were kept.');
 	}
 	return { state, explicit, issues };
 }
@@ -269,8 +269,8 @@ else if (state.purpose && isWay(way) && way !== 'v2' && s.subject && encode(s) =
 /** True when the URL carries anything beyond the baseline version parameter. */
 export function hasMeaningfulState(parsed: ParsedUrlState): boolean {
 	// Topic-only studies need their method to serialise, even without filters.
- if(parsed.state.study)return true;
- // The C-QAS level of detail is a view preference, not explorer state.
+	if (parsed.state.study) return true;
+	// The C-QAS level of detail is a view preference, not explorer state.
 	return queryString({ ...parsed.state, look: undefined, way: undefined, guide: undefined, cqasDetail: NEUTRAL_STATE.cqasDetail }) !== `v=${URL_VERSION}`;
 }
 
@@ -287,11 +287,11 @@ export function serialiseUrlState(state: ExplorerState): URLSearchParams {
 	if (state.way) params.set('way', state.way);
 	if (state.look) params.set('look', state.look);
 	if (state.guide) params.set('guide', state.guide);
-	if(state.explore && !state.purpose && !state.study){
-		params.set('explore',state.explore);
-		if(state.application)params.set('application',state.application);
+	if (state.explore && !state.purpose && !state.study) {
+		params.set('explore', state.explore);
+		if (state.application) params.set('application', state.application);
 	}
-	if (state.study && (state.purpose || (state.way==='env' && isDiscoveryCode(state.study)))) params.set('study', state.study);
+	if (state.study && (state.purpose || (state.way === 'env' && isDiscoveryCode(state.study)))) params.set('study', state.study);
 	if (state.search.trim()) params.set('q', state.search);
 	if (state.family !== ALL_FAMILIES && FAMILY_TO_CODE[state.family]) params.set('fam', FAMILY_TO_CODE[state.family]!);
 	if (state.scope !== NEUTRAL_STATE.scope) params.set('scope', SCOPE_TO_CODE[state.scope]!);

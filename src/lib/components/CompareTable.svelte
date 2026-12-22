@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
-	import { advice, role,methods } from '$lib/domain/pilot';
+	import { advice, role, methods } from '$lib/domain/pilot';
 	import { buildComparison, OPTIONAL_GROUP_IDS } from '$lib/domain/comparison';
 	import { guidanceStatus, outputNote, purposeSentence } from '$lib/domain/purpose';
 	import type { Product } from '$lib/domain/types';
@@ -42,7 +42,7 @@
 		Technical: ['technical', 'access', 'instrument'], Assessment: ['assessment'],
 		Quality: ['quality'], Checks: ['requirements'], Sources: ['provenance']
 	};
-	const core = ['spatial','record-period','coverage','revisit','format','access','status'];
+	const core = ['spatial', 'record-period', 'coverage', 'revisit', 'format', 'access', 'status'];
 	let groups = $derived.by(() => {
 		const rows = allGroups.flatMap(group => group.rows);
 		const essentials = core.flatMap(id => rows.filter(row => row.id === id && row.cells.some(cell => cell.text || cell.link)));
@@ -90,7 +90,7 @@
 	$effect(() => {
 		void store.ensureProvenance(products.map((product) => product.id));
 	});
-	</script>
+</script>
 
 <div class="stack">
 	<div class="spread">
@@ -99,7 +99,7 @@
 				<button class="button small" aria-current={active === name ? 'location' : undefined}
 					disabled={!groups.some(group => group.section === name)} onclick={() => {
 						jump(name);
-						store.patch(draft => { draft.fields = name === 'Technical' ? ['technical','instrument'] : name === 'Sources' ? ['provenance'] : []; });
+						store.patch(draft => { draft.fields = name === 'Technical' ? ['technical', 'instrument'] : name === 'Sources' ? ['provenance'] : []; });
 					}}>{name}</button>
 			{/each}
 		</div>
@@ -118,7 +118,6 @@
 						<th scope="col">
 							<a href={store.href(`/products/${encodeURIComponent(product.id)}`)}>{product.product_name}</a>
 							<span class="small secondary col-provider">{product.provider ?? 'Provider not reported'}</span>
-							
 							<button type="button" class="button small plain" onclick={() => store.toggleCompare(product.id)}>×<span class="visually-hidden">Remove column {product.product_name} (stays on shortlist)</span></button>
 						</th>
 					{/each}
@@ -127,22 +126,21 @@
 			{#each groups as group (group.id)}
 				<tbody data-section={group.section}>
 					{#if store.study && group.id === 'requirements' && !differences}
-				{@const {method,answers}=store.study}
-				{@const a=advice(method,answers)}
-				
-					<tr class="group-row"><th scope="colgroup" colspan={products.length+1}>{methods[method]} · {a.priority} {a.check}</th></tr>
-					<tr><th scope="row">Pilot interpretation · unreviewed</th>
-						{#each products as p}<td>{role(method,answers,p).join(' · ')} {#if method==='measure'}{store.presentProduct(p).reasons.map(r=>r.text).join(' ')||'No limits supplied. Check the reported values below.'}{:else}{store.presentProduct(p).headline}{/if}</td>{/each}
-					</tr>
-				
-			{/if}
-			
-					{#if group.title}<tr class="group-row">
-						<th scope="colgroup" colspan={products.length + 1}>
-							<span class="group-title">{group.title}</span>
-							<span class="small secondary group-description">{group.description}</span>
-						</th>
-					</tr>{/if}
+						{@const { method, answers } = store.study}
+						{@const a = advice(method, answers)}
+						<tr class="group-row"><th scope="colgroup" colspan={products.length + 1}>{methods[method]} · {a.priority} {a.check}</th></tr>
+						<tr><th scope="row">Pilot interpretation · unreviewed</th>
+							{#each products as p}<td>{role(method, answers, p).join(' · ')} {#if method === 'measure'}{store.presentProduct(p).reasons.map((r) => r.text).join(' ') || 'No limits supplied. Check the reported values below.'}{:else}{store.presentProduct(p).headline}{/if}</td>{/each}
+						</tr>
+					{/if}
+					{#if group.title}
+						<tr class="group-row">
+							<th scope="colgroup" colspan={products.length + 1}>
+								<span class="group-title">{group.title}</span>
+								<span class="small secondary group-description">{group.description}</span>
+							</th>
+						</tr>
+					{/if}
 					{#each group.rows as row (row.id)}
 						{@const shared = row.cells.every(c => c.detail === row.cells[0]?.detail) ? row.cells[0]?.detail : null}
 						<tr class:differs={row.differs}>
@@ -155,26 +153,26 @@
 							{#if row.cells.every(cell => !cell.text && !cell.link && !cell.links?.length && cell.missingText === row.cells[0]?.missingText)}
 								<td colspan={products.length}><span class="missing">{row.cells[0]?.missingText ?? 'Not established in this catalogue'}</span></td>
 							{:else}
-							{#each row.cells as cell, index (index)}
-								{@const short = group.id === 'essentials' && cell.text ? brief(row.label, cell.text) : cell.text}
-								<td>
-									{#if cell.text}
-										<span class={cell.state ? `state ${cell.state}` : ''}>{cell.state === 'met' ? '✓ ' : cell.state === 'outside' ? '△ ' : cell.state === 'unknown' ? '? ' : ''}{short}</span>{#if cell.mim}<MimMark />{/if}
-										{#each cell.lines ?? [] as line (line)}<span class="detail">{line}</span>{/each}
-									{:else}
-										<span class="missing">{cell.missingText ?? 'Not established in this catalogue'}</span>
-									{/if}
-									{#if row.id === 'cqas' && cell.detail}
-										<span class="detail small secondary">{cell.detail}</span>
-									{:else if short !== cell.text || (cell.detail && !shared)}
-										<details class="detail small secondary"><summary>Details</summary>{short !== cell.text ? cell.text : ''} {shared ? '' : cell.detail}</details>
-									{/if}
-									{#if cell.link}<span class="detail"><ExternalLink href={cell.link.url} class="button small">{cell.link.label}<span class="visually-hidden"> for {products[index]?.product_name}</span></ExternalLink></span>{/if}
-									{#if cell.links?.length}
-										<span class="detail small">{#each cell.links as link, i (link.url)}{#if i}<span aria-hidden="true">&nbsp;·&nbsp;</span>{/if}{#if link.internal}<a href={link.url}>{link.label}<span class="visually-hidden"> for {products[index]?.product_name}</span></a>{:else}<ExternalLink href={link.url}>{link.label}<span class="visually-hidden"> for {products[index]?.product_name}</span></ExternalLink>{/if}{/each}</span>
-									{/if}
-								</td>
-							{/each}
+								{#each row.cells as cell, index (index)}
+									{@const short = group.id === 'essentials' && cell.text ? brief(row.label, cell.text) : cell.text}
+									<td>
+										{#if cell.text}
+											<span class={cell.state ? `state ${cell.state}` : ''}>{cell.state === 'met' ? '✓ ' : cell.state === 'outside' ? '△ ' : cell.state === 'unknown' ? '? ' : ''}{short}</span>{#if cell.mim}<MimMark />{/if}
+											{#each cell.lines ?? [] as line (line)}<span class="detail">{line}</span>{/each}
+										{:else}
+											<span class="missing">{cell.missingText ?? 'Not established in this catalogue'}</span>
+										{/if}
+										{#if row.id === 'cqas' && cell.detail}
+											<span class="detail small secondary">{cell.detail}</span>
+										{:else if short !== cell.text || (cell.detail && !shared)}
+											<details class="detail small secondary"><summary>Details</summary>{short !== cell.text ? cell.text : ''} {shared ? '' : cell.detail}</details>
+										{/if}
+										{#if cell.link}<span class="detail"><ExternalLink href={cell.link.url} class="button small">{cell.link.label}<span class="visually-hidden"> for {products[index]?.product_name}</span></ExternalLink></span>{/if}
+										{#if cell.links?.length}
+											<span class="detail small">{#each cell.links as link, i (link.url)}{#if i}<span aria-hidden="true">&nbsp;·&nbsp;</span>{/if}{#if link.internal}<a href={link.url}>{link.label}<span class="visually-hidden"> for {products[index]?.product_name}</span></a>{:else}<ExternalLink href={link.url}>{link.label}<span class="visually-hidden"> for {products[index]?.product_name}</span></ExternalLink>{/if}{/each}</span>
+										{/if}
+									</td>
+								{/each}
 							{/if}
 						</tr>
 					{/each}
@@ -195,15 +193,20 @@
 	.table-scroll {
 		/* Positioned so visually hidden text inside cells cannot escape the scroll region. */
 		position: relative;
-		overflow: auto; max-height: 76dvh; scroll-padding-top: 120px;
+		overflow: auto;
+		max-height: 76dvh;
+		scroll-padding-top: 120px;
 		border: 1px solid var(--line);
 		border-radius: var(--radius-card);
 		background: var(--panel);
 	}
 	.compare {
 		width: 100%;
-		min-width: 740px; overflow-wrap: anywhere;
-		border-collapse: separate; border-spacing: 0; table-layout: fixed;
+		min-width: 740px;
+		overflow-wrap: anywhere;
+		border-collapse: separate;
+		border-spacing: 0;
+		table-layout: fixed;
 		font-size: 0.92rem;
 	}
 	caption {
@@ -260,7 +263,6 @@
 		font-weight: 400;
 		margin-top: 2px;
 	}
-	
 	tr.differs th[scope='row'] {
 		box-shadow: inset 3px 0 0 var(--diff-bar);
 	}
