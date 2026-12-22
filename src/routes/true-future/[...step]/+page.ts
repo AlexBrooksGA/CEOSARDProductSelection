@@ -5,8 +5,8 @@ import type { PageLoad } from './$types';
 
 export const load: PageLoad = ({ params, url }) => {
 	const step = params.step || 'start';
-	// Addresses from the first version of the lessons still work.
-	if (Object.hasOwn(moved, step)) redirect(308, `${base}/true-future/${moved[step]}${url.search}`);
+	// Addresses from earlier versions of the lessons still work.
+	if (Object.hasOwn(moved, step)) redirect(308, `${base}/true-future${moved[step] === 'start' ? '' : '/' + moved[step]}${url.search}`);
 	if (!isStep(step) || params.step === 'start') error(404, 'This True Future activity could not be found.');
 	return { step };
 };

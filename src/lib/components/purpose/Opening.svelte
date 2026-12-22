@@ -267,7 +267,7 @@
 								<path d="M16 8Q10 4 2 6V25Q10 23 16 27Q22 23 30 25V6Q22 4 16 8V27" />
 							</svg>
 							<span><strong>True Future</strong> <small>Students and teachers</small>
-								<span class="description">Did the forest come back? Find out from space</span>
+								<span class="description">What on Earth made this? Pick a strange picture</span>
 							</span>
 							<span class="arrow" aria-hidden="true">→</span>
 						</a>

@@ -12,9 +12,15 @@ export const sources = [
 	{
 		title: 'Kansas',
 		links: [
-			['Crop circles in Kansas', 'https://science.nasa.gov/earth/earth-observatory/crop-circles-in-kansas-5772/']
+			['Crop circles in Kansas', 'https://science.nasa.gov/earth/earth-observatory/crop-circles-in-kansas-5772/'],
+			['NAIP plane photos', 'https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip']
 		],
-		credit: 'NASA Earth Observatory. Terra ASTER, 24 June 2001. NASA/GSFC/METI/ERSDAC/JAROS and the US/Japan ASTER Science Team.'
+		credit: 'From space: contains modified Copernicus Sentinel data 2023. Sentinel-2, 16 June, 14 July and 18 August 2023. From a plane: USDA NAIP, 16 June 2023. Pink and orange soil is toned down to sand.'
+	},
+	{
+		title: 'Kansas, 1975 and 2023',
+		links: [['Landsat 2', 'https://www.usgs.gov/landsat-missions/landsat-2']],
+		credit: 'Landsat 2, 10 August 1975, courtesy of USGS, moved about 480 metres to line up with Sentinel-2, 18 August 2023. Landsat 2 had no blue band, so both use the same simulated colours. We counted the round fields by eye, and no expert has checked the count yet.'
 	},
 	{
 		title: 'East Greenland',
@@ -30,7 +36,7 @@ export const sources = [
 			['Mangroves in Myanmar', 'https://science.nasa.gov/earth/earth-observatory/a-global-rebound-for-mangroves/'],
 			['Landsat surface reflectance', 'https://www.usgs.gov/landsat-missions/landsat-surface-reflectance']
 		],
-		credit: 'Landsat 5, 14 February 2010, and Landsat 9, 2 February 2026. Collection 2 Level-2, courtesy of USGS. Both use the same colour settings. Greenness is mean NDVI × 100. Patch A is an 840 m square, and your own spots average about 900 m.'
+		credit: 'Landsat 5, 14 February 2010, and Landsat 9, 2 February 2026. Collection 2 Level-2, courtesy of USGS. Both use the same colour settings, with pink and orange soil toned down to sand. Greenness is mean NDVI × 100. Patch A is an 840 m square, and your own spots average about 900 m.'
 	},
 	{
 		title: 'Palaw, the haze test',
@@ -41,6 +47,11 @@ export const sources = [
 		title: 'Greenland Sea ice',
 		links: [['AMSR2 sea ice maps', 'https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/']],
 		credit: 'Contains modified Copernicus Sentinel data 2026. Sentinel-1C, HH polarisation, 25 January 2026. Coloured blue, evened out across its width and flipped so east is right. Ice cover from the University of Bremen’s AMSR2 product (Spreen et al., 2008).'
+	},
+	{
+		title: 'Keta and Manndalen',
+		links: [['Google Earth Timelapse', 'https://earthengine.google.com/timelapse/']],
+		credit: 'Contains modified Copernicus Sentinel data 2023. Keta, Ghana, on 14 December 2023, with its soil toned down. Manndalen, Norway, on 20 August 2023.'
 	},
 	{
 		title: 'Bergen',
@@ -86,9 +97,10 @@ export const investigations = [
 ] as const;
 
 export const lessons = [
-	['fields', 'Why are these fields round?', 'Ask pairs to spot a repeated shape in Kansas, then predict what causes it before trying the pencil model.'],
-	['ice', 'Could you count every piece of ice?', 'Pairs predict the ice cover after a floe splits. Ask why a larger picture might still hide the number of pieces.'],
+	['ask', 'Ask anything', 'Students type any question. Three prompts help them turn it into one they can check, and a record sheet prints on A4.'],
+	['compare', 'Were they always here?', 'A finished example to show first. Slide between 1975 and 2023, count the round fields, then ask what might be wrong.'],
+	['ice', 'Could you count every piece of ice?', 'Pairs predict what happens to the ice cover when a floe splits. Ask why a percentage can hide the number of pieces.'],
 	['slope-site', 'Is this mountain moving?', 'Students plot radar readings and decide which slope to visit. Add graph paper if you have it.'],
-	['careers', 'Six jobs, six decisions', 'Choose one job. Look for a change in metres, a trend in millimetres or two records that disagree.'],
+	['pictures', 'Pick a strange picture', 'Five stories and four quick puzzles, about two minutes each. Most name the job behind them.'],
 	['satellite-basics', 'How does a satellite make an image?', 'Follow the light from the Sun to the pixel, then switch colour bands on and off.']
 ] as const;

@@ -7,5 +7,5 @@
 <section class="frame page">
 	<h1>{page.status} · Activity unavailable</h1>
 	<p>{page.error?.message}</p>
-	<a href={lesson('start')}>Return to Start</a>
+	<a href={lesson('start')}>Return to Explore</a>
 </section>

@@ -109,5 +109,5 @@ The study key records the framework priority, topic, case, focus, task, output, 
 |---|---|---|
 | `ceos-ard:product-layout:v1` | `localStorage` | `new` when the new product layout is chosen; absent otherwise. Shared by all tabs. |
 | `true-future.answers.v1` | `sessionStorage` | Words typed in True Future. |
-| `true-future.choices.v1` | `sessionStorage` | True Future votes, marked places and poster settings. |
+| `true-future.choices.v1` | `sessionStorage` | True Future guesses, votes, marked places and poster settings. |
 | `true-future.discover.v1` | `sessionStorage` | The Discover address to return to from the lessons. |

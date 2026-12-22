@@ -129,13 +129,13 @@ patch('src/routes/products/[id]/+page.svelte', [
 
 // The artifact host passes only a plain #name into the page. Let #trust, or any other step, open that screen.
 patch('src/routes/+layout.svelte', [
-	["	import { afterNavigate } from '$app/navigation';", "	import { afterNavigate, goto } from '$app/navigation';\n	import { base } from '$app/paths';\n	import { isStep } from '$lib/true-future/journey';"],
+	["	import { afterNavigate } from '$app/navigation';", "	import { afterNavigate, goto } from '$app/navigation';\n	import { base } from '$app/paths';\n	import { isStep, moved } from '$lib/true-future/journey';"],
 	[
 		"	onMount(() => {",
 		`	function openNamedStep() {
 		const name = location.hash.slice(1);
 		if (name === 'true-future' || name === 'start') void goto(base + '/true-future', { replaceState: true });
-		else if (isStep(name)) void goto(base + '/true-future/' + name, { replaceState: true });
+		else if (isStep(name) || Object.hasOwn(moved, name)) void goto(base + '/true-future/' + name, { replaceState: true });
 	}
 	onMount(() => {
 		addEventListener('hashchange', openNamedStep);
@@ -208,7 +208,7 @@ const relative = (text) =>
 		.replaceAll('href="/favicon.svg"', 'href="data:image/svg+xml,' + encodeURIComponent(readFileSync(resolve(OUT, 'favicon.svg'), 'utf8')) + '"')
 		.replace(/base: ""/, 'base: new URL(".", location).pathname.slice(0, -1)');
 const SEARCH =
-	'A prototype for finding, shortlisting and comparing satellite datasets assessed as CEOS Analysis Ready Data. Its True Future section is a satellite detective case for students: slide between two dates, vote on how much change was haze, write three sentences and make a poster. It also has careers puzzles and a lesson plan for teachers.';
+	'A prototype for finding, shortlisting and comparing satellite datasets assessed as CEOS Analysis Ready Data. Its True Future section is for students: guess what made a strange satellite picture, go closer to find out, then ask any question, shape it into one they can check and make a poster. It also has five picture stories, quick puzzles and a lesson plan for teachers.';
 const headTags = relative(head)
 	.replace(/<meta charset="utf-8" \/>|<meta name="viewport"[^>]*>|<title>[^<]*<\/title>/g, '')
 	.trim();

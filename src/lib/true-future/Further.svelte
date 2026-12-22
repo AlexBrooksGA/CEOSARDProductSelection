@@ -32,7 +32,7 @@
 		</div>
 	</div>
 {:else}
-	<p class="lead">The satellite pictures and site photographs are real, and so are the greenness and ice measurements. The diagrams are illustrations. The beach, slope and habitat exercises use invented data.</p>
+	<p class="lead">The satellite pictures and site photographs are real, and so are the greenness and ice measurements. The drawings are illustrations, and the finished example shows made-up student answers. The beach, slope and habitat exercises use invented data.</p>
 	<div class="grid credits">
 		{#each sources as source}
 			<section>
@@ -62,7 +62,7 @@
 	.project span { margin-left: auto; color: var(--gold); }
 	.links { display: grid; gap: 14px; }
 	.links p, section p { font-weight: 400; margin-top: 6px; }
-	.credits { gap: 20px 36px; grid-auto-flow: column; grid-template-rows: repeat(5, auto); }
+	.credits { gap: 20px 36px; grid-auto-flow: column; grid-template-rows: repeat(6, auto); }
 	.row { display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: baseline; justify-content: space-between; }
 	.row h2 { font-size: 1.13rem; margin-right: auto; }
 	@media (max-width: 800px) {

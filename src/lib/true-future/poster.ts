@@ -1,29 +1,85 @@
 import { art } from './links';
 import { frame, patchA } from './palaw';
-import { certainty } from './replies';
+import type { PosterOf, Prompt } from './work.svelte';
+
+type Size = { width: number; height: number };
+export type Language = 'en' | 'es' | 'no';
+export const sizes = { print: { width: 2480, height: 3508 }, phone: { width: 1080, height: 1920 } } as const;
+/** Part of a source picture, in its own pixels. */
+type Crop = { x: number; y: number; w: number; h: number };
+export type Pair = { before: string; after: string; labels: readonly [string, string]; size: Size; crop: Crop };
+type Line = { id: Prompt; lead?: 'notice' | 'think' | 'check'; value: string; hint: string };
+export type Kind = { headline: Line; found: Line; lines: readonly Line[]; pair?: Pair; credit: string };
+
+/** What each poster prints, and which of the student's answers it takes. A value here stands until they type their own. */
+export const kinds: Record<PosterOf, Kind> = {
+	circles: {
+		headline: { id: 'circlesHeadline', value: 'Were they always here?', hint: 'Your question' },
+		found: { id: 'circlesFound', value: 'No. Round fields went from 3 to more than 70.', hint: 'What did you find out?' },
+		lines: [{ id: 'circlesCheck', lead: 'check', value: 'the 1975 picture is blurrier. I’d ask someone who farmed here then.', hint: 'what might have fooled you' }],
+		pair: { before: 'kansas-1975.webp', after: 'kansas-2023.webp', labels: ['1975', '2023'], size: { width: 2000, height: 1125 }, crop: { x: 759, y: 442, w: 363, h: 517 } },
+		credit: 'Kansas, USA · Landsat 2, 10 Aug 1975, courtesy of USGS · Contains modified Copernicus Sentinel data, 18 Aug 2023 · Simulated colour · Made with True Future'
+	},
+	forest: {
+		headline: { id: 'headline', value: 'Did the forest come back?', hint: 'Your question' },
+		found: { id: 'forestFound', value: `Greenness here went from ${patchA.before} to ${patchA.after} out of 100.`, hint: 'What did you find out?' },
+		lines: [
+			{ id: 'notice', lead: 'notice', value: '', hint: 'what changed between the two dates' },
+			{ id: 'think', lead: 'think', value: '', hint: 'why it changed' },
+			{ id: 'check', lead: 'check', value: '', hint: 'what could prove you wrong' }
+		],
+		pair: { before: 'palaw-2010.webp', after: 'palaw-2026.webp', labels: ['2010', '2026'], size: frame, crop: { x: patchA.x - 235, y: patchA.y - 320, w: 470, h: 669 } },
+		credit: 'Palaw, Myanmar · Landsat 5, 14 Feb 2010 · Landsat 9, 2 Feb 2026 · Collection 2, courtesy of USGS · Made with True Future'
+	},
+	own: {
+		headline: { id: 'asked', value: '', hint: 'Your question' },
+		found: { id: 'found', value: '', hint: 'What did you find out?' },
+		lines: [{ id: 'doubt', lead: 'check', value: '', hint: 'what might have fooled you' }],
+		credit: 'Made with True Future'
+	}
+};
+
+/** The poster's own fixed words. A student's sentences stay as they were typed. */
+export const fixed = {
+	en: { notice: 'I noticed', think: 'I think', check: 'I would check:', question: 'My question for a space agency leader:', by: 'By', group: 'Class', stick: 'Draw or stick your picture here' },
+	es: { notice: 'Noté que', think: 'Creo que', check: 'Comprobaría:', question: 'Mi pregunta:', by: 'Por', group: 'Clase', stick: 'Dibuja o pega tu imagen aquí' },
+	no: { notice: 'Jeg så at', think: 'Jeg tror at', check: 'Jeg ville sjekket:', question: 'Spørsmålet mitt:', by: 'Av', group: 'Klasse', stick: 'Tegn eller lim inn bildet ditt her' }
+} as const;
 
 export type Poster = {
 	headline: string;
-	/** What the student noticed, thinks and would check, in that order. */
-	lines: readonly string[];
+	found: string;
+	lines: readonly { lead: string; text: string }[];
 	question: string;
 	name: string;
-	sure: number;
-	language: 'en' | 'es' | 'no';
+	group: string;
+	/** How sure the student is, from the forest story. */
+	sure?: string;
+	language: Language;
+	credit: string;
+	pair?: Pair;
+	/** The student's own picture. It never leaves the page. */
+	picture?: ImageBitmap;
 };
-type Size = { width: number; height: number };
-export const sizes = { print: { width: 2480, height: 3508 }, phone: { width: 1080, height: 1920 } } as const;
-/** The poster's own fixed words. A student's sentences stay as they were typed. */
-const words = {
-	en: { headline: 'Did the forest come back?', measured: 'Greenness here went from {a} to {b} out of 100.', ask: 'My question', by: 'By', sure: true, leads: ['I noticed', 'I think', 'I would check'] },
-	es: { headline: '¿Volvió el bosque?', measured: 'Aquí el verdor pasó de {a} a {b} sobre 100.', ask: 'Mi pregunta', by: 'Por', sure: false, leads: ['Noté que', 'Creo que', 'Comprobaría'] },
-	no: { headline: 'Kom skogen tilbake?', measured: 'Her gikk grønnheten fra {a} til {b} av 100.', ask: 'Spørsmålet mitt', by: 'Av', sure: false, leads: ['Jeg så at', 'Jeg tror at', 'Jeg ville sjekket'] }
-};
-const credit = 'Palaw, Myanmar · Landsat 5, 14 Feb 2010 · Landsat 9, 2 Feb 2026 · Collection 2, courtesy of USGS · Made with True Future';
-const night = '#041d2c', gold = '#ffda88', leaf = '#b5f696';
 
-const said = ({ lines, language }: Pick<Poster, 'lines' | 'language'>) =>
-	lines.map((text, i) => ({ lead: words[language].leads[i]!, text: text.trim() })).filter(({ text }) => text);
+/** Put one student's answers on one kind of poster. */
+export function makePoster(of: PosterOf, answers: Partial<Record<Prompt, string>>, language: Language, sure?: string, picture?: ImageBitmap): Poster {
+	const kind = kinds[of], t = fixed[language];
+	const text = ({ id, value }: Line) => (answers[id] ?? value).trim();
+	return {
+		headline: text(kind.headline),
+		found: text(kind.found),
+		lines: kind.lines.map((line) => ({ lead: line.lead ? t[line.lead] : '', text: text(line) })).filter((line) => line.text),
+		question: answers.question?.trim() ?? '',
+		name: answers.name?.trim() ?? '',
+		group: answers.group?.trim() ?? '',
+		sure: of === 'forest' && language === 'en' && (answers.think?.trim() || answers.notice?.trim()) ? sure : undefined,
+		language,
+		credit: kind.credit,
+		pair: kind.pair,
+		picture: kind.pair ? undefined : picture
+	};
+}
 
 const bitmaps = new Map<string, Promise<ImageBitmap>>();
 function bitmap(name: string) {
@@ -69,141 +125,110 @@ function wrap(ctx: Ctx, text: string, width: number, most = 99) {
 	return lines;
 }
 
-/** Draw the poster on a canvas of any size. The preview and the saved file use the same drawing. */
+const fonts = () => Promise.all([document.fonts?.load('600 40px "Space Grotesk"'), document.fonts?.load('400 40px "Space Grotesk"'), document.fonts?.load('400 20px "Space Mono"')]);
+const night = '#041d2c', cream = '#f3eee2', ink = '#16233f', soft = '#4a5468';
+
+/** Fill a box with part of a picture, keeping its shape. */
+function cover(ctx: Ctx, image: ImageBitmap, from: Crop, x: number, y: number, w: number, h: number) {
+	const scale = Math.max(w / from.w, h / from.h), sw = w / scale, sh = h / scale;
+	// Near an edge, slide the crop back inside the picture.
+	const sx = Math.min(Math.max(0, from.x + (from.w - sw) / 2), Math.max(0, image.width - sw)), sy = Math.min(Math.max(0, from.y + (from.h - sh) / 2), Math.max(0, image.height - sh));
+	ctx.drawImage(image, sx, sy, sw, sh, x, y, w, h);
+}
+
+/** Draw the poster on a canvas of any size. The words shrink to fit, so a long answer is never cut off. */
 export async function drawPoster(canvas: HTMLCanvasElement, { width: w, height: h }: Size, poster: Poster) {
-	const [before, after] = await Promise.all([bitmap('palaw-2010.webp'), bitmap('palaw-2026.webp'), document.fonts?.load('600 40px "Space Grotesk"'), document.fonts?.load('400 40px "Space Grotesk"'), document.fonts?.load('400 20px "Space Mono"')]);
+	const { pair } = poster;
+	const [before, after] = await Promise.all([pair && bitmap(pair.before), pair && bitmap(pair.after), fonts()]);
 	canvas.width = w;
 	canvas.height = h;
 	const ctx = canvas.getContext('2d')!;
-	const u = w / 490, pad = 28 * u, t = words[poster.language];
-	ctx.fillStyle = night;
+	const u = w / 478, pad = 26 * u, room = w - pad * 2, t = fixed[poster.language];
+	ctx.fillStyle = cream;
 	ctx.fillRect(0, 0, w, h);
 
-	// The question band, measured first so the rest can sit on it.
-	const question = poster.question.trim();
-	font(ctx, 25 * u);
-	const asked = question ? wrap(ctx, question, w - pad * 2, 3) : [];
-	font(ctx, 8.6 * u, 400, true);
-	const spoken = said(poster);
-	const signed = [poster.name.trim() && `${t.by} ${poster.name.trim()}`, t.sure && spoken.length && certainty(poster.sure), credit].filter(Boolean).join(' · ');
-	const small = wrap(ctx, signed, w - pad * 2, 3);
-	const band = 18 * u + (asked.length ? 16 * u + asked.length * 28 * u : 0) + small.length * 12.5 * u + 12 * u;
-	const top = h - band;
-
-	// Words above the band, from the bottom up.
-	const headline = poster.headline.trim() || t.headline;
-	let size = 80 * u, big: string[] = [];
-	for (; size > 34 * u; size -= 3 * u) {
-		font(ctx, size);
-		big = wrap(ctx, headline, w - pad * 2);
-		const widest = Math.max(...headline.split(/\s+/).map((word) => ctx.measureText(word).width));
-		if (big.length <= 3 && widest <= w - pad * 2) break;
+	const small = 7.4 * u;
+	font(ctx, small, 400, true);
+	const credit = wrap(ctx, poster.credit, room, 4);
+	const body = [...poster.lines, ...(poster.question ? [{ lead: t.question, text: poster.question }] : [])];
+	const least = h * 0.34;
+	// Start large and step down until the words leave enough height for the picture.
+	let k = 1, headline: string[] = [], found: string[] = [], lines: string[][] = [], big = 0, mid = 0, low = 0, top = 0;
+	for (; k > 0.3; k -= 0.02) {
+		big = 66 * u * k; mid = 23 * u * Math.max(k, 0.62); low = 17 * u * Math.max(k, 0.6);
+		font(ctx, big);
+		headline = poster.headline ? wrap(ctx, poster.headline, room) : [];
+		const widest = Math.max(0, ...poster.headline.split(/\s+/).map((word) => ctx.measureText(word).width));
+		font(ctx, mid);
+		found = poster.found ? wrap(ctx, poster.found, room) : [];
+		font(ctx, low, 400);
+		lines = body.map(({ lead, text }) => wrap(ctx, (lead ? lead + ' ' : '') + text, room));
+		const height = 24 * u + headline.length * big * 0.98 + 12 * u + found.length * mid * 1.27 + lines.reduce((sum, rows) => sum + rows.length * low * 1.42 + 9 * u, 0) + 40 * u + credit.length * small * 1.45 + 18 * u;
+		top = h - height;
+		if (top >= least && widest <= room && headline.length <= 4) break;
 	}
-	const measured = t.measured.replace('{a}', String(patchA.before)).replace('{b}', String(patchA.after));
-	let body = 17 * u, blocks: { lead: string; lines: string[] }[] = [];
-	for (; body > 10 * u; body -= 0.5 * u) {
-		blocks = [{ lead: '', text: measured }, ...spoken].map(({ lead, text }) => {
-			font(ctx, body, 400);
-			return { lead, lines: wrap(ctx, (lead ? lead + ' ' : '') + text.trim(), w - pad * 2) };
+	top = Math.max(least * 0.7, Math.min(top, h * 0.62));
+
+	if (pair && before && after) {
+		const gap = 4 * u, half = (w - gap) / 2;
+		ctx.fillStyle = '#fff';
+		ctx.fillRect(0, 0, w, top);
+		cover(ctx, before, pair.crop, 0, 0, half, top);
+		cover(ctx, after, pair.crop, half + gap, 0, half, top);
+		font(ctx, 20 * u);
+		ctx.textBaseline = 'middle';
+		pair.labels.forEach((label, i) => {
+			const wide = ctx.measureText(label).width + 20 * u, x = i ? w - 16 * u - wide : 16 * u, y = top - 38 * u;
+			ctx.fillStyle = night;
+			ctx.fillRect(x, y, wide, 28 * u);
+			ctx.fillStyle = '#fff';
+			ctx.fillText(label, x + 10 * u, y + 14.5 * u);
 		});
-		if (blocks.reduce((sum, { lines }) => sum + lines.length * body * 1.32 + body * 0.4, 0) < h * 0.27) break;
+	} else if (poster.picture) cover(ctx, poster.picture, { x: 0, y: 0, w: poster.picture.width, h: poster.picture.height }, 0, 0, w, top);
+	else {
+		ctx.fillStyle = '#fffdf8';
+		ctx.fillRect(0, 0, w, top);
+		ctx.strokeStyle = '#c4b99d';
+		ctx.lineWidth = 2 * u;
+		ctx.setLineDash([9 * u, 7 * u]);
+		ctx.strokeRect(16 * u, 16 * u, w - 32 * u, top - 32 * u);
+		ctx.setLineDash([]);
+		ctx.fillStyle = '#635c49';
+		ctx.textAlign = 'center';
+		ctx.textBaseline = 'middle';
+		font(ctx, 17 * u, 400);
+		ctx.fillText(t.stick, w / 2, top / 2);
+		ctx.textAlign = 'left';
 	}
-	const bodyHeight = blocks.reduce((sum, { lines }) => sum + lines.length * body * 1.32 + body * 0.4, 0);
-	const bodyTop = top - 18 * u - bodyHeight;
-	const headTop = bodyTop - 14 * u - big.length * size * 0.92;
-
-	// Two dates, one place. Patch A sits above the headline.
-	const scale = Math.max(1.06 * u * 0.92, (w * 0.62) / patchA.x, (h * 0.8) / frame.height);
-	const x = w * 0.47 - patchA.x * scale, y = Math.min(h * 0.27, headTop * 0.62) - patchA.y * scale;
-	const picture = (image: ImageBitmap) => ctx.drawImage(image, x, y, frame.width * scale, frame.height * scale);
-	picture(after);
-	ctx.save();
-	ctx.beginPath();
-	ctx.moveTo(0, 0);
-	ctx.lineTo(w * 0.6, 0);
-	ctx.lineTo(w * 0.34, h);
-	ctx.lineTo(0, h);
-	ctx.clip();
-	picture(before);
-	ctx.restore();
-	ctx.strokeStyle = '#fff';
-	ctx.lineWidth = 4 * u;
-	ctx.beginPath();
-	ctx.moveTo(w * 0.6, 0);
-	ctx.lineTo(w * 0.34, h);
-	ctx.stroke();
-	const fade = ctx.createLinearGradient(0, headTop - 90 * u, 0, bodyTop);
-	fade.addColorStop(0, '#041d2c00');
-	fade.addColorStop(0.62, '#041d2cd0');
-	fade.addColorStop(1, night);
-	ctx.fillStyle = fade;
-	ctx.fillRect(0, headTop - 90 * u, w, h);
-	const sky = ctx.createLinearGradient(0, 0, 0, 110 * u);
-	sky.addColorStop(0, '#021625a0');
-	sky.addColorStop(1, '#02162500');
-	ctx.fillStyle = sky;
-	ctx.fillRect(0, 0, w, 110 * u);
 
 	ctx.textBaseline = 'alphabetic';
-	ctx.fillStyle = '#fff';
-	font(ctx, 50 * u);
-	ctx.fillText('2010', 26 * u, 62 * u);
-	ctx.textAlign = 'right';
-	ctx.fillText('2026', w - 26 * u, 62 * u);
-	ctx.textAlign = 'left';
-	font(ctx, size);
-	big.forEach((line, i) => {
-		ctx.fillStyle = i === big.length - 1 ? leaf : '#fff';
-		ctx.fillText(line, pad - size * 0.04, headTop + size * 0.78 + i * size * 0.92);
-	});
-	let at = bodyTop + body;
-	blocks.forEach(({ lead, lines }, i) => {
-		lines.forEach((line, n) => {
-			if (n === 0 && lead) {
-				font(ctx, body, 600);
-				ctx.fillStyle = gold;
-				ctx.fillText(lead, pad, at);
-				const offset = ctx.measureText(lead + ' ').width;
-				font(ctx, body, 400);
-				ctx.fillStyle = '#fff';
-				ctx.fillText(line.slice(lead.length + 1), pad + offset, at);
-			} else {
-				font(ctx, body, i === 0 ? 600 : 400);
-				ctx.fillStyle = i === 0 ? gold : '#fff';
-				ctx.fillText(line, pad, at);
-			}
-			at += body * 1.32;
-		});
-		at += body * 0.4;
-	});
-
-	ctx.fillStyle = gold;
-	ctx.fillRect(0, top, w, band);
-	ctx.fillStyle = night;
-	at = top + 14 * u;
-	if (asked.length) {
-		font(ctx, 11.5 * u);
-		ctx.fillText(t.ask, pad, (at += 12 * u));
-		font(ctx, 25 * u);
-		for (const line of asked) ctx.fillText(line, pad, (at += 28 * u));
-		at += 6 * u;
+	let y = top + 24 * u;
+	ctx.fillStyle = ink;
+	font(ctx, big);
+	for (const row of headline) ctx.fillText(row, pad - big * 0.03, (y += big * 0.98) - big * 0.2);
+	y += 12 * u;
+	font(ctx, mid);
+	for (const row of found) ctx.fillText(row, pad, (y += mid * 1.27) - mid * 0.3);
+	y += 9 * u;
+	font(ctx, low, 400);
+	ctx.fillStyle = soft;
+	for (const rows of lines) {
+		for (const row of rows) {
+			y += low * 1.42;
+			ctx.fillText(row, pad, y - low * 0.4);
+		}
+		y += 9 * u;
 	}
-	font(ctx, 8.6 * u, 400, true);
-	for (const line of small) ctx.fillText(line, pad, (at += 12.5 * u));
+	font(ctx, 12 * u, 400, true);
+	ctx.fillStyle = soft;
+	ctx.fillText(`${t.by} ${poster.name || '______________'}  ${t.group} ${poster.group || '______'}${poster.sure ? '  ' + poster.sure : ''}`, pad, y + 14 * u, room);
+	font(ctx, small, 400, true);
+	credit.forEach((row, i) => ctx.fillText(row, pad, h - 16 * u - (credit.length - 1 - i) * small * 1.45));
 }
 
-export function posterText({ headline, lines, question, name, language }: Poster) {
-	const t = words[language];
-	return [
-		headline.trim() || t.headline,
-		t.measured.replace('{a}', String(patchA.before)).replace('{b}', String(patchA.after)),
-		...said({ lines, language }).map(({ lead, text }) => `${lead} ${text}`),
-		question.trim() && `${t.ask}: ${question.trim()}`,
-		name.trim() && `${t.by} ${name.trim()}`,
-		credit
-	]
-		.filter(Boolean)
-		.join('\n');
+export function posterText({ headline, found, lines, question, name, group, sure, language, credit }: Poster) {
+	const t = fixed[language];
+	return [headline, found, ...lines.map(({ lead, text }) => `${lead} ${text}`), question && `${t.question} ${question}`, name && `${t.by} ${name}`, group && `${t.group} ${group}`, sure, credit].filter(Boolean).join('\n');
 }
 
 export const toJpeg = (canvas: HTMLCanvasElement) =>
@@ -278,4 +303,53 @@ export async function drawPack(): Promise<HTMLCanvasElement[]> {
 		}
 		return canvas;
 	});
+}
+
+/** One A4 page for writing down measurements. */
+export async function drawSheet({ question, see, where, how, fool }: { question: string; see: string; where: string; how: string; fool: string }) {
+	await fonts();
+	const canvas = document.createElement('canvas');
+	canvas.width = sheet.width;
+	canvas.height = sheet.height;
+	const ctx = canvas.getContext('2d')!, left = 80, wide = 1080;
+	ctx.fillStyle = '#fff';
+	ctx.fillRect(0, 0, sheet.width, sheet.height);
+	ctx.fillStyle = '#111';
+	let y = 90;
+	const say = (text: string, px: number, weight = 600, most = 4) => {
+		font(ctx, px, weight);
+		for (const row of wrap(ctx, text, wide, most)) ctx.fillText(row, left, (y += px * 1.18));
+	};
+	say(question || 'My question: ______________________________', question.length > 70 ? 50 : 62);
+	y += 22;
+	say('How: ' + how, 27, 400);
+	y += 6;
+	say('What might fool me: ' + fool, 27, 400);
+	y += 34;
+	const columns: readonly [string, number][] = [['Date', 150], ['Time', 130], ['Where', 230], [see.trim() ? 'What I measured: ' + see.trim() : 'What I measured', 330], ['Weather, or anything odd', 240]];
+	const rows = 10, head = 86, tall = Math.floor((sheet.height - 210 - y - head) / rows);
+	ctx.strokeStyle = '#111';
+	ctx.lineWidth = 2;
+	let x = left;
+	for (const [name, width] of columns) {
+		ctx.strokeRect(x, y, width, head + rows * tall);
+		font(ctx, 23);
+		wrap(ctx, name, width - 24, 3).forEach((row, i) => ctx.fillText(row, x + 12, y + 30 + i * 25));
+		x += width;
+	}
+	for (let i = 0; i < rows; ++i) {
+		ctx.beginPath();
+		ctx.moveTo(left, y + head + i * tall);
+		ctx.lineTo(left + wide, y + head + i * tall);
+		ctx.stroke();
+	}
+	if (where.trim()) {
+		font(ctx, 23, 400);
+		wrap(ctx, where.trim(), columns[2]![1] - 24, 3).forEach((row, i) => ctx.fillText(row, left + 292, y + head + 32 + i * 26));
+	}
+	y = sheet.height - 150;
+	say('My three numbers were ________, ________ and ________. The middle one is ________.', 25, 400);
+	y = sheet.height - 70;
+	say('Made with True Future, a concept that isn’t endorsed by CEOS or the Norwegian Space Agency.', 19, 400);
+	return canvas;
 }

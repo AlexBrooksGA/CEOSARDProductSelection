@@ -70,6 +70,10 @@
 				</div>
 			</div>
 			<p class="care">Some haze is still there, and the water looks different too. Better data helps. You still have to think.</p>
+			<div class="job">
+				<p class="tag">The job behind this</p>
+				<p><strong>Calibration scientist.</strong> Checks that a satellite’s numbers can be trusted.</p>
+			</div>
 			<div class="foot">
 				<p>
 					<span class="badge assessed"><span aria-hidden="true">✓</span>CEOS-ARD assessed</span>

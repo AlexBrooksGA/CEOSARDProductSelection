@@ -41,11 +41,11 @@ test('deep links use paths only and retain the Explorer query and shortlist', as
 	await open(page, original);
 	const canonical = page.url();
 	await page.locator('.true-future-entry').click();
-	await click(page, /Take the case/, 'spot');
+	await click(page, /Go closer/, 'closer');
 	await page.reload();
 	await expect(page.locator('body[data-hydrated]')).toBeAttached();
 	await expect(page.getByRole('link', { name: /Shortlist.*\(1\)/ })).toBeVisible();
-	await click(page, /All cases/, 'start');
+	await click(page, /All pictures/, 'pictures');
 	await lesson(page).getByRole('link', { name: /Discover/ }).click();
 	await expect(page).toHaveURL(canonical);
 	await open(page, home + '/explain');
@@ -55,7 +55,7 @@ test('deep links use paths only and retain the Explorer query and shortlist', as
 	await expect(lesson(page)).toHaveAttribute('data-step', 'explain');
 });
 
-test('direct access to all steps, first-version addresses, unknown paths and teacher shortcuts', async ({ page, request }) => {
+test('direct access to all steps, earlier addresses, unknown paths and teacher shortcuts', async ({ page, request }) => {
 	for (const [name, screen] of Object.entries(screens)) {
 		const res = await request.get(name === 'start' ? home : home + '/' + name);
 		expect(res.status()).toBe(200);
@@ -64,36 +64,155 @@ test('direct access to all steps, first-version addresses, unknown paths and tea
 	for (const [old, step] of Object.entries(moved)) {
 		const res = await request.get(home + '/' + old + '?host=pilot', { maxRedirects: 0 });
 		expect(res.status()).toBe(308);
-		expect(res.headers().location).toBe(home + '/' + step + '?host=pilot');
+		expect(res.headers().location).toBe(home + (step === 'start' ? '' : '/' + step) + '?host=pilot');
 	}
 	await open(page, home + '/teachers');
-	for (const [name, step] of [['^Hook', 'fields'], ['^Spot', 'spot'], ['^Trust', 'trust'], ['^Explain', 'explain'], ['^Share', 'share'], ['Is this mountain moving', 'slope-site'], ['Six jobs', 'careers']] as const) {
+	for (const [name, step] of [['^Guess', 'start'], ['^Spot', 'spot'], ['^Trust', 'trust'], ['^Explain', 'explain'], ['^Share', 'share'], ['Is this mountain moving', 'slope-site'], ['Pick a strange picture', 'pictures'], ['Ask anything →', 'ask']] as const) {
 		await click(page, new RegExp(name), step);
 		await page.goBack();
 		await expect(lesson(page)).toHaveAttribute('data-step', 'teachers');
 	}
 	for (const slug of ['missing', 'constructor', 'explain/more']) {
 		expect((await page.goto(home + '/' + slug))?.status()).toBe(404);
-		await expect(page.getByRole('link', { name: 'Return to Start' })).toBeVisible();
+		await expect(page.getByRole('link', { name: 'Return to Explore' })).toBeVisible();
 	}
 });
 
-test('warm-up, optional pencil and an ice prediction that gets an answer', async ({ page }) => {
+test('explore: guess, go closer, find out what made it and keep a question', async ({ page }) => {
 	await open(page, home);
-	await click(page, /Why are these fields round/, 'fields');
-	await click(page, /I have a prediction/, 'irrigation');
+	await page.getByRole('button', { name: 'Something grows there' }).click();
+	await expect(page.getByRole('button', { name: 'Something grows there' })).toHaveAttribute('aria-pressed', 'true');
+	await click(page, /Go closer →/, 'closer');
+	await page.getByRole('button', { name: 'Give me a clue' }).click();
+	await expect(lesson(page)).toContainText('Hold one end of a pencil still');
+	await click(page, /I think I know/, 'sprinkler');
+	await expect(lesson(page)).toContainText('Irrigation engineer.');
+	await click(page, /So now I’m wondering/, 'wonder');
+	// Stopping is fine, and so is asking without keeping anything.
+	await click(page, /Help me ask it/, 'ask');
+	await expect(page.getByRole('textbox')).toHaveValue('');
 	await page.goBack();
-	await click(page, /Try the pencil model/, 'pencil');
-	await click(page, /See how it works/, 'irrigation');
-	await click(page, /All cases/, 'start');
-	await click(page, /Could you count every piece of ice/, 'ice');
-	await click(page, /Try the ice model/, 'floes');
-	await expect(lesson(page)).not.toContainText('Together they still cover');
-	await page.getByRole('button', { name: '50%' }).click();
-	await click(page, /Check the result/, 'ice-cover');
-	await expect(lesson(page)).toContainText('You said 50%. It’s still 25%.');
-	await expect(lesson(page)).toContainText('Together they still cover 25%');
-	await click(page, /Read a real ice picture/, 'ship');
+	const water = page.getByRole('button', { name: /Where does all the water come from/ });
+	await water.click();
+	await expect(water).toContainText('Keeping this one');
+	await page.getByRole('textbox', { name: /Something else/ }).fill('Who owns them?');
+	await expect(water).toContainText('Keep it');
+	await expect(water).toHaveAttribute('aria-pressed', 'false');
+	await click(page, /Help me ask it/, 'shape');
+	await expect(page.locator('.asked')).toHaveText('Who owns them?');
+	await page.reload();
+	await expect(page.locator('.asked')).toHaveText('Who owns them?');
+});
+
+test('every picture opens a story that ends in its own questions', async ({ page }) => {
+	await open(page, home + '/pictures');
+	await expect(page.locator('.wall a')).toHaveCount(5);
+	for (const [question, step] of [['What on Earth made this', 'start'], ['Could you count every piece', 'ice'], ['Did the forest come back', 'spot'], ['Can the ship get through', 'ship'], ['Is this mountain moving', 'slope-site'], ['Was it cut, or was it cloud', 'cloud'], ['How does a satellite make', 'satellite-basics']] as const) {
+		await click(page, new RegExp(question), step);
+		await page.goBack();
+		await expect(lesson(page)).toHaveAttribute('data-step', 'pictures');
+	}
+	for (const step of ['wonder', 'wonder-ice', 'wonder-forest', 'wonder-ship', 'wonder-mountain']) {
+		await open(page, home + '/' + step);
+		await expect(page.locator('.wonder li button')).toHaveCount(3);
+		await click(page, /Show me another picture/, 'pictures');
+	}
+});
+
+test('ice: commit to a guess before the answer', async ({ page }) => {
+	await open(page, home + '/ice');
+	await click(page, /What if it breaks/, 'floes');
+	await expect(lesson(page)).not.toContainText('Still 25%');
+	await page.getByRole('button', { name: 'Yes, more' }).click();
+	await expect(lesson(page)).toHaveAttribute('data-step', 'ice-cover');
+	await expect(page.locator('h1')).toHaveText('Still 25%.');
+	await expect(lesson(page)).toContainText('You said more. It looks that way. One piece or four');
+	await click(page, /What else is bugging me/, 'wonder-ice');
+});
+
+test('ask anything: a borrowed question arrives shaped, and any other is built from three answers', async ({ page }) => {
+	await open(page, home + '/ask');
+	await page.getByRole('button', { name: /Help me shape it/ }).click();
+	await expect(lesson(page)).toContainText('Type a question first.');
+	await click(page, /Show me some examples/, 'examples');
+	await click(page, /Is our beach disappearing/, 'ask');
+	const asked = page.getByRole('textbox', { name: 'What do you want to know?' });
+	await expect(asked).toHaveValue('Is our beach disappearing?');
+	await asked.press('Enter');
+	await expect(page.locator('h1')).toHaveText('How has the water’s edge changed at Keta since 2000?');
+	await expect(page.locator('h1 .run')).toHaveText(['the water’s edge', 'Keta', 'since 2000']);
+	await page.getByRole('button', { name: 'Change the words' }).click();
+	await page.getByRole('textbox', { name: /in your own words/ }).fill('How far has the sea moved at Keta since 2000?');
+	await page.getByRole('button', { name: 'Done' }).click();
+	await expect(page.locator('h1 .run')).toHaveText(['Keta', 'since 2000']);
+	await click(page, /Find out →/, 'find-out');
+	await expect(lesson(page)).toContainText('How far has the sea moved at Keta since 2000?');
+	await expect(lesson(page)).toContainText('The tide moves the water’s edge too.');
+	const site = page.getByRole('link', { name: /Open Timelapse/ });
+	await expect(site).toHaveAttribute('href', 'https://earthengine.google.com/timelapse/');
+	await expect(site).toHaveAttribute('target', '_blank');
+	await page.getByRole('button', { name: 'Get three starter questions' }).click();
+	await expect(page.locator('.ways ol li')).toHaveCount(3);
+
+	// A question of the student's own starts empty, and says what's missing.
+	await open(page, home + '/ask');
+	await asked.fill('Why are there so many dead trees by the motorway?');
+	await page.getByRole('button', { name: /Help me shape it/ }).click();
+	await expect(page.getByLabel('Where?')).toHaveValue('');
+	await page.getByLabel(/see or measure/).fill('Dead trees');
+	await page.getByRole('link', { name: 'Find out →' }).click();
+	await expect(lesson(page)).toHaveAttribute('data-step', 'shape');
+	await expect(page.getByLabel('Where?')).toBeFocused();
+	await page.getByLabel('Where?').fill('Ashby, UK');
+	await page.getByLabel('Compared with when?').fill('2015');
+	await expect(page.locator('h1')).toHaveText('How have dead trees changed in Ashby since 2015?');
+	await click(page, /Find out →/, 'find-out');
+	await expect(lesson(page)).toContainText('Find Ashby on Google Earth Timelapse.');
+	const pending = page.waitForEvent('download');
+	await page.getByRole('button', { name: 'Print a record sheet' }).click();
+	const text = (await readFile(await (await pending).path())).toString('latin1');
+	expect(text).toMatch(/^%PDF-1\.4/);
+	expect(text).toContain('/Count 1');
+	await click(page, /Put it on a poster/, 'share');
+	await expect(page.getByLabel('Headline')).toHaveValue('Why are there so many dead trees by the motorway?');
+});
+
+test('the finished example: compare two years, count and share it', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await open(page, home + '/examples');
+	await click(page, /Open it/, 'compare');
+	const line = page.getByRole('slider', { name: /between 1975 and 2023/ });
+	await line.focus();
+	const before = (await page.locator('.line').boundingBox())!;
+	await page.keyboard.press('ArrowLeft');
+	expect((await page.locator('.line').boundingBox())!.x).toBeLessThan(before.x);
+	await click(page, /Count the circles/, 'count');
+	await expect(page.locator('h1')).toHaveText('3 round fields in 1975. More than 70 in 2023.');
+	// Its earlier steps are ticked, but only the student's own question links back through them.
+	await expect(page.getByRole('navigation', { name: 'Steps in this story' }).getByRole('link')).toHaveCount(2);
+	await click(page, /Share what I found/, 'share');
+	await expect(page.getByLabel('Headline')).toHaveValue('Were they always here?');
+	await expect(page.getByLabel('What I found')).toHaveValue(/from 3 to more than 70/);
+	// On a phone the pictures split top and bottom, and the line follows a finger.
+	await page.setViewportSize({ width: 390, height: 844 });
+	await open(page, home + '/compare');
+	const knob = (await page.locator('.knob').boundingBox())!;
+	await page.mouse.move(knob.x + 24, knob.y + 24);
+	await page.mouse.down();
+	await page.mouse.move(knob.x + 24, knob.y + 124, { steps: 4 });
+	await page.mouse.up();
+	expect(Math.abs((await page.locator('.knob').boundingBox())!.y - knob.y - 100)).toBeLessThan(8);
+});
+
+test('a phone shows one place at a time, and the rest on a tap', async ({ page }) => {
+	await page.setViewportSize({ width: 390, height: 844 });
+	await open(page, home);
+	const teachers = lesson(page).getByRole('link', { name: 'For teachers' });
+	await expect(teachers).toBeHidden();
+	await lesson(page).getByRole('button', { name: 'Explore' }).click();
+	await teachers.click();
+	await expect(lesson(page)).toHaveAttribute('data-step', 'teachers');
+	await expect(lesson(page).getByRole('link', { name: 'Ask anything', exact: true })).toBeHidden();
 });
 
 test('spot: move the line by key and pointer, and measure any place', async ({ page }) => {
@@ -156,15 +275,18 @@ test('explain: replies look for missing pieces, and the words reach the poster',
 	await page.getByRole('slider', { name: /How sure are you/ }).press('End');
 	await expect(page.locator('output')).toHaveText('Almost certain');
 	await click(page, /Make my poster/, 'share');
+	await expect(page.getByLabel('What I found')).toHaveValue('Greenness here went from 26 to 79 out of 100.');
+	await expect(page.getByLabel('I think')).toHaveValue('mangroves grew back');
 	await page.getByLabel('Headline').fill('The forest came back');
-	await click(page, /Next stop, Bergen/, 'bergen');
+	await click(page, /Ask a space agency leader/, 'bergen');
 	await page.getByRole('button', { name: 'Who decides…' }).click();
 	await page.keyboard.type('what gets watched?');
 	await click(page, /Put it on my poster/, 'share');
-	const poster = page.getByRole('img', { name: /Your poster/ });
-	await expect(poster).toHaveAccessibleName(/The forest came back[\s\S]*from 26 to 79[\s\S]*I think mangroves grew back[\s\S]*My question: Who decides what gets watched\?/);
+	const poster = page.getByRole('group', { name: /Your poster/ });
+	await expect(poster).toContainText('Who decides what gets watched?');
+	await expect(page.getByLabel('Headline')).toHaveValue('The forest came back');
 	await page.getByLabel('Printed words').selectOption('es');
-	await expect(poster).toHaveAccessibleName(/Creo que mangroves grew back/);
+	await expect(poster).toContainText('Creo que');
 	for (const [size, name, magic] of [['print', 'true-future-poster.pdf', '%PDF'], ['phone', 'true-future-poster.jpg', '\xff\xd8']] as const) {
 		await page.getByLabel('Size').selectOption(size);
 		const pending = page.waitForEvent('download');
@@ -178,6 +300,26 @@ test('explain: replies look for missing pieces, and the words reach the poster',
 	}
 });
 
+test('a student’s own picture goes on the poster and nowhere else', async ({ page }) => {
+	const requests: string[] = [];
+	page.on('request', (req) => req.method() !== 'GET' && requests.push(req.url()));
+	await open(page, home + '/ask');
+	await page.getByRole('textbox').fill('Is our beach smaller?');
+	await open(page, home + '/share');
+	await expect(lesson(page)).toContainText('Draw or stick your picture here');
+	await page.locator('input[type=file]').setInputFiles('static/true-future/gamanjunni-top.jpg');
+	await expect.poll(() => page.locator('.own img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+	const pending = page.waitForEvent('download');
+	await page.getByRole('button', { name: 'Save my poster' }).click();
+	expect((await readFile(await (await pending).path())).length).toBeGreaterThan(100_000);
+	await page.locator('input[type=file]').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('not a picture') });
+	await expect(page.getByText('That picture couldn’t be opened.')).toBeVisible();
+	expect(requests).toEqual([]);
+	await page.getByRole('button', { name: 'Clear my work' }).click();
+	await page.getByRole('button', { name: 'Yes, clear it' }).click();
+	await expect(page.locator('.own img')).toHaveCount(0);
+});
+
 test('typed work survives reload, stays private and clears only on confirmation', async ({ page }) => {
 	const secret = 'PRIVATE_SENTENCE_7391';
 	const requests: string[] = [];
@@ -188,7 +330,7 @@ test('typed work survives reload, stays private and clears only on confirmation'
 	for (let i = 0; i < 3; ++i) await page.getByRole('textbox').nth(i).fill(secret + i + '\n<b>text</b>');
 	await click(page, /Make my poster/, 'share');
 	await page.getByLabel('First name').fill(secret + 'name');
-	await click(page, /Explain/, 'explain');
+	await click(page, /← Explain/, 'explain');
 	await page.reload();
 	await expect(page.getByRole('textbox').nth(2)).toHaveValue(secret + '2\n<b>text</b>');
 	expect(page.url()).not.toContain(secret);
@@ -216,8 +358,8 @@ test('two real pictures reply to the choice made', async ({ page }) => {
 		['ship', 'A', 'A is packed with broken ice.', 'C', 'Open water at C.'],
 		['cloud', 'C', 'C is bare ground beside a road.', 'B', 'B is cloud.']
 	] as const) {
-		await open(page, home + '/careers');
-		await click(page, step === 'ship' ? /Make the call/ : /Was it cut, or was it cloud/, step);
+		await open(page, home + '/pictures');
+		await click(page, step === 'ship' ? /Can the ship get through/ : /Was it cut, or was it cloud/, step);
 		await expect(lesson(page)).not.toContainText(verdict);
 		await page.getByRole('button', { name: 'Place ' + wrong }).click();
 		await expect(page.locator('h1')).toHaveText(verdict);
@@ -225,7 +367,7 @@ test('two real pictures reply to the choice made', async ({ page }) => {
 		await page.getByRole('button', { name: 'Choose again' }).click();
 		await page.getByRole('button', { name: 'Place ' + right }).press('Enter');
 		await expect(lesson(page)).toContainText('Good call.');
-		await click(page, /Try another job/, 'careers');
+		await click(page, step === 'ship' ? /So now I’m wondering/ : /Show me another picture/, step === 'ship' ? 'wonder-ship' : 'pictures');
 	}
 });
 
@@ -250,11 +392,11 @@ test('a Claude Artifact host saves files through its own service', async ({ page
 });
 
 test('all three jobs have separate decisions, evidence, checks and exits', async ({ page }) => {
-	await open(page, home + '/careers');
+	await open(page, home + '/pictures');
 	for (const [name, task, answer, title] of [
 		['Where is the sea getting closer', 'beach', 'shoreline', 'Start at beach A.'],
-		['Which slope is moving', 'readings', 'slope-graph', 'Visit slope B first.'],
-		['Which label is wrong', 'habitat', 'field-check', 'Recheck plot B.']
+		['Is this mountain moving', 'readings', 'slope-graph', 'Visit slope B first.'],
+		['Which label needs a second look', 'habitat', 'field-check', 'Recheck plot B.']
 	] as const) {
 		await click(page, new RegExp(name), task === 'readings' ? 'slope-site' : task);
 		if (task === 'readings') {
@@ -270,13 +412,14 @@ test('all three jobs have separate decisions, evidence, checks and exits', async
 		await page.goBack();
 		await expect(page.getByRole('textbox')).toHaveValue(name);
 		await page.goForward();
-		await click(page, /Try another job/, 'careers');
+		if (task === 'readings') await click(page, /So now I’m wondering/, 'wonder-mountain');
+		await click(page, /Show me another picture/, 'pictures');
 	}
 	await click(page, /^Road to Bergen$/, 'bergen');
 	await click(page, /Keep exploring/, 'resources');
 	await lesson(page).locator('.pill').click();
 	await expect(lesson(page)).toHaveAttribute('data-step', 'sources');
-	await click(page, /All cases/, 'start');
+	await click(page, /All pictures/, 'pictures');
 });
 
 test('small diagrams can be enlarged and closed from the keyboard', async ({ page }) => {
@@ -293,17 +436,22 @@ test('blocked storage uses memory during navigation', async ({ page }) => {
 	await open(page, home + '/explain');
 	await page.getByRole('textbox').first().fill('Remember me');
 	await click(page, /Make my poster/, 'share');
-	await click(page, /Explain/, 'explain');
+	await click(page, /← Explain/, 'explain');
 	await expect(page.getByRole('textbox').first()).toHaveValue('Remember me');
 	await expect(lesson(page)).toContainText('Storage is unavailable');
 });
 
-for (const width of [320, 820, 1440]) {
-	test('the main screens fit, keep their places in view and pass accessibility checks at ' + width, async ({ page }) => {
+const main = {
+	explore: ['', '/pictures', '/closer', '/sprinkler', '/wonder', '/floes', '/ice-cover', '/wonder-ice'],
+	ask: ['/ask', '/examples', '/shape', '/find-out', '/compare', '/count', '/share'],
+	carried: ['/spot', '/trust', '/explain', '/ship', '/cloud', '/bergen', '/teachers', '/sources']
+};
+for (const width of [320, 820, 1440]) for (const [part, steps] of Object.entries(main)) {
+	test(`${part} screens fit, keep their places in view and pass accessibility checks at ${width}`, async ({ page }) => {
 		test.slow();
 		await page.setViewportSize({ width, height: 900 });
 		if (width === 820) await useTheme(page, 'dark');
-		for (const step of ['', '/spot', '/trust', '/explain', '/share', '/careers', '/ship', '/cloud', '/bergen', '/teachers']) {
+		for (const step of steps) {
 			await open(page, home + step);
 			expect(await page.evaluate(() => document.documentElement.scrollWidth), step).toBe(width);
 			// The place each picture is about stays inside the picture at every size.

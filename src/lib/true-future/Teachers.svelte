@@ -10,7 +10,7 @@
 	import Picture from './Picture.svelte';
 	let { discover }: { discover: string } = $props();
 	const plan = [
-		['Hook', 5, 'Why are these fields round?', 'fields'],
+		['Guess', 5, 'What on Earth made this?', 'start'],
 		['Spot', 10, 'Slide between dates. Say only what you see.', 'spot'],
 		['Trust', 10, 'Vote first. How much of the change was haze?', 'trust'],
 		['Explain', 10, 'Write three sentences. Swap with another pair.', 'explain'],
@@ -93,7 +93,7 @@
 	li a { display: flex; flex-direction: column; justify-content: space-between; height: clamp(120px, 18svh, 170px); padding: 16px 18px; color: #fff; background: #0f766e; }
 	li a:hover { text-decoration: none; filter: brightness(1.12); }
 	li strong { color: inherit; font-size: clamp(1.4rem, 2vw, 2.1rem); letter-spacing: -0.04em; line-height: 1; }
-	li.fields a { background: var(--gold); color: #041d2c; }
+	li.start a { background: var(--gold); color: #041d2c; }
 	li.trust a { background: #041d2c; box-shadow: inset 0 0 0 1px #2f5265; }
 	li.share a { background: #23476b; }
 	li p { margin-top: 12px; padding-right: 14px; line-height: 1.36; }

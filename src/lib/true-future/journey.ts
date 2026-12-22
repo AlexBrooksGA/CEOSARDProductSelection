@@ -1,19 +1,21 @@
 /** Places reached from the bar at the top of every hub screen. */
 export const hubs = {
-	start: 'Cases',
-	careers: 'Careers',
+	start: 'Explore',
+	ask: 'Ask anything',
 	bergen: 'Road to Bergen',
 	teachers: 'For teachers'
 } as const;
 
-/** The steps of each case or job, in order. The bar at the top of a step shows its trail. */
+/** The steps of each story, in order. The bar at the top of a step shows its trail. */
 export const trails = {
-	forest: ['spot', 'trust', 'explain', 'share'],
-	ice: ['ice', 'floes', 'ice-cover'],
-	mountain: ['slope-site', 'radar', 'readings', 'slope-graph'],
-	fields: ['fields', 'pencil', 'irrigation'],
+	circles: ['start', 'closer', 'sprinkler', 'wonder'],
+	ice: ['ice', 'floes', 'ice-cover', 'wonder-ice'],
+	forest: ['spot', 'trust', 'explain', 'wonder-forest'],
+	ship: ['ship', 'wonder-ship'],
+	mountain: ['slope-site', 'radar', 'readings', 'slope-graph', 'wonder-mountain'],
 	beach: ['beach', 'shoreline'],
-	habitat: ['habitat', 'field-check']
+	habitat: ['habitat', 'field-check'],
+	question: ['ask', 'shape', 'find-out', 'share']
 } as const;
 
 export type Step = keyof typeof screens;
@@ -29,32 +31,41 @@ export type Screen = {
 };
 
 export const screens = {
-	start: { name: 'Start', title: 'Did the forest come back?', tag: 'True Green · Palaw, Myanmar' },
+	// Explore. The first screen is also the first step of the Kansas story.
+	start: { name: 'Guess', title: 'What on Earth made this?' },
+	pictures: { name: 'Explore', title: 'Pick a strange picture.' },
+	closer: { name: 'Go closer', title: 'Look for the thin line.' },
+	sprinkler: { name: 'What made it', title: 'A sprinkler draws the circle.' },
+	wonder: { name: 'Wonder', title: 'What’s bugging you now?' },
+	'wonder-ice': { name: 'Wonder', title: 'What’s bugging you now?' },
+	'wonder-forest': { name: 'Wonder', title: 'What’s bugging you now?' },
+	'wonder-ship': { name: 'Wonder', title: 'What’s bugging you now?' },
+	'wonder-mountain': { name: 'Wonder', title: 'What’s bugging you now?' },
 
-	// The flagship case. Each of these screens has its own component.
+	// Ask anything.
+	ask: { name: 'Ask', title: 'What do you want to know?' },
+	examples: { name: 'Examples', title: 'Borrow one.' },
+	shape: { name: 'Shape it', title: 'Make it a question you can answer', back: ['ask', 'Start again'] },
+	'find-out': { name: 'Find out', title: 'How will you find out?', back: ['shape', 'Shape it'] },
+	share: { name: 'Share', title: 'Put it on the wall. Or take it to Bergen.' },
+
+	// The finished example. Its steps stand in for the student's own.
+	compare: { name: 'Finished example', title: 'Were they always here?', back: ['examples', 'Finished example'] },
+	count: { name: 'Finished example', title: '3 round fields in 1975. More than 70 in 2023.', back: ['examples', 'Finished example'] },
+
+	// The forest story. Each of these screens has its own component.
 	spot: { name: 'Spot', title: 'What changed?' },
 	trust: { name: 'Trust', title: 'How much of the change was real?' },
 	explain: { name: 'Explain', title: 'What would you tell the scientist?' },
-	share: { name: 'Share', title: 'Put it on the wall.' },
 
 	ice: {
 		name: 'Look',
 		tag: 'True Blue · East Greenland',
 		title: 'Could you count every piece of ice?',
-		next: ['floes', 'Try the ice model']
+		next: ['floes', 'What if it breaks?']
 	},
-	floes: {
-		name: 'Predict',
-		tag: 'Make a prediction',
-		title: 'What if the ice breaks apart?',
-		next: ['ice-cover', 'Check the result']
-	},
-	'ice-cover': {
-		name: 'Check',
-		tag: 'The explanation',
-		title: 'Same ice cover, different counts.',
-		next: ['ship', 'Read a real ice picture']
-	},
+	floes: { name: 'Predict', title: 'The ice breaks apart.' },
+	'ice-cover': { name: 'Check', title: 'Still 25%.' },
 
 	'slope-site': {
 		name: 'Visit',
@@ -80,40 +91,19 @@ export const screens = {
 		name: 'Decide',
 		tag: 'Your decision',
 		title: 'Visit slope B first.',
-		next: ['careers', 'Try another job']
-	},
-
-	fields: {
-		name: 'Look',
-		tag: 'Warm-up · Kansas, USA',
-		title: 'Why are these fields round?',
-		next: ['pencil', 'Try the pencil model']
-	},
-	pencil: {
-		name: 'Model',
-		tag: 'Try a model',
-		title: 'Same shape, different colours.',
-		next: ['irrigation', 'See how it works']
-	},
-	irrigation: {
-		name: 'Explain',
-		tag: 'The explanation',
-		title: 'A sprinkler draws the circle.',
-		next: ['spot', 'Take the forest case']
+		next: ['wonder-mountain', 'So now I’m wondering…']
 	},
 
 	'satellite-basics': {
 		name: 'How satellites see',
 		tag: 'How it works',
 		title: 'How does a satellite make an image?',
-		back: ['start', 'All cases'],
-		next: ['spot', 'Take the forest case'],
+		next: ['pictures', 'Pick a strange picture'],
 		note: 'Sentinel-2 records 13 bands. This diagram uses three.'
 	},
 
-	careers: { name: 'Careers', title: 'Can the ship get through?' },
-	ship: { name: 'Ice analyst', title: 'Where can the ship go?', back: ['careers', 'Careers'] },
-	cloud: { name: 'Forest monitoring analyst', title: 'Was it cut, or was it cloud?', back: ['careers', 'Careers'] },
+	ship: { name: 'Make the call', title: 'Can the ship get through?' },
+	cloud: { name: 'Forest monitoring analyst', title: 'Was it cut, or was it cloud?' },
 	beach: {
 		name: 'Measure',
 		tag: 'Coastal planner · Ghana',
@@ -124,7 +114,7 @@ export const screens = {
 		name: 'Decide',
 		tag: 'Your decision',
 		title: 'Start at beach A.',
-		next: ['careers', 'Try another job']
+		next: ['pictures', 'Show me another picture']
 	},
 	habitat: {
 		name: 'Compare',
@@ -136,7 +126,7 @@ export const screens = {
 		name: 'Decide',
 		tag: 'Your decision',
 		title: 'Recheck plot B.',
-		next: ['careers', 'Try another job']
+		next: ['pictures', 'Show me another picture']
 	},
 
 	bergen: { name: 'Road to Bergen', title: 'Ask a space agency leader' },
@@ -150,12 +140,12 @@ export const screens = {
 	sources: {
 		name: 'Sources and credits',
 		title: 'Where did the evidence come from?',
-		back: ['start', 'All cases'],
+		back: ['pictures', 'All pictures'],
 		next: ['resources', 'Keep exploring']
 	}
 } as const;
 
-/** Addresses from the first version of the lessons, and the screens that replaced them. */
+/** Addresses from earlier versions of the lessons, and the screens that replaced them. */
 export const moved: Record<string, Step> = {
 	river: 'spot',
 	'date-clue': 'spot',
@@ -165,7 +155,11 @@ export const moved: Record<string, Step> = {
 	evidence: 'explain',
 	report: 'explain',
 	example: 'explain',
-	'exit-ticket': 'bergen'
+	'exit-ticket': 'bergen',
+	fields: 'start',
+	pencil: 'closer',
+	irrigation: 'sprinkler',
+	careers: 'pictures'
 };
 
 export function isStep(value: string): value is Step {

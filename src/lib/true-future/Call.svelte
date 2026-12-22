@@ -86,7 +86,7 @@
 					{#each call.spots as { name, value } (name)}<dd class:answer={name === call.answer}><b>{name}</b> {value}</dd>{/each}
 				</dl>
 				<p class="source">{call.source}</p>
-				<div class="launch"><a class="pill" href={lesson('careers')}>Try another job →</a><button type="button" class="quiet" onclick={again}>Choose again</button></div>
+				<div class="launch">{#if step === 'ship'}<a class="pill" href={lesson('wonder-ship')}>So now I’m wondering… →</a>{:else}<a class="pill" href={lesson('pictures')}>Show me another picture →</a>{/if}<button type="button" class="quiet" onclick={again}>Choose again</button></div>
 			</div>
 		{:else}
 			<h1 class="huge">{screens[step].title}</h1>

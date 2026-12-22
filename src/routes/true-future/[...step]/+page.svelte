@@ -5,12 +5,24 @@
 	import { environment, landing, lesson } from '$lib/true-future/links';
 	import { prepareSaving, saveFile } from '$lib/true-future/save';
 	import { workbook } from '$lib/true-future/work.svelte';
+	import type { WonderStep } from '$lib/true-future/stories';
 	import Start from '$lib/true-future/Start.svelte';
+	import Pictures from '$lib/true-future/Pictures.svelte';
+	import Closer from '$lib/true-future/Closer.svelte';
+	import Sprinkler from '$lib/true-future/Sprinkler.svelte';
+	import Wonder from '$lib/true-future/Wonder.svelte';
+	import Floes from '$lib/true-future/Floes.svelte';
+	import Still from '$lib/true-future/Still.svelte';
+	import Ask from '$lib/true-future/Ask.svelte';
+	import Examples from '$lib/true-future/Examples.svelte';
+	import Shape from '$lib/true-future/Shape.svelte';
+	import FindOut from '$lib/true-future/FindOut.svelte';
+	import Compare from '$lib/true-future/Compare.svelte';
+	import Count from '$lib/true-future/Count.svelte';
 	import Spot from '$lib/true-future/Spot.svelte';
 	import Trust from '$lib/true-future/Trust.svelte';
 	import Explain from '$lib/true-future/Explain.svelte';
 	import Share from '$lib/true-future/Share.svelte';
-	import Jobs from '$lib/true-future/Jobs.svelte';
 	import Call from '$lib/true-future/Call.svelte';
 	import Bergen from '$lib/true-future/Bergen.svelte';
 	import Teachers from '$lib/true-future/Teachers.svelte';
@@ -20,7 +32,10 @@
 	let { data }: PageProps = $props();
 	let step: Step = $derived(data.step);
 	let screen: Screen = $derived(screens[step]);
-	const pages: Partial<Record<Step, typeof Start>> = { start: Start, spot: Spot, trust: Trust, explain: Explain, share: Share, careers: Jobs, bergen: Bergen, teachers: Teachers };
+	const pages: Partial<Record<Step, typeof Start>> = {
+		start: Start, pictures: Pictures, closer: Closer, sprinkler: Sprinkler, floes: Floes, 'ice-cover': Still, spot: Spot, trust: Trust, explain: Explain,
+		ask: Ask, examples: Examples, shape: Shape, 'find-out': FindOut, compare: Compare, count: Count, share: Share, bergen: Bergen, teachers: Teachers
+	};
 	let Page = $derived(pages[step]);
 	let fromDiscover = $state<string>();
 	let discover = $derived(fromDiscover ?? environment());
@@ -48,6 +63,8 @@
 	{#key step}
 		{#if Page}
 			<Page {discover} />
+		{:else if step.startsWith('wonder')}
+			<Wonder step={step as WonderStep} {discover} />
 		{:else if step === 'ship' || step === 'cloud'}
 			<Call {step} {discover} />
 		{:else}

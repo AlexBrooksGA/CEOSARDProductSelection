@@ -9,8 +9,8 @@
 	import Observe from './Observe.svelte';
 	let { step, discover }: { step: Step; discover: string } = $props();
 	let screen: Screen = $derived(screens[step]);
-	let full = $derived(step === 'fields' || step === 'ice');
-	const observations: Step[] = ['satellite-basics', 'fields', 'pencil', 'irrigation', 'ice', 'floes', 'ice-cover'];
+	let full = $derived(step === 'ice');
+	const observations: Step[] = ['satellite-basics', 'ice'];
 </script>
 
 {#snippet heading()}

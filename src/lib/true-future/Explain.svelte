@@ -30,6 +30,7 @@
 		for (const area of Object.values(areas)) fit(area);
 	});
 	onMount(() => {
+		book.show('forest');
 		const refit = () => Object.values(areas).forEach(fit);
 		void document.fonts?.ready.then(refit);
 		addEventListener('resize', refit);
@@ -77,7 +78,10 @@
 				<output for="tf-sure">{certainty(book.choices.sure)}</output>
 				<input id="tf-sure" type="range" min="0" max="100" bind:value={book.choices.sure} onchange={() => book.saveChoices()} aria-valuetext={certainty(book.choices.sure)} />
 			</div>
-			<a class="pill" href={lesson('share')}>Make my poster →</a>
+			<div class="on">
+				<a class="pill" href={lesson('share')}>Make my poster →</a>
+				<a class="second" href={lesson('wonder-forest')}>So now I’m wondering… →</a>
+			</div>
 		</div>
 	</div>
 	<div class="evidence night">
@@ -119,6 +123,7 @@
 	details { border-top: 1px solid var(--rule); padding-block: 6px; }
 	summary { color: var(--link); font-weight: 600; cursor: pointer; padding-block: 11px; width: fit-content; }
 	.end { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 44px; }
+	.on { display: grid; justify-items: center; gap: 4px; }
 	.sure { flex: 1 1 280px; color: var(--ink); }
 	.sure label { font-size: 1.05rem; font-weight: 400; letter-spacing: 0; color: var(--secondary); }
 	output { display: block; font-size: clamp(1.8rem, 2.6vw, 2.7rem); letter-spacing: -0.04em; line-height: 1.15; }
@@ -136,6 +141,7 @@
 		figure :global(.picture) { --zoom: 1700px; --ring: 88px; --fy: 0.42; }
 		figcaption { left: 14px; bottom: 12px; }
 		.differs { left: 50%; top: 14px; transform: translateX(-50%); }
+		.on { width: 100%; }
 		.end .pill { width: 100%; }
 	}
 </style>

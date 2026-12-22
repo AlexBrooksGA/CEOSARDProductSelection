@@ -20,19 +20,22 @@
 		cut?: number;
 		label?: string;
 		eager?: boolean;
+		/** On a phone, split the pictures top and bottom instead of left and right. */
+		stack?: boolean;
 		marks?: Snippet;
 		onpick?: (x: number, y: number) => void;
 	};
-	let { width, height, focus, after, before, cut = $bindable(50), label = 'Move the line between the two pictures', eager = false, marks, onpick }: Props = $props();
+	let { width, height, focus, after, before, cut = $bindable(50), label = 'Move the line between the two pictures', eager = false, stack = false, marks, onpick }: Props = $props();
 	let box: HTMLDivElement;
 	let map = $state<HTMLDivElement>();
 	let dragging = $state(false);
-	const srcset = (source: Source) => `${art(source.small)} 1000w, ${art(source.src)} 2000w`;
+	const srcset = (source: Source) => (source.small === source.src ? undefined : `${art(source.small)} 1000w, ${art(source.src)} ${width}w`);
 
 	function move(e: PointerEvent) {
 		if (!dragging) return;
 		const rect = box.getBoundingClientRect();
-		cut = Math.round(Math.min(97, Math.max(3, ((e.clientX - rect.left) / rect.width) * 100)) * 10) / 10;
+		const across = (e.clientX - rect.left) / rect.width, down = (e.clientY - rect.top) / rect.height;
+		cut = Math.round(Math.min(97, Math.max(3, (stack && matchMedia('(max-width: 760px)').matches ? down : across) * 100)) * 10) / 10;
 	}
 	function pick(e: MouseEvent) {
 		const rect = map!.getBoundingClientRect();
@@ -42,10 +45,10 @@
 	}
 </script>
 
-<div class="picture" bind:this={box} style:--ax={focus.x / width} style:--ay={focus.y / height} style:--ratio={width / height} style:--cut={cut}>
-	<div class="view"><div class="map"><img src={art(after.src)} srcset={srcset(after)} sizes="130vw" alt={after.alt ?? ''} {width} {height} fetchpriority={eager ? 'high' : undefined} /></div></div>
+<div class="picture" class:stack bind:this={box} style:--ax={focus.x / width} style:--ay={focus.y / height} style:--ratio={width / height} style:--cut={cut}>
+	<div class="view"><div class="map"><img src={art(after.src)} srcset={srcset(after)} sizes="130vw" alt={after.alt ?? ''} draggable="false" {width} {height} fetchpriority={eager ? 'high' : undefined} /></div></div>
 	{#if before}
-		<div class="view split"><div class="map"><img src={art(before.src)} srcset={srcset(before)} sizes="130vw" alt={before.alt ?? ''} {width} {height} /></div></div>
+		<div class="view split"><div class="map"><img src={art(before.src)} srcset={srcset(before)} sizes="130vw" alt={before.alt ?? ''} draggable="false" {width} {height} /></div></div>
 	{/if}
 	<div class="shade"></div>
 	{#if onpick}<button class="surface" type="button" aria-label="Mark a place on the picture" onclick={pick}></button>{/if}
@@ -127,5 +130,9 @@
 	.slider:focus-visible + .line .knob { outline: 4px solid #ffda88; outline-offset: 4px; }
 	@media (max-width: 760px) {
 		.knob { width: 48px; height: 48px; margin: -24px; font-size: 1.3rem; }
+		.stack .split { clip-path: inset(0 0 calc(100% - var(--cut) * 1%) 0); }
+		.stack .line { inset: calc(var(--cut) * 1%) 0 auto; width: auto; height: 4px; margin: -2px 0 0; }
+		.stack .knob { left: auto; right: 40px; top: 50%; transform: rotate(90deg); }
+		.stack .slider { left: 50%; top: calc(var(--cut) * 1%); }
 	}
 </style>

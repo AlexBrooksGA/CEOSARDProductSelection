@@ -1,57 +1,33 @@
 <script lang="ts">
+	/** The poster is the form. Type on it, then save it. */
 	import { onMount } from 'svelte';
-	import { lesson } from './links';
-	import { drawPoster, posterText, sizes, toJpeg, type Poster } from './poster';
+	import { art, lesson } from './links';
+	import { drawPoster, fixed, kinds, makePoster, posterText, sizes, toJpeg } from './poster';
 	import { pdf } from './pdf';
+	import { certainty } from './replies';
 	import { prepareSaving, saveFile } from './save';
 	import { workbook, type Prompt } from './work.svelte';
-	import { frame, patchA, pictures } from './palaw';
 	import Bar from './Bar.svelte';
 	import Picture from './Picture.svelte';
 	let { discover }: { discover: string } = $props();
 	const book = workbook();
-	let canvas: HTMLCanvasElement;
+	const stops = ['Webinar', 'Poster exhibition', 'Youth Summit'];
+	let of = $derived(book.choices.posterOf ?? (book.answers.asked ? 'own' : 'circles'));
+	let kind = $derived(kinds[of]);
+	let t = $derived(fixed[book.choices.language]);
+	let headline = $derived(book.answers[kind.headline.id] ?? kind.headline.value);
 	let status = $state('');
 	let saving = $state(false);
-	let failed = $state(false);
-	let poster = $derived<Poster>({
-		headline: book.answers.headline ?? '',
-		lines: (['notice', 'think', 'check'] as const).map((id) => book.answers[id] ?? ''),
-		question: book.answers.question ?? '',
-		name: book.answers.name ?? '',
-		sure: book.choices.sure,
-		language: book.choices.language
-	});
-	let size = $derived(sizes[book.choices.poster]);
-	let blank = $derived(!poster.lines.some((text) => text.trim()));
-	let timer: ReturnType<typeof setTimeout>;
-	let job = 0;
+	/** Widths of the printed words, so a sentence can start beside them. */
+	let leads = $state<Partial<Record<Prompt, number>>>({});
 	onMount(prepareSaving);
-	$effect(() => {
-		const next = $state.snapshot(poster) as Poster, { width, height } = size;
-		clearTimeout(timer);
-		timer = setTimeout(async () => {
-			// Draw away from the page, so a slow older drawing never replaces a newer one.
-			const mine = ++job, sheet = document.createElement('canvas'), scale = 980 / width;
-			try {
-				await drawPoster(sheet, { width: 980, height: Math.round(height * scale) }, next);
-				if (mine !== job || !canvas) return;
-				canvas.width = sheet.width;
-				canvas.height = sheet.height;
-				canvas.getContext('2d')!.drawImage(sheet, 0, 0);
-				failed = false;
-			} catch {
-				failed = true;
-			}
-		}, 60);
-		return () => clearTimeout(timer);
-	});
+	const poster = () => makePoster(of, $state.snapshot(book.answers) as Partial<Record<Prompt, string>>, book.choices.language, certainty(book.choices.sure), book.picture?.image);
 	async function save() {
 		saving = true;
 		status = 'Making your poster…';
 		try {
 			const sheet = document.createElement('canvas');
-			await drawPoster(sheet, size, $state.snapshot(poster) as Poster);
+			await drawPoster(sheet, sizes[book.choices.poster], poster());
 			const picture = await toJpeg(sheet);
 			const print = book.choices.poster === 'print';
 			// A2 paper. It prints on A3 and A4 at the same shape.
@@ -65,78 +41,157 @@
 	}
 	async function copy() {
 		try {
-			await navigator.clipboard.writeText(posterText(poster));
+			await navigator.clipboard.writeText(posterText(poster()));
 			status = 'Words copied.';
 		} catch {
-			status = 'Copying is blocked here. Select your words on the last screen instead.';
+			status = 'Copying is blocked here. Select the words on the poster instead.';
 		}
 	}
-	const write = (id: Prompt) => (e: Event & { currentTarget: HTMLInputElement | HTMLTextAreaElement }) => book.write(id, e.currentTarget.value);
+	async function add(e: Event & { currentTarget: HTMLInputElement }) {
+		const file = e.currentTarget.files?.[0];
+		e.currentTarget.value = '';
+		if (!file) return;
+		try {
+			const image = await createImageBitmap(file), view = document.createElement('canvas');
+			// A small copy for the page. The saved poster uses the whole picture.
+			const scale = Math.min(1, 1200 / Math.max(image.width, image.height));
+			view.width = Math.round(image.width * scale);
+			view.height = Math.round(image.height * scale);
+			view.getContext('2d')!.drawImage(image, 0, 0, view.width, view.height);
+			book.usePicture({ image, url: view.toDataURL('image/jpeg', 0.85) });
+			status = '';
+		} catch {
+			status = 'That picture couldn’t be opened. Try a JPEG or PNG.';
+		}
+	}
+	const crop = (source: string) => {
+		const { size, crop: c } = kind.pair!;
+		return `background-image:url("${art(source)}");background-size:${(size.width / c.w) * 100}% auto;background-position:${(c.x / (size.width - c.w)) * 100}% ${(c.y / (size.height - c.h)) * 100}%`;
+	};
 </script>
 
+{#snippet words(id: Prompt, value: string, label: string, hint: string, max: number)}
+	<span class="grow" data-words={(book.answers[id] ?? value) || hint}>
+		<textarea id={'tf-' + id} rows="1" maxlength={max} autocomplete="off" spellcheck="false" aria-label={label} placeholder={hint} value={book.answers[id] ?? value}
+			oninput={(e) => book.write(id, e.currentTarget.value.replace(/\n/g, ' '))}></textarea>
+	</span>
+{/snippet}
+
 <section class="stage night share">
-	<div class="backdrop"><Picture {...frame} focus={patchA} after={pictures[2026]} /></div>
+	<div class="backdrop"><Picture width={1800} height={1200} focus={{ x: 1040, y: 640 }} after={{ src: 'bergen.webp', small: 'bergen-small.webp', alt: '' }} /></div>
 	<Bar step="share" {discover} />
+	<p class="credit place">Bergen · Sentinel-2, 20 May 2025</p>
 	<div class="frame desk">
-		<div class="words">
-			<h1 class="huge">Put it on the <em>wall.</em></h1>
-			{#if blank}<p class="nudge">Your three sentences go on here too. <a href={lesson('explain')}>Write them first</a></p>{/if}
-			<div class="rows">
-				<label><span>Headline</span><input id="tf-headline" type="text" maxlength="60" autocomplete="off" placeholder="The forest…" value={book.answers.headline ?? ''} oninput={write('headline')} /></label>
-				<label><span>My question</span><input id="tf-question" type="text" maxlength="140" autocomplete="off" placeholder="Who decides…" value={book.answers.question ?? ''} oninput={write('question')} /></label>
-				<label><span>First name</span><input id="tf-name" type="text" maxlength="30" autocomplete="off" placeholder="Leave blank if you like" value={book.answers.name ?? ''} oninput={write('name')} /></label>
-				<label><span>Size</span><select id="tf-size" bind:value={book.choices.poster} onchange={() => book.saveChoices()}><option value="print">A2 to A4 poster</option><option value="phone">Phone screen</option></select></label>
-				<label><span>Printed words</span><select id="tf-language" bind:value={book.choices.language} onchange={() => book.saveChoices()}><option value="en">English</option><option value="es">Español</option><option value="no">Norsk</option></select></label>
+		<div class="paper" class:phone={book.choices.poster === 'phone'} role="group" aria-label="Your poster. Type on it to change the words.">
+			{#if kind.pair}
+				<div class="pair" role="img" aria-label={`The same place in ${kind.pair.labels[0]} and in ${kind.pair.labels[1]}`}>
+					<span style={crop(kind.pair.before)}><b>{kind.pair.labels[0]}</b></span><span style={crop(kind.pair.after)}><b>{kind.pair.labels[1]}</b></span>
+				</div>
+			{:else}
+				<div class="own" class:filled={book.picture}>
+					{#if book.picture}<img src={book.picture.url} alt="Your own" />{:else}<p>{t.stick}</p>{/if}
+					<label class="add">{book.picture ? 'Change the picture' : 'Or add one from this device'}<input type="file" accept="image/*" onchange={add} /></label>
+				</div>
+			{/if}
+			<div class="sheet">
+				<div class="headline" class:long={headline.length > 26} class:longer={headline.length > 52}>{@render words(kind.headline.id, kind.headline.value, 'Headline', kind.headline.hint, 140)}</div>
+				<div class="found">{@render words(kind.found.id, kind.found.value, 'What I found', kind.found.hint, 160)}</div>
+				{#each kind.lines as { id, lead, value, hint } (id)}
+					<div class="line" style:--lead={(leads[id] ?? 0) + 'px'}><b bind:clientWidth={leads[id]}>{lead ? t[lead] : ''}</b>{@render words(id, value, lead ? fixed.en[lead].replace(':', '') : 'More', hint, 240)}</div>
+				{/each}
+				{#if book.answers.question?.trim()}<p class="line asked"><b>{t.question}</b> {book.answers.question}</p>{/if}
+				<div class="sign">
+					<label>{t.by} <input id="tf-name" type="text" maxlength="30" autocomplete="off" aria-label="First name" value={book.answers.name ?? ''} oninput={(e) => book.write('name', e.currentTarget.value)} /></label>
+					<label>{t.group} <input class="short" id="tf-group" type="text" maxlength="12" autocomplete="off" aria-label="Class" value={book.answers.group ?? ''} oninput={(e) => book.write('group', e.currentTarget.value)} /></label>
+				</div>
 			</div>
-			<div class="launch">
+		</div>
+		<div class="side">
+			<h1 class="huge">Put it on the wall. Or take it to <em>Bergen.</em></h1>
+			<p class="big">Space agency leaders meet there in November 2027. What would you ask them?</p>
+			<div class="actions">
 				<button class="pill" type="button" disabled={saving} onclick={save}>Save my poster</button>
-				<p>Nothing is uploaded.<br />You decide who sees it.</p>
+				<a class="second" href={lesson('bergen')}>Ask a space agency leader →</a>
 			</div>
 			<p class="status" role="status">{status}</p>
-			<p class="after"><button type="button" class="quiet" onclick={copy}>Copy the words</button><a href={lesson('bergen')}>Next stop, Bergen →</a></p>
-		</div>
-		<div class="wall">
-			<div class="paper" class:phone={book.choices.poster === 'phone'}>
-				<div role="img" aria-label={'Your poster. ' + posterText(poster)}><canvas bind:this={canvas} width="980" height={book.choices.poster === 'phone' ? 1742 : 1386}></canvas></div>
-				{#if failed}<p class="failed">The poster pictures didn’t load. Check your connection, then change any setting to try again.</p>{/if}
+			<div class="options">
+				<span>Type on the poster to change it.</span>
+				<label>Size <select id="tf-size" bind:value={book.choices.poster} onchange={() => book.saveChoices()}><option value="print">Paper, A2 to A4</option><option value="phone">Phone screen</option></select></label>
+				<label>Printed words <select id="tf-language" bind:value={book.choices.language} onchange={() => book.saveChoices()}><option value="en">English</option><option value="es">Español</option><option value="no">Norsk</option></select></label>
+				<button type="button" class="quiet" onclick={copy}>Copy the words</button>
 			</div>
+			<ul class="stops">
+				{#each stops as stop (stop)}<li><strong>{stop}</strong><i>○ Date not confirmed</i></li>{/each}
+			</ul>
 		</div>
 	</div>
 </section>
 
 <style>
 	.share { display: grid; grid-template-rows: auto 1fr; }
-	.backdrop { position: absolute; inset: 0; opacity: 0.3; }
-	.backdrop :global(.picture) { --shade: linear-gradient(90deg, #041d2cd9 20%, #041d2c66); --zoom: 3200px; }
-	.desk { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); gap: clamp(24px, 6vw, 120px); align-items: center; padding-block: 6px clamp(28px, 5svh, 56px); }
-	h1 { max-width: 4.6em; margin-left: -0.04em; font-size: clamp(3.4rem, min(7.4vw, 15svh), 8rem); }
-	.nudge { margin-top: 18px; color: #fff; font-size: 1.1rem; }
-	.nudge a { text-decoration: underline; text-underline-offset: 4px; }
-	.rows { max-width: 500px; margin-top: clamp(18px, 3svh, 30px); border-bottom: 1px solid #ffffff3d; }
-	.rows label { display: grid; grid-template-columns: 9.4em 1fr; align-items: center; border-top: 1px solid #ffffff3d; color: var(--secondary); }
-	input, select { width: 100%; min-height: 46px; border: 0; padding: 0 6px; background: none; color: #fff; font-weight: 600; font-size: 1.05rem; text-align: right; text-align-last: right; border-radius: 4px; }
-	input::placeholder { color: #b3c8d2; font-weight: 400; opacity: 1; }
+	.backdrop { position: absolute; inset: 0; }
+	.backdrop :global(.picture) { --fx: 0.74; --fy: 0.5; --over-w: 0.8; --shade: linear-gradient(90deg, #041d2c 34%, #041d2ccc 60%, #041d2c80), linear-gradient(180deg, #021625b3, #02162500 18%); }
+	.place { position: absolute; z-index: 1; top: 88px; right: 28px; }
+	.desk { position: relative; display: grid; grid-template-columns: minmax(0, 478fr) minmax(0, 896fr); gap: clamp(28px, 6.2vw, 120px); align-items: start; padding-block: clamp(10px, 3.2svh, 32px) clamp(24px, 5svh, 48px); }
+	.paper { container-type: inline-size; width: 100%; max-width: min(100%, 81svh * 0.707); justify-self: center; border-radius: 4px; background: #f3eee2; color: #16233f; overflow: hidden; display: grid; }
+	/* Sized from the paper's width, so the poster keeps its look at any size. */
+	.pair, .own { height: 73.6cqw; }
+	.phone .pair, .phone .own { height: 108cqw; }
+	.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9cqw; background: #fff; }
+	.pair span { position: relative; }
+	.pair b { position: absolute; bottom: 2.4cqw; left: 3.4cqw; padding: 0.5cqw 2.1cqw; background: #041d2c; color: #fff; font-weight: 600; font-size: 4.2cqw; line-height: 1.2; }
+	.pair span + span b { left: auto; right: 3.4cqw; }
+	.own { position: relative; display: grid; place-content: center; justify-items: center; gap: 8px; background: #fffdf8; text-align: center; }
+	.own:not(.filled)::before { content: ''; position: absolute; inset: 3.4cqw; border: 2px dashed #c4b99d; pointer-events: none; }
+	.own p { color: #4a5468; font-size: 1.1rem; }
+	.own img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+	.add { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 22px; color: #0b5d56; font-weight: 600; cursor: pointer; }
+	.add:hover { text-decoration: underline; text-underline-offset: 4px; }
+	.add:focus-within { outline: 3px solid #0f766e; }
+	.filled .add { align-self: end; background: #fffdf8; }
+	.filled { place-content: end center; padding-bottom: 14px; }
+	.add input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+	.sheet { padding: 5cqw 5.4cqw 5cqw; }
+	.grow { display: grid; }
+	.grow::after { content: attr(data-words) ' '; visibility: hidden; white-space: pre-wrap; }
+	.grow::after, textarea { grid-area: 1 / 1; width: 100%; min-width: 0; padding: 0; overflow-wrap: anywhere; }
+	textarea { min-height: 0; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; letter-spacing: inherit; resize: none; overflow: hidden; }
+	.sheet ::placeholder { color: #7d7359; opacity: 1; }
+	.sheet textarea:hover, .sheet input:hover { background: #e7dfcc80; }
+	.sheet :is(textarea, input):focus-visible { outline: 2px solid #0f766e; outline-offset: 3px; background: #fffdf8; }
+	.headline { margin-left: -0.03em; font-weight: 600; font-size: 13.8cqw; line-height: 0.99; letter-spacing: -0.05em; }
+	.headline .grow::after, .headline textarea { padding-bottom: 0.14em; }
+	.headline.long { font-size: 10.4cqw; }
+	.headline.longer { font-size: 7.6cqw; line-height: 1.04; }
+	.found { margin-top: 1.2cqw; font-weight: 600; font-size: 4.8cqw; line-height: 1.27; letter-spacing: -0.02em; }
+	.line { margin-top: 2cqw; color: #4a5468; font-size: max(3.55cqw, 13px); line-height: 1.42; }
+	.line { position: relative; }
+	.line b { font-weight: inherit; }
+	div.line b { position: absolute; }
+	div.line .grow::after, div.line textarea { text-indent: calc(var(--lead) + 0.3em); }
+	.sign { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2.6cqw; color: #4a5468; font: max(2.6cqw, 12px) var(--font-mono); }
+	.sign label { display: inline-flex; align-items: end; gap: 6px; }
+	.sign input { width: 11em; min-height: 30px; padding: 0 2px; border: 0; border-bottom: 1px solid #4a5468; border-radius: 0; background: none; color: #16233f; font: inherit; }
+	.sign .short { width: 5em; }
+	.side { display: flex; flex-direction: column; min-height: 100%; padding-top: 18px; }
+	.share h1 { text-wrap: wrap; max-width: 8.1em; margin-left: -0.05em; font-size: clamp(3.1rem, min(6.4vw, 12.2svh), 8.4rem); line-height: 0.98; }
+	.big { max-width: 25em; margin-top: clamp(18px, 3.4svh, 34px); font-size: clamp(1.2rem, 1.56vw, 1.75rem); line-height: 1.4; }
+	.actions { margin-top: clamp(20px, 3.8svh, 38px); }
+	.pill { min-height: 64px; }
+	.status { min-height: 1.5em; margin-top: 8px; color: var(--gold); font-weight: 600; }
+	.options { display: flex; flex-wrap: wrap; align-items: center; gap: 0 26px; margin-top: 4px; color: var(--secondary); }
+	.options span { flex-basis: 100%; }
+	.options label { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+	select { min-height: 44px; border: 0; padding: 0 4px; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 	option { background: #041d2c; color: #fff; }
-	.launch { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 24px; }
-	.launch p { color: var(--secondary); line-height: 1.35; }
-	.status { min-height: 1.5em; margin-top: 10px; color: var(--gold); font-weight: 600; }
-	.after { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; }
-	.wall { display: grid; justify-items: center; }
-	.paper { position: relative; transform: rotate(-1.6deg); border: 10px solid #fffdf8; box-shadow: 0 30px 70px #00000080; background: #041d2c; }
-	.paper::before { content: ''; position: absolute; z-index: -1; inset: 0 -14px -16px 6px; background: #e4dccb; transform: rotate(4.6deg); }
-	canvas { display: block; width: auto; height: min(690px, 78svh); max-width: 100%; object-fit: contain; }
-	.paper:not(.phone) canvas { aspect-ratio: 980 / 1386; }
-	.phone canvas { aspect-ratio: 980 / 1742; }
-	.failed { position: absolute; inset: auto 20px 20px; color: #fff; }
+	.stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 20px; margin: auto 0 0; padding: 18px 0 0; border-top: 1px solid #ffffff40; list-style: none; }
+	.stops strong { display: block; font-size: clamp(1.15rem, 1.44vw, 1.6rem); line-height: 1.3; letter-spacing: -0.02em; }
+	.stops i { color: var(--secondary); font-size: 1.02rem; }
 	@media (max-width: 900px) {
-		.desk { grid-template-columns: minmax(0, 1fr); }
-		.wall { order: -1; padding-top: 10px; }
-		canvas { height: auto; width: min(78vw, 380px); }
-		.launch .pill { width: 100%; }
-		.rows { max-width: none; }
-	}
-	@media (prefers-reduced-motion: no-preference) {
-		.paper { transition: transform 0.25s; }
-		.paper:hover { transform: rotate(0deg); }
+		.desk { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+		.paper { max-width: 440px; }
+		.side { padding: 0; }
+		.place { display: none; }
+		.stops { grid-template-columns: minmax(0, 1fr); margin-top: 26px; }
 	}
 </style>
