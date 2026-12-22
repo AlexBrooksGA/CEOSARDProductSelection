@@ -12,7 +12,7 @@
  *   the user chose.
  * Pure: no UI, storage or network.
  */
-import { CRITERION_BY_NAME, describeTarget, MODE_LABELS } from './criteria';
+import { COVERAGE_LEVELS, CRITERION_BY_NAME, describeTarget, MODE_LABELS } from './criteria';
 import { cloneState, type ExplorerState } from './explorer';
 import { accessAction, safeUrl } from './facts';
 import { ALL_FAMILIES, OPTICAL_AND_RADAR } from './filters';
@@ -136,7 +136,6 @@ const FAMILY_CODES: Record<FamilyCode, string> = {
 	st: 'Surface Temperature',
 	ar: 'Aquatic Reflectance'
 };
-const COVERAGE_LEVELS = new Set(['Global', 'Continental or multi-country', 'National', 'Regional', 'Local or targeted']);
 
 /** Structural validation of the version-controlled guidance file. */
 export function loadGuidance(raw: unknown): Guidance {
@@ -162,7 +161,7 @@ export function loadGuidance(raw: unknown): Guidance {
 		if (need.themes !== null && (!Array.isArray(need.themes) || need.themes.some((id) => !themeIds.has(id)))) throw new GuidanceError(`Need ${need.id} names an unknown theme.`);
 		if (familyFor(need.families) === null) throw new GuidanceError(`Need ${need.id} combines families the explorer cannot filter together.`);
 	}
-	for (const region of g.regions) if (region.coverage !== null && !COVERAGE_LEVELS.has(region.coverage)) throw new GuidanceError(`Region ${region.id} has an unknown coverage level.`);
+	for (const region of g.regions) if (region.coverage !== null && !(COVERAGE_LEVELS as readonly string[]).includes(region.coverage)) throw new GuidanceError(`Region ${region.id} has an unknown coverage level.`);
 	const inRange = (value: number | null, name: 'spatial_resolution_m' | 'revisit_days') => {
 		const d = CRITERION_BY_NAME[name];
 		return value === null || (d.kind === 'number' && Number.isFinite(value) && value >= d.min && value <= d.max);

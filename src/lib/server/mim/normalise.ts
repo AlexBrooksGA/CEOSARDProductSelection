@@ -5,6 +5,7 @@
  * is a labelled display fallback and is never assigned to `spatial_resolution_m`.
  */
 import { PRODUCT_DEFAULTS } from '$lib/domain/catalogue';
+import { MIM_SOURCE_TYPE } from '$lib/domain/facts';
 import { formatG } from '$lib/domain/text';
 import type { Product } from '$lib/domain/types';
 
@@ -173,7 +174,7 @@ export function normaliseMimProduct(item: Json, instrumentsById: Map<number, Jso
 		information_url: documentationUrl,
 		access_url: accessUrl,
 		ceos_ard_record_url: documentationUrl,
-		source_type: 'MIM API product',
+		source_type: MIM_SOURCE_TYPE,
 		source_url: documentationUrl || sourceUrl.replace(/\/products\/?$/, `/product/${pyStr(productId)}`),
 		notes: fallbackNote || 'MIM API product joined to linked instruments by stable instrument ID.'
 	};

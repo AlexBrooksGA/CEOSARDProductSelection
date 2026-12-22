@@ -8,6 +8,7 @@
 	import StudyResults from '$lib/components/purpose/StudyResults.svelte';
 	import PurposeJourney from '$lib/components/purpose/PurposeJourney.svelte';
 	import PurposeSummary from '$lib/components/purpose/PurposeSummary.svelte';
+	import { ALL_FAMILIES } from '$lib/domain/filters';
 	import { app } from '$lib/state/app.svelte';
 
 	const store = app();
@@ -23,7 +24,7 @@
 	// On narrow screens the criteria collapse so results come first; active restrictions stay visible above results.
 	let criteriaOpen = $derived(store.isOpen('narrow-criteria', false));
 	let activeCount = $derived(
-		Object.keys(store.explorer.criteria).length + (store.explorer.search.trim() ? 1 : 0) + (store.explorer.family !== 'All product families' ? 1 : 0)
+		Object.keys(store.explorer.criteria).length + (store.explorer.search.trim() ? 1 : 0) + (store.explorer.family !== ALL_FAMILIES ? 1 : 0)
 	);
 </script>
 

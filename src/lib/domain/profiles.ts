@@ -75,10 +75,6 @@ function describeSetting(name: CriterionName, setting: { mode: string; value: un
 	return `${describeTarget(name, setting.value)} · ${MODE_LABELS[setting.mode]}`;
 }
 
-function scopeLabel(scope: CeosFilter): string {
-	return SCOPE_LABELS[scope];
-}
-
 export const SCOPE_LABELS: Record<CeosFilter, string> = {
 	'CEOS-ARD assessed only': 'CEOS-ARD assessed products',
 	'All statuses': 'All available statuses',
@@ -97,7 +93,7 @@ export function previewProfile(state: ExplorerState, profile: Profile): ProfileP
 	const settings = profileSettings(profile);
 	const changes: ProfileChange[] = [];
 	if (state.family !== settings.family) changes.push({ label: 'Measurement family', from: state.family, to: settings.family });
-	if (state.scope !== settings.scope) changes.push({ label: 'Catalogue scope', from: scopeLabel(state.scope), to: scopeLabel(settings.scope) });
+	if (state.scope !== settings.scope) changes.push({ label: 'Catalogue scope', from: SCOPE_LABELS[state.scope], to: SCOPE_LABELS[settings.scope] });
 	if (state.hideUnknown !== settings.hideUnknown) {
 		changes.push({ label: 'Records with unreported values', from: state.hideUnknown ? 'Hidden' : 'Kept', to: settings.hideUnknown ? 'Hidden' : 'Kept' });
 	}
@@ -154,15 +150,17 @@ export interface LegacyToggles {
 	coverage_filter: string;
 }
 
+/** The numeric criteria with the prototype's session keys for their switch and limit. */
+const LEGACY_NUMERIC_CRITERIA: [string, keyof LegacyToggles, keyof LegacyToggles][] = [
+	['spatial_resolution_m', 'use_spatial', 'spatial_limit'],
+	['revisit_days', 'use_revisit', 'revisit_limit'],
+	['radiometric_bit_depth', 'use_bit_depth', 'min_bit_depth']
+];
+
 /** Port of `build_active_profile` (prototype semantics: enabling a criterion reuses the profile's mode, else Preferred). */
 export function legacyBuildActiveProfile(selected: Profile, toggles: LegacyToggles): Profile {
 	const criteria: Criteria = structuredClone(selected.criteria);
-	const rows: [string, keyof LegacyToggles, keyof LegacyToggles][] = [
-		['spatial_resolution_m', 'use_spatial', 'spatial_limit'],
-		['revisit_days', 'use_revisit', 'revisit_limit'],
-		['radiometric_bit_depth', 'use_bit_depth', 'min_bit_depth']
-	];
-	for (const [name, enabledKey, valueKey] of rows) {
+	for (const [name, enabledKey, valueKey] of LEGACY_NUMERIC_CRITERIA) {
 		const original = criteria[name]?.mode ?? 'preferred';
 		criteria[name] = {
 			mode: toggles[enabledKey] ? (original !== 'not_used' ? original : 'preferred') : 'not_used',
@@ -190,12 +188,7 @@ export interface LegacyFilterSession extends LegacyToggles {
 
 /** Port of `filters_changed` (including its omission of coverage), kept for parity tests. */
 export function legacyFiltersChanged(selected: Profile, session: LegacyFilterSession): boolean {
-	const rows: [string, keyof LegacyToggles, keyof LegacyToggles][] = [
-		['spatial_resolution_m', 'use_spatial', 'spatial_limit'],
-		['revisit_days', 'use_revisit', 'revisit_limit'],
-		['radiometric_bit_depth', 'use_bit_depth', 'min_bit_depth']
-	];
-	for (const [criterion, useKey, valueKey] of rows) {
+	for (const [criterion, useKey, valueKey] of LEGACY_NUMERIC_CRITERIA) {
 		const setting = selected.criteria[criterion] ?? { mode: 'not_used', value: null };
 		if (session[useKey] !== (setting.mode !== 'not_used')) return true;
 		if (session[useKey] && Number(session[valueKey]) !== Number(setting.value)) return true;

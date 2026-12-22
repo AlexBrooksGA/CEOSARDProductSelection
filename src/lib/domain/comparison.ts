@@ -23,7 +23,7 @@ import {
 	type Fact
 } from './facts';
 import { mimFormatFill, mimInstrumentResolutionFill, mimInstrumentTypeFill, mimMissionStatusText, mimMissionYearsText, mimSwathFill, type MimSummary } from './mim';
-import { criterionReasons } from './presentation';
+import { criterionReasons, type CriterionReason } from './presentation';
 import { CHECK_OUTCOME_LABELS, checkActions, productMeasurementNote, type CheckOutcome, type Guidance, type PurposeAnswers, type ResolvedCheck } from './purpose';
 import { evaluateProduct } from './matching';
 import type { CqasSummary } from './cqas';
@@ -77,9 +77,26 @@ function factCell(fact: Fact): ComparisonCell {
 	};
 }
 
+/** A value that exists only in the CEOS MIM database. */
+function mimCell(text: string | null | undefined): ComparisonCell {
+	return { text: text ?? null, mim: Boolean(text) };
+}
+
 function row(id: string, label: string, cells: ComparisonCell[], help?: string): ComparisonRow {
 	const comparable = cells.map((cell) => `${cell.text ?? cell.missingText ?? ''}|${cell.state ?? ''}|${cell.lines?.join('|') ?? ''}`);
 	return { id, label, help, cells, differs: new Set(comparable).size > 1 };
+}
+
+/** How one product compares with one active screening criterion. */
+function criterionCell(reason: CriterionReason | undefined): ComparisonCell {
+	if (!reason) return { text: null, missingText: 'Not evaluated' };
+	const required = reason.mode === 'required';
+	const text = {
+		met: `Reported value meets your criterion (${reason.reported})`,
+		outside: `Outside your ${required ? 'requirement' : 'preference'} (reported ${reason.reported})`,
+		unknown: 'Evidence needed — not reported (manual check)'
+	}[reason.state];
+	return { text, state: reason.state, detail: `${reason.target} · ${required ? 'Required' : 'Preferred'}` };
 }
 
 export interface ComparisonPurpose {
@@ -120,10 +137,13 @@ export function buildComparison(
 ): ComparisonGroup[] {
 	const prov = (product: Product) => provenance[product.id];
 	const mim = (product: Product) => mimSummaries[product.id] ?? null;
+	/** A row that shows one catalogue field as recorded, with the usual missing-value wording. */
+	const textRow = (id: string, label: string, field: keyof Product) => row(id, label, products.map((p) => factCell(textFact(p, label, field, prov(p)))));
 	const mimMissingText = (product: Product) => (mim(product) ? 'No missions recorded in the CEOS MIM database' : 'Not linked to the CEOS MIM database');
 	const groups: ComparisonGroup[] = [];
 
 	const active = activeCriteria(criteria);
+	const reasons = products.map((product) => criterionReasons(evaluateProduct(product, { criteria }), criteria));
 	groups.push({
 		id: 'requirements',
 		title: 'My requirements and open checks',
@@ -139,14 +159,8 @@ export function buildComparison(
 		optional: false,
 		rows: [
 			...active.map(([name]) => {
-				const cells = products.map((product) => {
-					const reason = criterionReasons(evaluateProduct(product, { criteria }), criteria).find((item) => item.name === name);
-					return reason
-						? { text: reason.state === 'met' ? `Reported value meets your criterion (${reason.reported})` : reason.state === 'outside' ? `Outside your ${reason.mode === 'required' ? 'requirement' : 'preference'} (reported ${reason.reported})` : 'Evidence needed — not reported (manual check)', state: reason.state, detail: `${reason.target} · ${reason.mode === 'required' ? 'Required' : 'Preferred'}` }
-						: { text: null, missingText: 'Not evaluated' };
-				});
-				const label = criterionReasons(evaluateProduct(products[0]!, { criteria }), criteria).find((item) => item.name === name)?.label ?? name;
-				return row(`criterion-${name}`, label, cells);
+				const byProduct = reasons.map((list) => list.find((item) => item.name === name));
+				return row(`criterion-${name}`, byProduct[0]?.label ?? name, byProduct.map(criterionCell));
 			}),
 			...(purpose
 				? [
@@ -184,7 +198,7 @@ export function buildComparison(
 			row('spatial', 'Spatial resolution', products.map((p) => factCell(spatialFact(p, prov(p)))), 'Product grid or resolution. An instrument value is shown only as a labelled display fallback.'),
 			row('revisit', 'Nominal revisit', products.map((p) => factCell(revisitFact(p, prov(p)))), 'An observation opportunity, not guaranteed usable imagery.'),
 			row('record-period', 'Observation record period', products.map((p) => factCell(observationPeriodFact(p, mim(p))))),
-			row('coverage', 'Reported coverage', products.map((p) => factCell(coverageFact(p, prov(p)))), 'Broad reported scope; not proof of coverage at a particular place.'),
+			row('coverage', 'Reported coverage', products.map((p) => factCell(coverageFact(p, prov(p)))), 'Broad reported scope; not proof of coverage at a particular place.')
 		]
 	});
 
@@ -196,7 +210,7 @@ export function buildComparison(
 		rows: [
 			row('status', 'Assessment status', products.map((p) => ({ text: assessmentLabel(p).text, detail: p.ceos_ard_status !== assessmentLabel(p).text && !(p.ceos_ard_verified && p.ceos_ard_status === 'CEOS-ARD') ? `Recorded status: ${p.ceos_ard_status}` : null }))),
 			row('pfs', 'PFS and version', products.map((p) => mim(p)?.specVersion ? { text: [p.pfs_type, mim(p)?.specVersion].filter(Boolean).join(' '), mim: true } : factCell(textFact(p, 'PFS', 'ceos_ard_pfs', prov(p))))),
-			row('level', 'Assessment level', products.map((p) => factCell(textFact(p, 'Level', 'ceos_ard_assessment_level', prov(p))))),
+			textRow('level', 'Assessment level', 'ceos_ard_assessment_level'),
 			row('approval', 'Approval date', products.map((p) => mim(p)?.approvalDate ? { text: mim(p)!.approvalDate!, mim: true } : factCell(textFact(p, 'Approval date', 'approval_date', prov(p))))),
 			row(
 				'evidence',
@@ -209,7 +223,7 @@ export function buildComparison(
 					return { text: links.length ? links.map((l) => l.label).join(' and ') : null, missingText: 'No assessment documents linked', links };
 				})
 			),
-			row('qualifications', 'Qualifications', products.map((p) => factCell(textFact(p, 'Qualifications', 'ard_tier_notes', prov(p)))))
+			textRow('qualifications', 'Qualifications', 'ard_tier_notes')
 		]
 	});
 
@@ -232,16 +246,16 @@ export function buildComparison(
 	// Shown only when at least one compared product has a C-QAS report.
 	if (cqas && products.some((p) => cqas.summaries[p.id])) {
 		const cqasRow = row(
-				'cqas',
-				'C-QAS checks (proposed)',
-				products.map((p) => {
-					const summary = cqas.summaries[p.id];
-					if (!summary) return { text: null, missingText: 'No C-QAS check' };
-					const [first, ...rest] = summary.lines;
-					return { text: first ?? null, lines: rest, detail: summary.provenance, links: [{ label: 'See C-QAS quality checks', url: `${cqas.detailHref(p)}#cqas`, internal: true }] };
-				}),
-				CQAS_ROW_HELP
-			);
+			'cqas',
+			'C-QAS checks (proposed)',
+			products.map((p) => {
+				const summary = cqas.summaries[p.id];
+				if (!summary) return { text: null, missingText: 'No C-QAS check' };
+				const [first, ...rest] = summary.lines;
+				return { text: first ?? null, lines: rest, detail: summary.provenance, links: [{ label: 'See C-QAS quality checks', url: `${cqas.detailHref(p)}#cqas`, internal: true }] };
+			}),
+			CQAS_ROW_HELP
+		);
 		// Reports cover different scenes (and possibly PFS versions): flag them as not directly comparable.
 		if (products.filter((p) => cqas.summaries[p.id]).length > 1) cqasRow.incomparable = 'Each C-QAS check uses different scenes and sites; compare what was checked, not just the numbers.';
 		qualityRows.push(cqasRow);
@@ -260,8 +274,8 @@ export function buildComparison(
 		description: 'External provider portals perform the next area, period and access checks. This explorer does not download or validate imagery.',
 		optional: false,
 		rows: [
-			row('measurement', 'Measurement and quality layers', products.map((p) => factCell(textFact(p, '', 'measurement_detail', prov(p))))),
-			row('conditions', 'How to obtain data', products.map((p) => factCell(textFact(p, '', 'access_conditions', prov(p))))),
+			textRow('measurement', 'Measurement and quality layers', 'measurement_detail'),
+			textRow('conditions', 'How to obtain data', 'access_conditions'),
 			row('format', 'Data format', products.map((p) => factCell(withMimFill(textFact(p, 'Data format', 'data_format', prov(p)), mimFormatFill(mim(p)))))),
 			row(
 				'access',
@@ -281,13 +295,13 @@ export function buildComparison(
 			description: 'Processing and encoding details. Output storage is not radiometric quality.',
 			optional: true,
 			rows: [
-				row('correction', 'Atmospheric or radiometric correction', products.map((p) => factCell(textFact(p, '', 'atmospheric_correction', prov(p))))),
-				row('dem', 'Elevation model', products.map((p) => factCell(textFact(p, '', 'elevation_model', prov(p))))),
-				row('crs', 'Coordinate reference system', products.map((p) => factCell(textFact(p, '', 'coordinate_system', prov(p))))),
+				textRow('correction', 'Atmospheric or radiometric correction', 'atmospheric_correction'),
+				textRow('dem', 'Elevation model', 'elevation_model'),
+				textRow('crs', 'Coordinate reference system', 'coordinate_system'),
 				row('encoding', 'Output encoding', products.map((p) => factCell(outputEncodingFact(p, prov(p))))),
 				row('bits', 'Radiometric bit depth', products.map((p) => factCell(radiometricBitDepthFact(p, prov(p))))),
 				row('swath', 'Swath width', products.map((p) => factCell(withMimFill(textFact(p, '', 'swath_width', prov(p)), mimSwathFill(mim(p)))))),
-				row('operational', 'Operational status', products.map((p) => factCell(textFact(p, '', 'operational_status', prov(p)))))
+				textRow('operational', 'Operational status', 'operational_status')
 			]
 		});
 	}
@@ -304,9 +318,9 @@ export function buildComparison(
 				row('instrument-resolution', 'Finest instrument resolution', products.map((p) => factCell(withMimFill(instrumentResolutionFact(p), mimInstrumentResolutionFill(mim(p)))))),
 				...(products.some((p) => mim(p))
 					? [
-							row('orbit', 'Orbit and altitude', products.map((p) => ({ text: mim(p)?.orbit ?? null, mim: Boolean(mim(p)?.orbit) }))),
-							row('orbit-repeat', 'Orbit repeat (mission)', products.map((p) => ({ text: mim(p)?.repeat ?? null, mim: Boolean(mim(p)?.repeat) }))),
-							row('wavebands', 'Instrument wavebands', products.map((p) => ({ text: mim(p)?.spectrum ?? null, mim: Boolean(mim(p)?.spectrum) }))),
+							row('orbit', 'Orbit and altitude', products.map((p) => mimCell(mim(p)?.orbit))),
+							row('orbit-repeat', 'Orbit repeat (mission)', products.map((p) => mimCell(mim(p)?.repeat))),
+							row('wavebands', 'Instrument wavebands', products.map((p) => mimCell(mim(p)?.spectrum))),
 							row('mission-status', 'Mission status', products.map((p) => ({ text: mimMissionStatusText(mim(p)), missingText: mimMissingText(p), mim: Boolean(mim(p)?.missions.length) }))),
 							row('mission-years', 'Mission years (launch–end of life)', products.map((p) => ({ text: mimMissionYearsText(mim(p)), missingText: mimMissingText(p), detail: mim(p)?.missions.length ? 'End year is planned or actual end of life' : null, mim: Boolean(mim(p)?.missions.length) })))
 						]
@@ -330,7 +344,7 @@ export function buildComparison(
 						return { text: dates.length ? dates.join(', ') : null, missingText: 'No research-log dates for this record' };
 					})
 				),
-				row('notes', 'Record notes', products.map((p) => factCell(textFact(p, '', 'notes', prov(p)))))
+				textRow('notes', 'Record notes', 'notes')
 			]
 		});
 	}

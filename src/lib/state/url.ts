@@ -7,7 +7,7 @@ import { collectionFor, entryStage, application } from '$lib/domain/collections'
 import { isWay, decode, encode, unanswered, isDiscoveryCode, discoveryTopic } from '$lib/domain/pilot';
 import { CRITERION_BY_NAME } from '$lib/domain/criteria';
 import { NEUTRAL_STATE, cloneState, type ExplorerState } from '$lib/domain/explorer';
-import { ALL_FAMILIES } from '$lib/domain/filters';
+import { ALL_FAMILIES, OPTICAL_AND_RADAR } from '$lib/domain/filters';
 import { OPTIONAL_GROUP_IDS } from '$lib/domain/comparison';
 import { PRODUCT_ID_PATTERN } from '$lib/domain/catalogue';
 import { COMPARE_MAX, SHORTLIST_MAX } from '$lib/domain/selection';
@@ -18,15 +18,17 @@ export const LIMITS = { search: 200, sensor: 100, listItems: 30, listItem: 200, 
 /** Above this length a link may not survive every mail client or proxy; offer the copied summary. */
 export const SHARE_URL_SOFT_LIMIT = 4000;
 
+const invert = (codes: Record<string, string>): Record<string, string> => Object.fromEntries(Object.entries(codes).map(([code, value]) => [value, code]));
+
 const FAMILY_CODES: Record<string, string> = {
 	sr: 'Surface Reflectance',
 	st: 'Surface Temperature',
 	sar: 'Synthetic Aperture Radar',
-	'sr-sar': 'Surface Reflectance and Synthetic Aperture Radar',
+	'sr-sar': OPTICAL_AND_RADAR,
 	ar: 'Aquatic Reflectance',
 	ntl: 'Night-time Lights'
 };
-const FAMILY_TO_CODE = Object.fromEntries(Object.entries(FAMILY_CODES).map(([code, family]) => [family, code]));
+const FAMILY_TO_CODE = invert(FAMILY_CODES);
 
 const SCOPE_CODES: Record<string, CeosFilter> = {
 	assessed: 'CEOS-ARD assessed only',
@@ -34,10 +36,10 @@ const SCOPE_CODES: Record<string, CeosFilter> = {
 	'in-progress': 'Assessment in progress',
 	'not-assessed': 'Not assessed or status unknown'
 };
-const SCOPE_TO_CODE = Object.fromEntries(Object.entries(SCOPE_CODES).map(([code, scope]) => [scope, code]));
+const SCOPE_TO_CODE = invert(SCOPE_CODES);
 
 const MODE_CODES: Record<string, CriterionMode> = { req: 'required', pref: 'preferred', ign: 'not_used' };
-const MODE_TO_CODE: Record<string, string> = { required: 'req', preferred: 'pref', not_used: 'ign' };
+const MODE_TO_CODE = invert(MODE_CODES);
 
 const COVERAGE_CODES: Record<string, string> = {
 	global: 'Global',
@@ -46,7 +48,7 @@ const COVERAGE_CODES: Record<string, string> = {
 	regional: 'Regional',
 	local: 'Local or targeted'
 };
-const COVERAGE_TO_CODE = Object.fromEntries(Object.entries(COVERAGE_CODES).map(([code, value]) => [value, code]));
+const COVERAGE_TO_CODE = invert(COVERAGE_CODES);
 
 const CRITERION_PARAMS: Record<string, CriterionName> = {
 	res: 'spatial_resolution_m',
@@ -54,7 +56,7 @@ const CRITERION_PARAMS: Record<string, CriterionName> = {
 	bits: 'radiometric_bit_depth',
 	cov: 'geographic_coverage'
 };
-const CRITERION_TO_PARAM = Object.fromEntries(Object.entries(CRITERION_PARAMS).map(([param, name]) => [name, param]));
+const CRITERION_TO_PARAM = invert(CRITERION_PARAMS);
 
 export const KNOWN_PARAMS = new Set([
 	'v',

@@ -1,11 +1,19 @@
+/**
+ * Readable public addresses. The app works with the compact query contract in url.ts
+ * (`fam=sr`, `res=req:10`, `sl=…`), which is also what sessions store and older links use.
+ * This module is the boundary: `addressParams` reads a public address (or an older link)
+ * into the compact form, and `publicAddress` writes the readable form, for example
+ * `/explore/true-blue/coasts-and-estuaries` or `/results?family=surface-reflectance`.
+ * See docs/STATE_CONTRACT.md.
+ */
 import { topics } from '../domain/chair';
 import { collectionFor } from '../domain/collections';
 import { decode, encode, studyKeys as schema, type Study } from '../domain/pilot';
 import { productId, productPath } from '../domain/product-links';
 import { KNOWN_PARAMS, URL_VERSION } from './url';
 
-// Keep the compact session and legacy bookmark format behind the public URL boundary.
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+/** Compact parameters implied by each discovery path, and the path for each collection stage. */
 const routes = new Map<string, Record<string, string>>();
 const stages = new Map<string, string>();
 function stage(path: string, explore: string, application?: string) {
@@ -29,6 +37,7 @@ for (const [way, name] of methods) {
 routes.set('/results', {});
 export const isDiscoveryPath = (path: string) => routes.has(path);
 
+/** Compact parameter name → public name. */
 const keys = new Map(
 	Object.entries({
 		q: 'search',
@@ -55,6 +64,7 @@ const keys = new Map(
 );
 const reverse = (map: Map<string, string>) => new Map([...map].map(([a, b]) => [b, a]));
 const internal = reverse(keys);
+/** Compact value → public value, for parameters whose values are also renamed. */
 const values = new Map<string, Map<string, string>>([
 	['way', methods],
 	['guide', methods],
@@ -80,8 +90,10 @@ const values = new Map<string, Map<string, string>>([
 		)
 	]
 ]);
+const internalValues = new Map([...values].map(([key, aliases]) => [key, reverse(aliases)]));
 const criteria = new Set(['res', 'rev', 'bits', 'cov']);
 const studyKeys = new Set<string>(schema);
+/** True for parameters that belong to the explorer, in either form; anything else is passed through untouched. */
 export function isSetting(key: string) {
 	return KNOWN_PARAMS.has(key) || internal.has(key) || (key.startsWith('study-') && studyKeys.has(key.slice(6)));
 }
@@ -101,8 +113,7 @@ export function addressParams(path: string, search: URLSearchParams) {
 			lists.get(key)!.push(productId(raw));
 			continue;
 		}
-		const aliases = values.get(key);
-		let value = aliases ? (reverse(aliases).get(raw) ?? raw) : raw;
+		let value = internalValues.get(key)?.get(raw) ?? raw;
 		if (criteria.has(key))
 			value = value
 				.replace(/^required-/, 'req:')

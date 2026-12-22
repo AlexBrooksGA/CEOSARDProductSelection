@@ -68,11 +68,22 @@ function text(value: unknown): string | null {
 	return String(value);
 }
 
+const MIM_API_ROOT = 'https://ceos-capabilities.org/api/';
+const fromMimApi = (row: ProvenanceRow | undefined) => row?.source_url?.startsWith(MIM_API_ROOT);
+const variants = (metres: number[]) => `Variants: ${metres.map((value) => `${formatG(value)} m`).join(', ')}`;
+
 export function spatialFact(product: Product, provenance?: Record<string, ProvenanceRow>): Fact {
 	if (product.spatial_resolution_m !== null || product.spatial_resolution_display) {
 		const value = product.spatial_resolution_display ?? `${formatG(product.spatial_resolution_m!)} m`;
-		const options = product.spatial_resolution_options_m.length > 1 ? `Variants: ${product.spatial_resolution_options_m.map((v) => `${formatG(v)} m`).join(', ')}` : null;
-		return { label: 'Spatial resolution', value, basis: basisLabel(product.spatial_resolution_basis), note: options, displayOnly: product.spatial_resolution_m === null, mim: product.spatial_resolution_basis === 'instrument' && provenance?.spatial_resolution_display?.source_url?.startsWith('https://ceos-capabilities.org/api/') };
+		const options = product.spatial_resolution_options_m.length > 1 ? variants(product.spatial_resolution_options_m) : null;
+		return {
+			label: 'Spatial resolution',
+			value,
+			basis: basisLabel(product.spatial_resolution_basis),
+			note: options,
+			displayOnly: product.spatial_resolution_m === null,
+			mim: product.spatial_resolution_basis === 'instrument' && fromMimApi(provenance?.spatial_resolution_display)
+		};
 	}
 	if (product.instrument_spatial_resolution_best_m !== null && product.instrument_spatial_resolution_display) {
 		return {
@@ -83,7 +94,7 @@ export function spatialFact(product: Product, provenance?: Record<string, Proven
 			displayOnly: true
 		};
 	}
-	const options = product.spatial_resolution_options_m.length ? `Variants: ${product.spatial_resolution_options_m.map((v) => `${formatG(v)} m`).join(', ')} (no single product value)` : null;
+	const options = product.spatial_resolution_options_m.length ? `${variants(product.spatial_resolution_options_m)} (no single product value)` : null;
 	return { label: 'Spatial resolution', value: null, note: options, missing: missingState(product, 'spatial_resolution_m', provenance) };
 }
 
@@ -103,7 +114,7 @@ export function revisitFact(product: Product, provenance?: Record<string, Proven
 	return {
 		label: 'Nominal revisit',
 		displayOnly: Boolean(value && product.revisit_days === null),
-		mim: provenance?.nominal_revisit_display?.source_url?.startsWith('https://ceos-capabilities.org/api/'),
+		mim: fromMimApi(provenance?.nominal_revisit_display),
 		value,
 		basis: value ? basisLabel(product.revisit_basis) : null,
 		missing: value ? null : missingState(product, 'nominal_revisit_days', provenance)

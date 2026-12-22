@@ -21,6 +21,7 @@
 	let ready = $derived(hasPurpose(draft));
 	let proposal = $derived(store.proposal);
 	let checks = $derived(resolveChecks(g, draft));
+	let checkSources = $derived(sourcesFor(g, [...new Set(checks.flatMap((c) => c.sources))]));
 	let editing = $derived(Boolean(store.session.purpose.applied) || Boolean(store.explorer.purpose));
 	let setupOpen = $derived(store.isOpen('purpose:setup', false));
 	let showTechnical = $state(false);
@@ -140,7 +141,7 @@
 
 		<h2 class="step-title"><span class="step-no">1</span> Your purpose</h2>
 		<p class="line sentence">
-			<span class="conn" aria-hidden="true">My work is about{' '}</span><Choice label="What is your work about?" value={draft.theme} options={g.themes} placeholder="choose a theme" describedby="sentence-help" onchange={(id) => set('theme', val(id))} />{#if draft.theme === 'custom'}<span class="conn" aria-hidden="true">:{' '}</span><label class="inline-text"><span class="text-label">Describe your topic</span><input type="text" value={draft.themeText} maxlength={TEXT_MAX} size="16" placeholder="describe your topic" oninput={(e) => set('themeText', e.currentTarget.value)} /></label>{/if}<span class="conn" aria-hidden="true">.</span>{#if revealed >= 0 && (draft.theme)}<span class="step"><span class="conn" aria-hidden="true">{' '}I need to see{' '}</span><Choice label="What do you need to see or measure?" value={draft.need} options={needs} placeholder="choose what you need" onchange={(id) => set('need', val(id))} /><span class="conn" aria-hidden="true">, to{' '}</span><Choice label="How will you use the data? (optional)" value={draft.use} options={g.uses} placeholder="use it" onchange={(id) => set('use', val(id))} /><span class="conn" aria-hidden="true">.</span></span>{/if}
+			<span class="conn" aria-hidden="true">My work is about{' '}</span><Choice label="What is your work about?" value={draft.theme} options={g.themes} placeholder="choose a theme" describedby="sentence-help" onchange={(id) => set('theme', val(id))} />{#if draft.theme === 'custom'}<span class="conn" aria-hidden="true">:{' '}</span><label class="inline-text"><span class="text-label">Describe your topic</span><input type="text" value={draft.themeText} maxlength={TEXT_MAX} size="16" placeholder="describe your topic" oninput={(e) => set('themeText', e.currentTarget.value)} /></label>{/if}<span class="conn" aria-hidden="true">.</span>{#if draft.theme}<span class="step"><span class="conn" aria-hidden="true">{' '}I need to see{' '}</span><Choice label="What do you need to see or measure?" value={draft.need} options={needs} placeholder="choose what you need" onchange={(id) => set('need', val(id))} /><span class="conn" aria-hidden="true">, to{' '}</span><Choice label="How will you use the data? (optional)" value={draft.use} options={g.uses} placeholder="use it" onchange={(id) => set('use', val(id))} /><span class="conn" aria-hidden="true">.</span></span>{/if}
 		</p>
 		{#if need}<p class="aside effect"><strong>Sets the measurement family:</strong> {need.explanation}</p>{:else}<p class="aside effect">Your theme chooses the checks. What you need to see sets the measurement family, the only answer that filters.</p>{/if}
 
@@ -208,10 +209,10 @@
 				<div>
 					<h3>Checks you’ll see on each product ({checks.length})</h3>
 					<ul class="checks">{#each checks as check (check.id)}<li>{check.label}</li>{/each}</ul>
-					{#if sourcesFor(g, [...new Set(checks.flatMap((c) => c.sources))]).length}
+					{#if checkSources.length}
 						<p class="aside">
 							Drawn from:
-							{#each sourcesFor(g, [...new Set(checks.flatMap((c) => c.sources))]) as source, index (source.id)}{#if index}{'; '}{/if}<ExternalLink href={source.url}>{source.short} ({source.year})</ExternalLink>{/each}
+							{#each checkSources as source, index (source.id)}{#if index}{'; '}{/if}<ExternalLink href={source.url}>{source.short} ({source.year})</ExternalLink>{/each}
 						</p>
 					{/if}
 				</div>

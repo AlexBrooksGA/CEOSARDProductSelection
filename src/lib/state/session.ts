@@ -5,6 +5,7 @@
  * in-memory state with a visible notice.
  */
 import { PRODUCT_ID_PATTERN } from '$lib/domain/catalogue';
+import { ALL_FAMILIES } from '$lib/domain/filters';
 import { PROFILE_DESCRIPTION_MAX, PROFILE_NAME_MAX, validateStoredProfile } from '$lib/domain/profiles';
 import type { CheckOutcome, JourneySettings, PurposeAnswers } from '$lib/domain/purpose';
 import type { ProductNote } from '$lib/domain/summary';
@@ -45,6 +46,14 @@ export function emptyPurpose(): PurposeSession {
 }
 
 const OUTCOMES = new Set(['open', 'supports', 'concern', 'not-applicable']);
+const MODES = new Set(['required', 'preferred', 'not_used']);
+
+/** A stored `{ mode, value }` pair whose value has the expected type, else null. */
+function storedSetting(raw: unknown, type: 'number' | 'string'): unknown {
+	if (!raw || typeof raw !== 'object') return null;
+	const { mode, value } = raw as Record<string, unknown>;
+	return typeof value === type && MODES.has(String(mode)) ? raw : null;
+}
 
 function validatePurpose(raw: unknown): PurposeSession {
 	const purpose = emptyPurpose();
@@ -55,8 +64,6 @@ function validatePurpose(raw: unknown): PurposeSession {
 	const applied = value.applied as Record<string, unknown> | null | undefined;
 	if (applied && typeof applied === 'object' && applied.answers && typeof applied.answers === 'object' && applied.settings && typeof applied.settings === 'object') {
 		const settings = applied.settings as Record<string, unknown>;
-		const criterion = (c: unknown) => (c && typeof c === 'object' && typeof (c as Record<string, unknown>).value === 'number' && ['required', 'preferred', 'not_used'].includes(String((c as Record<string, unknown>).mode)) ? (c as JourneySettings['revisit_days']) : null);
-		const coverage = (c: unknown) => (c && typeof c === 'object' && typeof (c as Record<string, unknown>).value === 'string' && ['required', 'preferred', 'not_used'].includes(String((c as Record<string, unknown>).mode)) ? (c as JourneySettings['geographic_coverage']) : null);
 		purpose.applied = {
 			answers: applied.answers as PurposeAnswers,
 			key: typeof applied.key === 'string' ? applied.key.slice(0, 130) : null,
@@ -64,10 +71,10 @@ function validatePurpose(raw: unknown): PurposeSession {
 			mappingVersion: typeof applied.mappingVersion === 'number' ? applied.mappingVersion : 0,
 			appliedAt: typeof applied.appliedAt === 'string' ? applied.appliedAt.slice(0, 40) : '',
 			settings: {
-				family: typeof settings.family === 'string' ? settings.family : 'All product families',
-				spatial_resolution_m: criterion(settings.spatial_resolution_m),
-				revisit_days: criterion(settings.revisit_days),
-				geographic_coverage: coverage(settings.geographic_coverage)
+				family: typeof settings.family === 'string' ? settings.family : ALL_FAMILIES,
+				spatial_resolution_m: storedSetting(settings.spatial_resolution_m, 'number') as JourneySettings['spatial_resolution_m'],
+				revisit_days: storedSetting(settings.revisit_days, 'number') as JourneySettings['revisit_days'],
+				geographic_coverage: storedSetting(settings.geographic_coverage, 'string') as JourneySettings['geographic_coverage']
 			}
 		};
 	}

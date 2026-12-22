@@ -3,8 +3,7 @@
  *
  * - The public CEOS Database API needs no credentials. Optional Basic credentials (older
  *   deployments) and an optional free API key (higher rate limits) are sent only to the
- *   configured trusted origin; redirects are followed
- *   manually and only within that origin.
+ *   configured trusted origin; redirects are followed manually and only within that origin.
  * - Per-request timeout, overall deadline, limited retries (as the prototype: two retries
  *   for 429/502/503/504 and connection errors) and a response-size cap.
  */
@@ -37,7 +36,7 @@ export function assertTrusted(url: string, baseUrl: string): URL {
 	try {
 		parsed = new URL(url);
 	} catch {
-		throw new MimError('untrusted_url', `Unparseable URL`);
+		throw new MimError('untrusted_url', 'Unparseable URL');
 	}
 	if (parsed.origin !== trustedOrigin(baseUrl) || parsed.username || parsed.password) {
 		throw new MimError('untrusted_url', `Refused request outside the trusted origin: ${parsed.origin}`);
