@@ -14,6 +14,8 @@ npm run build                   # writes build/
 
 The catalogue, profiles, research log and agency marks are compiled into the build. After editing `data/`, rebuild and restart.
 
+The footer's **Try versions** dialog is for reviewing the pilot openings. Set `VITE_TRY_VERSIONS=off` when building to leave it out.
+
 ## Run
 
 ```bash

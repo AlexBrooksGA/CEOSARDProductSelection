@@ -59,18 +59,23 @@ Keys and credentials are read only on the server, never sent to the browser, put
 | `npm run build` | Production build into `build/`. |
 | `npm start` | Run the built Node app (loads `.env` if present). |
 | `npm run test:e2e` | Playwright tests against the **built** app (run `npm run build` first; `npx playwright install chromium` once). Uses a local mock MIM API — no live credentials. |
+| `npm run verify` | `check`, `test`, `build` and `test:e2e`, in that order. |
+| `npm run build:sites` | Sites Worker build into `dist/`. See [Sites deployment](docs/SITES_DEPLOYMENT.md). |
+| `npm run test:hosting` | Runs the Sites Worker with the default cache blocked, as Sites does (run `npm run build:sites` first). |
 | `npm run build:artifact` | Static, server-free copy for a Claude Artifact or any static host (`artifact-build/`): bundled data only, live MIM loading off. The repository app is not changed. |
-| `npm run verify` | All of the above in order. |
+| `npm run validate:data` | Only the unit tests that validate the catalogue and research log, for a quick check after editing `data/`. |
 | `npm run parity:fixtures` | Regenerate parity fixtures from the legacy Python reference (development only). |
 
 ## Using the explorer
 
-- **Start with your purpose.** A fresh visit opens a short sentence builder — *I'm [new to Earth observation data]. I want to [monitor change] in [wetlands], to understand [seasonal changes in inundation], across [Africa] over [the past decade]* — with optional output, measurement, detail and frequency. The sentence appears one part at a time as each is answered or skipped, and **Find candidate products** is available from the first answer. A one-line summary says where the catalogue will start; **Review starting setup** shows the proposed filters and why, what the catalogue can't check, the checks you'll see on each product (with sources) and what stays unchanged. Your experience level only changes which details open by default; region and period are private context. Nothing changes until **Find candidate products**; **Skip to catalogue** (top right) goes straight to browsing. Afterwards **Your purpose** above the results offers Edit, Clear purpose and Undo, and flags *Filters adjusted since setup*. Qualitative answers ("small features", "across each season") never become numeric limits; only values you type do. The guidance is illustrative and not reviewed by CEOS or domain experts (see [`docs/purpose-journey/GUIDANCE.md`](docs/purpose-journey/GUIDANCE.md)).
-- **Discover** (after skipping, or from any link with criteria) shows the catalogue; with no criteria it is a neutral browse state: all measurement families, the **CEOS-ARD assessed products** scope, no screening criteria and no launch-year cut-off.
+- **Start with an environment.** A fresh visit offers two themes, **True Blue** (oceans, coasts and polar regions) and **True Green** (forests, land and biodiversity). Each topic opens a collection of candidate datasets that you can refine by application, with the reasons they were selected. **Browse all products** goes straight to the catalogue, and **True Future** opens a set of lessons for students and teachers. This guidance is an unreviewed pilot (see [`docs/purpose-journey/PILOT-2027.md`](docs/purpose-journey/PILOT-2027.md)).
+- **Ways to explore** switches to guided questions that start from your task or from the measurement you need, or to the original questions described next. Filters, shortlist and notes are kept.
+- **Describe your purpose (original questions).** A short sentence builder — *My work is about [water and wetlands]. I need to see [surface water and flooding], to [track change]* — with optional scale, period, detail and frequency. Each step appears once the one before is answered or skipped, and **Find candidate products** is available once you choose a theme and what you need to see. A one-line summary says where the catalogue will start; **Review starting setup** shows the proposed filters and why, what the catalogue can't check, the checks you'll see on each product (with sources) and what stays unchanged. Your experience level only changes which details open by default; region and period are private context. Nothing changes until **Find candidate products**; **Skip to catalogue** (top right) goes straight to browsing. Afterwards **Your purpose** above the results offers Edit, Clear purpose and Undo, and flags *Filters adjusted since setup*. Qualitative answers ("small features", "across each season") never become numeric limits; only values you type do. The guidance is illustrative and not reviewed by CEOS or domain experts (see [`docs/purpose-journey/GUIDANCE.md`](docs/purpose-journey/GUIDANCE.md)).
+- **Discover** (from **Browse all products**, or from any link with criteria) shows the catalogue; with no criteria it is a neutral browse state: all measurement families, the **CEOS-ARD assessed products** scope, no screening criteria and no launch-year cut-off.
 - Add **Spatial resolution** or **Nominal revisit** criteria (more under **More filters**) and set each to **Required**, **Preferred** or **Ignore** inline. Required criteria separate products that meet reported values from those **reported outside a requirement** or **needing evidence**; both groups are counted and can be opened. Preferences only change the order, which is never a quality ranking.
 - **Profiles** offer illustrative starting points and session-only custom profiles, with a preview of what changes, undo, a *Modified* marker and explicit saving.
 - **Clear criteria** removes search, family and technical restrictions but keeps the catalogue scope; **Restore profile defaults** re-applies the applied profile.
-- **Product details** separate *CEOS-ARD assessment*, *Measured quality evidence* and *My requirements and open checks*, with sourced access, documentation and provenance.
+- **Product details** come in two layouts; **Use new layout for all products** switches between them and is remembered in this browser. Both separate *CEOS-ARD assessment*, *Measured quality evidence* and *My requirements and open checks*, with sourced access, documentation and provenance.
 - **Shortlist & compare** keeps any number of candidates (up to 60), compares two or three in aligned rows, and holds optional notes. **Copy selection summary** produces a dated, provisional decision record.
 - Links reproduce criteria and selections (see [`docs/STATE_CONTRACT.md`](docs/STATE_CONTRACT.md)) and, when a purpose is applied, its public key and guidance version; notes, profiles, purpose descriptions, area, period and check records stay in the browser tab's session.
 - With a purpose applied, product details, the comparison (requirements and purpose checks first) and the copied summary include the purpose checks, next actions and your own check records.
@@ -81,16 +86,26 @@ Keys and credentials are read only on the server, never sent to the browser, put
 src/lib/domain/        Pure TypeScript: models, catalogue normalisation, matching, filters,
                        presentation, comparison, profiles, summary (no UI, network or storage)
 src/lib/server/        Server-only: bundled data loading, MIM client/cache (src/lib/server/mim)
-src/lib/state/         URL contract, sessionStorage adapter, per-tab client store
-src/lib/components/    Svelte components
-src/routes/            Pages (/, /products/[id], /shortlist) and API endpoints (/api/mim/*, /api/provenance)
-data/                  Version-controlled catalogue, profiles, research log, fallback/status files
-assets/agency_logos/   Vendored agency marks + manifest
+src/lib/state/         URL contract, readable public addresses, sessionStorage adapter, per-tab client store
+src/lib/components/    Svelte components: purpose/ (openings, guided questions, collections), cqas/ (C-QAS reports
+                       and charts), product-detail-v2/ (the new product layout)
+src/lib/true-future/   The True Future lessons: steps, activities and saved answers
+src/routes/            Pages (/, /products/[id], /shortlist, /monitoring, /true-future/*) and API endpoints
+                       (/api/mim/*, /api/provenance)
+data/                  Version-controlled catalogue, profiles, research log, purpose guidance, C-QAS reports,
+                       MIM snapshot and fallback/status files
+assets/                Vendored agency marks, mission visuals and observation images with their manifests, and
+                       the source artwork for the purpose imagery
+static/                Files served as they are: purpose imagery and lesson artwork
+scripts/               Sites and static artifact builds
 tests/unit/            Vitest unit and parity tests; tests/fixtures/parity holds Python-generated fixtures
 tests/e2e/             Playwright tests and the mock MIM server
-tools/                 Python dev-time catalogue and logo maintenance (not needed at runtime)
+tests/hosting/         Checks of the built Sites Worker and the static artifact
+tools/                 Development-time maintenance of the catalogue, logos, MIM snapshot, imagery and C-QAS
+                       examples and validators (not needed at runtime)
 legacy/streamlit-prototype/  Original Streamlit app and tests, kept as a migration reference
-docs/                  Architecture, state contract, deployment, rebuild audit and compatibility
+docs/                  Architecture, state contract, deployment, purpose guidance, rebuild audit and compatibility
+reports/               Dated catalogue reviews and generated reconciliation reports
 ```
 
 ## Editing the catalogue
@@ -133,5 +148,5 @@ Curated values always take precedence. MIM values fill gaps and add mission and 
 - Broad coverage categories (Local → Global) are preserved for compatibility; they describe operating scope, not coverage at a place or time.
 - The MIM cache is process-local: it resets on restart and is not shared across replicas.
 - Profiles, notes and drafts are session-only (no accounts).
-- Purpose guidance version 1 is illustrative and **not reviewed**; it covers wetlands in detail and gives general checks elsewhere. The entry imagery is an AI-generated fictional scene (radar and thermal looks are stylised from it), not satellite data; the repository keeps the native generated files and their provenance in `assets/purpose-imagery/`; rebuild the web versions in `static/images/purpose-journey/` with `python tools/build_purpose_imagery.py` (it uses the upscaled working masters when present, otherwise the native files).
+- Purpose guidance version 2 is illustrative and **not reviewed**; it covers wetlands in detail and gives general checks elsewhere. The entry imagery is an AI-generated fictional scene (radar and thermal looks are stylised from it), not satellite data; the repository keeps the native generated files and their provenance in `assets/purpose-imagery/`; rebuild the web versions in `static/images/purpose-journey/` with `python tools/build_purpose_imagery.py` (it uses the upscaled working masters when present, otherwise the native files).
 - MIM integration is tested against fixtures and a mock server; it was also checked by hand against the live public CEOS Database API (59 products, edition e574f0c2, data as of 2026-10-23).

@@ -1,4 +1,8 @@
-/** Run with node --experimental-transform-types; reads actual producer publication output. */
+/**
+ * Check a real producer publication directory against the explorer's own loaders (reports, series and alerts).
+ *
+ *   node --experimental-transform-types tools/verify_cqas_publication.mjs <publication-dir>
+ */
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadReportsV3 } from '../src/lib/domain/cqas-v3.ts';

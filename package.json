@@ -13,6 +13,7 @@
     "preview": "vite preview",
     "start": "node --env-file-if-exists=.env build",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "pretest": "node tools/build_cqas_v3_validator.mjs --check",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "validate:data": "vitest run tests/unit/parity-catalogue.test.ts tests/unit/domain.test.ts -t \"catalogue|research log\"",
@@ -20,8 +21,7 @@
     "verify": "npm run check && npm run test && npm run build && npm run test:e2e",
     "build:sites": "node scripts/build-sites.mjs",
     "test:hosting": "node tests/hosting/worker.test.mjs",
-    "build:artifact": "node scripts/build-artifact.mjs",
-    "pretest": "node tools/build_cqas_v3_validator.mjs --check"
+    "build:artifact": "node scripts/build-artifact.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",

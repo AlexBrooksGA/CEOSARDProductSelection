@@ -1,3 +1,11 @@
+/**
+ * C-QAS series and advisory alert files ("sidecars") published next to version 3 reports.
+ *
+ * The JSON Schemas check the shape. This module then recomputes everything the producer derived
+ * (segments, gaps, change markers, counts and alerts) from the sources in the same file and
+ * rejects any mismatch, so nothing is shown that its own evidence does not support.
+ * See docs/CQAS_V3_INTEGRATION.md.
+ */
 import validateSeries from './generated/cqas-series-validator.js';
 import validateAlerts from './generated/cqas-alerts-validator.js';
 
@@ -99,6 +107,7 @@ export interface Alerts {
 	}[];
 	service_alerts: { kind: string; subject: string; reason: string; source: ServiceFact }[];
 }
+/** JSON with sorted keys, so objects compare by content; `undefined` counts as null. */
 const canonical = (x: unknown): string =>
 	JSON.stringify(
 		x === undefined
@@ -117,10 +126,13 @@ const equal = (a: unknown, b: unknown) => canonical(a) === canonical(b);
 const insist = (ok: unknown, message: string) => {
 	if (!ok) throw Error(message);
 };
+/** Microseconds since the epoch: producer timestamps carry more precision than a JavaScript Date. */
 const time = (x: string) => BigInt(new Date(x).getTime()) * 1000n + BigInt((x.match(/\.(\d+)/)?.[1] ?? '').padEnd(6, '0').slice(3, 6));
+/** The same instant in one canonical spelling, to six decimal places. */
 const instant = (x: string) => new Date(x).toISOString().slice(0, 19) + '.' + (x.match(/\.(\d+)/)?.[1] ?? '').padEnd(6, '0') + 'Z';
 const scope =
 	'A C-QAS check describes the scenes and reference comparisons listed. It does not establish collection-wide suitability and is not a CEOS-ARD assessment.';
+/** Everything that must stay the same for results to belong to one segment. */
 function signature(s: Source) {
 	const r = s.registration;
 	return {
@@ -136,6 +148,7 @@ function signature(s: Source) {
 		assets: r.assets.map((a) => [a.role, a.pixel_size_m]).sort()
 	};
 }
+/** Validate one series file. Throws on the first problem. */
 export function parseSeries(raw: unknown): Series {
 	insist(validateSeries(raw), 'Invalid series schema');
 	const doc = raw as Series;
@@ -291,6 +304,7 @@ export function parseSeries(raw: unknown): Series {
 	);
 	return doc;
 }
+/** Validate an alert snapshot, including the series it embeds. Throws on the first problem. */
 export function parseAlerts(raw: unknown): Alerts {
 	insist(validateAlerts(raw), 'Invalid alert schema');
 	const doc = raw as Alerts;
@@ -366,6 +380,7 @@ export function parseAlerts(raw: unknown): Alerts {
 	return doc;
 }
 
+/** Read the published indexes. A bad file is skipped with a warning; the rest still load. */
 export function loadSidecars(files: Record<string, unknown>, known: Iterable<string>) {
 	const seen = new Set<string>();
 	const ids = new Set(known),

@@ -1,3 +1,8 @@
+/**
+ * Guided studies for the 2027 pilot: the questions each method asks, the public study key,
+ * the settings a study proposes and how each product relates to it. Illustrative and unreviewed;
+ * see docs/purpose-journey/PILOT-2027.md. Pure: no UI, storage or network.
+ */
 import { cases, chair, topics, type CaseId } from './chair';
 import { cloneState, type ExplorerState } from './explorer';
 import { ALL_FAMILIES, OPTICAL_AND_RADAR } from './filters';

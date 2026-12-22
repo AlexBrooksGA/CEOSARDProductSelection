@@ -1,10 +1,26 @@
 # State contract
 
-Public, shareable state lives in the URL. Private session state lives in `sessionStorage`. Nothing private is ever put in a URL or sent to the server. Implementation: `src/lib/state/url.ts`, `src/lib/state/session.ts`, `src/lib/state/app.svelte.ts`.
+Public, shareable state lives in the URL. Private session state lives in `sessionStorage`. Nothing private is ever put in a URL or sent to the server. Implementation: `src/lib/state/url.ts`, `src/lib/state/addresses.ts`, `src/lib/state/session.ts`, `src/lib/state/app.svelte.ts`.
+
+## Public addresses
+
+Visitors see readable addresses. `addresses.ts` translates them to and from the compact query parameters in the next section, which the app uses internally, stores in the session and still accepts in older links. An older link is rewritten to the readable form when it opens.
+
+| Address | Meaning |
+|---|---|
+| `/explore`, `/explore/true-blue`, `/explore/true-green` | Environment themes and their topics |
+| `/explore/true-blue/coasts-and-estuaries/mangroves` | A topic collection, optionally with an application |
+| `/guide/environment`, `/guide/task`, `/guide/measurement`, `/guide/questions` | Guided questions for one method |
+| `/explore/by-task` and similar | The opening for one method |
+| `/catalogue` | The whole catalogue |
+| `/results?…` | Results with any other settings, e.g. `/results?family=surface-reflectance&resolution-metres=required-10` |
+| `/products/<name>` | One product. Some catalogue IDs have a clearer public name (`domain/product-links.ts`); both work, and the ID itself never changes |
+
+All discovery addresses render the same page (`src/hooks.ts` reroutes them to `/`), so moving between them keeps the in-memory state. On a product page the search that led there stays in the tab's session and only `quality-view` appears in the address. Parameters the explorer does not own, such as `host`, are carried along during navigation and left out of copied links.
 
 ## URL query parameters — version 1
 
-The same parameters are used on `/`, `/shortlist` and `/products/<id>`. Internal links always carry the current query, so moving between pages never loses context.
+This is the compact form behind the public addresses. The same parameters are used on every discovery page and on `/shortlist`, and older links may use them on `/products/<id>`. Internal links always carry the current state, so moving between pages never loses context.
 
 | Parameter | Meaning | Values and validation |
 |---|---|---|
@@ -75,7 +91,7 @@ The study key records the framework priority, topic, case, focus, task, output, 
 | `lastQuery` | Last explicit public query string, for same-tab restoration. |
 | `appliedCustomProfileId` | Custom profile last applied. It is cleared when a link from elsewhere is opened. |
 | `profileDraft` | Unsaved profile name and description. This keeps the draft when a name is rejected or the page reloads. |
-| `theme` | `light` or `dark` once chosen. Before that, the operating-system preference applies. |
+| `theme` | `light` or `dark` once chosen. Until then the explorer is light, whatever the device setting. |
 | `purpose` | `draft` (unapplied answers, including experience, region and period choices, validated against the guidance on read; older typed area/period text becomes the "specific place/period" choice), `applied` (answers, key, guidance and mapping versions, time, and the journey-managed settings as applied — later differences show **Filters adjusted since setup**), `skipped`, and `checks` (per product and check: the user's outcome, note, and the purpose key it was recorded under; a different current purpose shows **Recorded for a different purpose**). |
 | `mimLoaded` | Whether MIM was deliberately loaded. On reload, records are re-read from the server cache only, with no upstream request. |
 
@@ -86,3 +102,11 @@ The study key records the framework priority, topic, case, focus, task, output, 
 - When storage is **full**, the app keeps working in memory.
 
 **Server-side rendering.** Storage is read only after hydration, in `onMount`. During server rendering, each request gets its own store instance, so no shortlist, profile or note state is ever held server-globally.
+
+## Other browser storage
+
+| Key | Storage | Contents |
+|---|---|---|
+| `ceos-ard:product-layout:v1` | `localStorage` | `new` when the new product layout is chosen; absent otherwise. Shared by all tabs. |
+| `true-future.answers.v1` | `sessionStorage` | Answers typed in the True Future lessons. |
+| `true-future.discover.v1` | `sessionStorage` | The Discover address to return to from the lessons. |
