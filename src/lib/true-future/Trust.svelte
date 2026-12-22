@@ -100,7 +100,7 @@
 	.top :global(.bar) { width: auto; margin: 0 28px 0 max(16px, calc((100vw - var(--trim)) / 2)); }
 	.view :global(.picture) {
 		position: absolute;
-		--fx: 0.58; --fy: 0.46; --zoom: 1500px; --knob: 78%;
+		--fx: 0.58; --fy: 0.46; --zoom: 1500px; --knob: 78%; --line-start: 72px;
 		--shade: linear-gradient(180deg, #021625cc, #02162500 26%), linear-gradient(0deg, #021625a6, #02162500 24%);
 	}
 	.side { position: absolute; top: 88px; padding-inline: 22px; font-size: clamp(1.5rem, 2.9vw, 3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; white-space: nowrap; text-shadow: 0 2px 20px #021524; pointer-events: none; }
@@ -133,12 +133,11 @@
 	.foot p { display: grid; justify-items: start; gap: 5px; }
 	.foot p a { text-decoration: underline; text-underline-offset: 3px; }
 	@media (max-width: 1000px) {
-		.trust { grid-template-columns: minmax(0, 1fr); grid-template-rows: 50svh auto; }
+		.trust { grid-template-columns: minmax(0, 1fr); grid-template-rows: max(50svh, 330px) auto; }
 		.top { right: 0; }
 		.top :global(.bar) { margin-inline: 16px; }
-		.view { min-height: 330px; }
-		.view :global(.picture) { --fx: 0.5; --fy: 0.56; --zoom: 1100px; --ring: 112px; --knob: 82%; }
-		.side { top: 62px; padding-inline: 12px; font-size: clamp(1.1rem, 5vw, 2rem); }
+		.view :global(.picture) { --fx: 0.5; --fy: 0.56; --zoom: 1100px; --ring: 112px; --knob: 68%; }
+		.side { padding-inline: 12px; font-size: clamp(1.1rem, 5vw, 2rem); }
 		.dates { bottom: 14px; left: 16px; }
 		.answer { padding: 22px 16px 28px; }
 		.verdict { font-size: clamp(7rem, 40vw, 13rem); }

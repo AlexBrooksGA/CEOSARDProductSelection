@@ -6,7 +6,7 @@ import { scenes, selectedScene, sceneForOption } from '../../src/lib/components/
 
 it('ships every referenced scene with a public source and credit', () => {
 	for (const [id, scene] of Object.entries(scenes)) {
-		expect(existsSync('static/images/purpose-journey/' + id + '.webp')).toBe(true);
+		for (const size of ['', '-small']) expect(existsSync('static/images/purpose-journey/' + id + size + '.webp')).toBe(true);
 		expect(scene.source).toBeTruthy();
 		expect(scene.credit).toBeTruthy();
 	}

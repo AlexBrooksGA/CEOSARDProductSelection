@@ -3,7 +3,7 @@
 	import { app } from '$lib/state/app.svelte';
 	import { cases, chair, topics, sources } from '$lib/domain/chair';
 	import { application, rationale, type Collection } from '$lib/domain/collections';
-	import { IMAGE_BASE } from './depth-scene';
+	import { photoSources } from './depth-scene';
 	import { scenes, sceneForOption } from './scenes';
 	import Ways from './Ways.svelte';
 
@@ -35,7 +35,7 @@
 
 <header class="banner" class:land={c.priority === 'green'} data-scene={scene}>
 	{#if !failed}
-		<img use:checkImage alt="" src={IMAGE_BASE + '/' + scene + '.webp'} fetchpriority="high" onerror={() => (failed = true)} />
+		<img use:checkImage alt="" {...photoSources(scene)} fetchpriority="high" onerror={() => (failed = true)} />
 	{/if}
 	<div class="frame">
 		<nav aria-label="Explore environments">

@@ -86,7 +86,7 @@
 		padding: 1px 8px;
 		border: 1px solid var(--line-strong);
 		border-radius: var(--radius-pill);
-		font-size: 10.5px;
+		font-size: 0.66rem;
 		text-transform: uppercase;
 		letter-spacing: 0.06em;
 		color: var(--text-muted);
@@ -123,16 +123,50 @@
 		gap: 6px;
 		margin-left: auto;
 	}
-	@media (max-width: 767px) {
-		.site-header {
-			position: relative;
-		}
+	/* Keep one row on tablets, zoomed laptops and split windows. */
+	@media (max-width: 1080px) {
 		.header-inner {
-			justify-content: space-between;
-			gap: 0;
+			column-gap: 14px;
+		}
+		.brand-mark {
+			width: 76px;
+		}
+		nav ul {
+			column-gap: 14px;
+		}
+		.utilities > :global(button:last-child) {
+			min-width: 44px;
 		}
 		.prototype {
 			display: none;
+		}
+		.theme-label {
+			position: absolute;
+			clip-path: inset(100%);
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+		}
+		nav a[href*='shortlist'] {
+			font-size: 0;
+			gap: 0;
+		}
+		nav a[href*='shortlist']::before {
+			content: 'Shortlist';
+			font-size: 1rem;
+			margin-right: 4px;
+		}
+	}
+	/* A sticky header would cover too much of a phone, or of a very short window. */
+	@media (max-width: 767px), (max-height: 480px) {
+		.site-header {
+			position: relative;
+		}
+	}
+	@media (max-width: 767px) {
+		.header-inner {
+			justify-content: space-between;
+			gap: 0;
 		}
 		.brand {
 			font-size: clamp(13px, 4vw, 15px);
@@ -143,18 +177,10 @@
 		.brand-mark {
 			width: clamp(54px, 17vw, 76px);
 		}
-		.theme-label {
-			position: absolute;
-			clip-path: inset(100%);
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-		}
 		.utilities > :global(button:last-child) {
 			position: absolute;
 			top: -41px;
 			right: 0;
-			min-width: 44px;
 			font-size: 18px;
 		}
 		nav {
@@ -169,14 +195,8 @@
 		nav a {
 			min-height: 44px;
 		}
-		nav a[href*='shortlist'] {
-			font-size: 0;
-			gap: 0;
-		}
 		nav a[href*='shortlist']::before {
-			content: 'Shortlist';
 			font-size: 13px;
-			margin-right: 4px;
 		}
 		nav a[href*='shortlist'] .count {
 			font-size: 12px;

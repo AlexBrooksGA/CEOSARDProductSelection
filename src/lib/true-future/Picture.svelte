@@ -104,7 +104,7 @@
 	.surface { width: 100%; border: 0; padding: 0; background: none; cursor: crosshair; }
 	.surface:focus-visible { outline: 4px solid var(--gold); outline-offset: -6px; }
 	.marks { pointer-events: none; }
-	.line { position: absolute; top: 0; bottom: var(--line-end, 0px); left: calc(var(--cut) * 1%); width: 4px; margin-left: -2px; background: #fff; pointer-events: none; }
+	.line { position: absolute; top: var(--line-start, 0px); bottom: var(--line-end, 0px); left: calc(var(--cut) * 1%); width: 4px; margin-left: -2px; background: #fff; pointer-events: none; }
 	.knob {
 		position: absolute;
 		left: 50%;

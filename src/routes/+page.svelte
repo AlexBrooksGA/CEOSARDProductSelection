@@ -63,9 +63,8 @@
 				{:else}
 					<h1>Find CEOS-ARD data products</h1>
 					<p class="lede">
-						Browse Earth observation data products assessed against a CEOS Analysis Ready Data (CEOS-ARD) Product Family Specification (PFS). Add optional
-						screening criteria, open details and evidence, and shortlist candidates to compare. Assessment does not certify suitability for your
-						application.
+						Browse products assessed against a CEOS Analysis Ready Data (CEOS-ARD) Product Family Specification (PFS). Assessment does not certify
+						suitability for your application.
 					</p>
 				{/if}
 			</header>{/if}

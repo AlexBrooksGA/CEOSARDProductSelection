@@ -67,7 +67,7 @@ a.badge.cq-badge:hover {
 }
 .cq-table thead th {
 	font-family: var(--font-mono);
-	font-size: 11.5px;
+	font-size: 0.72rem;
 	letter-spacing: 0.03em;
 	text-transform: uppercase;
 	color: var(--text-muted);
@@ -76,7 +76,7 @@ a.badge.cq-badge:hover {
 .cq-table .cq-id {
 	display: block;
 	font-family: var(--font-mono);
-	font-size: 11.5px;
+	font-size: 0.72rem;
 	color: var(--text-muted);
 	font-weight: 400;
 }
@@ -103,7 +103,7 @@ a.badge.cq-badge:hover {
 }
 .cq-chart text {
 	font-family: var(--font-mono);
-	font-size: 11.5px;
+	font-size: 0.72rem;
 	fill: var(--text-muted);
 }
 .cq-chart .grid line {

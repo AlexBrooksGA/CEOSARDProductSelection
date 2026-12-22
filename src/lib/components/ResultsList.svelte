@@ -178,12 +178,17 @@
 		scroll-margin-top: calc(var(--nav-height) + 48px);
 	}
 	.summary-strip {
-		display: grid;
-		gap: 8px;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 18px;
 		padding: var(--space-1) var(--space-2);
 		background: var(--panel);
 		border: 1px solid var(--line);
 		border-radius: var(--radius-control);
+	}
+	.summary-strip > :is(.spread, .chips, .hint) {
+		flex-basis: 100%;
 	}
 	.summary-strip.concise {
 		padding: 0;

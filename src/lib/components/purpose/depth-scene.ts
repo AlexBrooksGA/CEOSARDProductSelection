@@ -17,6 +17,12 @@ export interface SceneState {
 }
 
 export const IMAGE_BASE = '/images/purpose-journey';
+/** Image attributes for a topic photo: phones get the 1200 px copy, larger screens the full one. */
+export const photoSources = (id: string) => ({
+	src: `${IMAGE_BASE}/${id}.webp`,
+	srcset: `${IMAGE_BASE}/${id}-small.webp 1200w, ${IMAGE_BASE}/${id}.webp 2400w`,
+	sizes: '(max-width: 767px) 320px, 200vw'
+});
 export const LANDSCAPE_WIDTHS = [1280, 1920, 2560] as const;
 /** Coarse blocks across the image width (matches the 160 × 90 still fallback). */
 export const COARSE_COLUMNS = 160;

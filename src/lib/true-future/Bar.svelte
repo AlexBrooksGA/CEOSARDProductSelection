@@ -63,6 +63,9 @@
 	@media (min-width: 901px) {
 		.split nav { --link: var(--gold); color: #fff; }
 	}
+	@media (max-height: 720px) {
+		.bar, li > a, li > .step { min-height: 56px; }
+	}
 	/* A phone shows where you are. Tap it for the rest. */
 	@media (max-width: 760px) {
 		.bar { min-height: 56px; }

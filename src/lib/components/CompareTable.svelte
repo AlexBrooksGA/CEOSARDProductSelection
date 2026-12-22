@@ -253,7 +253,7 @@
 	.group-title {
 		display: block;
 		font-family: var(--font-mono);
-		font-size: 12px;
+		font-size: 0.75rem;
 		font-weight: 700;
 		letter-spacing: 0.04em;
 		text-transform: uppercase;
@@ -294,6 +294,6 @@
 		thead th {
 			min-width: 170px;
 		}
-		thead .corner { width: 126px; }
+		thead .corner { width: 126px; font-size: 0.85rem; }
 	}
 </style>

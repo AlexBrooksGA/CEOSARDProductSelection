@@ -97,4 +97,7 @@
 		justify-content: space-between;
 		gap: var(--space-1);
 	}
+	.purpose-start p {
+		flex: 1 1 18rem;
+	}
 </style>

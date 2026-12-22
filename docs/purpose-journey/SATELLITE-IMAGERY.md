@@ -2,7 +2,7 @@
 
 These background scenes illustrate environments. They do not establish coverage, suitability or assessment status for any product. Each link leads to the source, acquisition details and image credits. Images are from [NASA Earth Observatory](https://science.nasa.gov/earth/earth-observatory/), used for informational purposes under [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/). NASA and the data providers do not endorse this pilot. Original rights and data credits remain with the named providers. The Bahamas scene contains modified Copernicus Sentinel data (2022).
 
-Files in `static/images/purpose-journey/` are cropped where needed, downsampled where appropriate and encoded as WebP. The colour processing is the source publisher’s. The page applies a contrast overlay for legibility.
+Files in `static/images/purpose-journey/` are cropped where needed, downsampled where appropriate and encoded as WebP. The colour processing is the source publisher’s. The page applies a contrast overlay for legibility. Each photo has a `-small.webp` copy for phones, 1200 px wide at quality 72 (`cwebp -q 72 -resize 1200 0 coast.webp -o coast-small.webp`).
 
 | File | Place and source | Satellite | Acquisition | Image and data credits | Source file |
 |---|---|---|---|---|---|

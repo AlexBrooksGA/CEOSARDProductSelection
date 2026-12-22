@@ -47,6 +47,12 @@
 	.on { flex: none; display: grid; justify-items: end; gap: 8px; }
 	.pill { min-height: 64px; }
 	.other { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px; border-radius: 6px; background: #021625cc; color: #fff; font-size: 1.22rem; }
+	@media (min-width: 901px) and (max-height: 720px) {
+		.words { padding-block: 16px 12px; }
+		.start h1 { font-size: 14.5svh; }
+		.guesses .choice { min-height: 50px; padding-inline: 18px; font-size: 1.1rem; }
+		.pill { min-height: 52px; }
+	}
 	@media (max-width: 900px) {
 		.backdrop { inset: 0 0 auto; height: min(78svh, 620px); }
 		.backdrop :global(.picture) { --zoom: 1100px; --shade: linear-gradient(0deg, #041d2c 3%, #041d2ce0 34%, #041d2c00 72%), linear-gradient(180deg, #021625cc, #02162500 20%); }

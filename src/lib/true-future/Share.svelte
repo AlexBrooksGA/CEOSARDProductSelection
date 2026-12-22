@@ -170,8 +170,8 @@
 	div.line b { position: absolute; }
 	div.line .grow::after, div.line textarea { text-indent: calc(var(--lead) + 0.3em); }
 	.sign { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 2.6cqw; color: #4a5468; font: max(2.6cqw, 12px) var(--font-mono); }
-	.sign label { display: inline-flex; align-items: end; gap: 6px; }
-	.sign input { width: 11em; min-height: 30px; padding: 0 2px; border: 0; border-bottom: 1px solid #4a5468; border-radius: 0; background: none; color: #16233f; font: inherit; }
+	.sign label { display: inline-flex; align-items: end; gap: 6px; max-width: 100%; }
+	.sign input { width: 11em; min-width: 0; min-height: 30px; padding: 0 2px; border: 0; border-bottom: 1px solid #4a5468; border-radius: 0; background: none; color: #16233f; font: inherit; }
 	.sign .short { width: 5em; }
 	.side { display: flex; flex-direction: column; min-height: 100%; padding-top: 18px; }
 	.share h1 { text-wrap: wrap; max-width: 8.1em; margin-left: -0.05em; font-size: clamp(3.1rem, min(6.4vw, 12.2svh), 8.4rem); line-height: 0.98; }
@@ -187,6 +187,14 @@
 	.stops { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 20px; margin: auto 0 0; padding: 18px 0 0; border-top: 1px solid #ffffff40; list-style: none; }
 	.stops strong { display: block; font-size: clamp(1.15rem, 1.44vw, 1.6rem); line-height: 1.3; letter-spacing: -0.02em; }
 	.stops i { color: var(--secondary); font-size: 1.02rem; }
+	@media (max-height: 720px) {
+		.place { top: 60px; }
+	}
+	/* Matches the 16px minimum for fields in app.css, so the words still fit their lines. */
+	@media (pointer: coarse) {
+		.found { font-size: max(4.8cqw, 16px); }
+		.line, .sign { font-size: max(3.55cqw, 16px); }
+	}
 	@media (max-width: 900px) {
 		.desk { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 		.paper { max-width: 440px; }

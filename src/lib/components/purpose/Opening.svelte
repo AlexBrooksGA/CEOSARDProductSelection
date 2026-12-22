@@ -13,7 +13,7 @@
 	import { groupAndSort } from '$lib/domain/matching';
 	import { presentResults } from '$lib/domain/presentation';
 	import { matchingCriteria, toFilterState } from '$lib/domain/explorer';
-	import { IMAGE_BASE } from './depth-scene';
+	import { photoSources } from './depth-scene';
 	import Ways from './Ways.svelte';
 	let { method }: { method: Method } = $props();
 	const store = app();
@@ -47,7 +47,6 @@
 	let previous = $state<Scene>();
 	let photo = $derived(scenes[shown]);
 	let failed = $state(false);
-	const src = (id: Scene) => IMAGE_BASE + '/' + id + '.webp';
 
 	function checkImage(node: HTMLImageElement) {
 		if (node.complete && !node.naturalWidth) failed = true;
@@ -60,8 +59,7 @@
 		const instant = prefersReducedMotion.current;
 		if (next === untrack(() => shown)) return;
 		let cancelled = false;
-		const image = new Image();
-		image.src = src(next);
+		const image = Object.assign(new Image(), photoSources(next));
 		image.decode().then(
 			() => {
 				if (cancelled) return;
@@ -134,12 +132,12 @@
 {#snippet satellite()}
 	<div class="scene" data-scene={shown} aria-hidden="true">
 		{#if !failed}
-			{#if previous}<img src={src(previous)} alt="" />{/if}
+			{#if previous}<img {...photoSources(previous)} alt="" />{/if}
 			{#key shown}
 				<img
 					use:checkImage
 					class:entering={!!previous}
-					src={src(shown)}
+					{...photoSources(shown)}
 					alt=""
 					fetchpriority="high"
 					onanimationend={() => (previous = undefined)}
@@ -881,9 +879,6 @@
 		}
 	}
 	@media (min-width: 768px) and (max-width: 1000px) {
-		.wrap {
-			min-height: calc(100svh - 89px);
-		}
 		em {
 			display: block;
 		}

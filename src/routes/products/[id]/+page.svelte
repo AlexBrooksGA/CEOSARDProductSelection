@@ -388,6 +388,10 @@
 	.layout-choice input { margin: 0; width: 18px; height: 18px; accent-color: var(--accent); }
 	@media (max-width: 540px) { .layout-choice { flex-direction: column; align-items: start; } }
 	.jump { background: var(--panel); padding: 10px 16px; border-block: 1px solid var(--line); gap: 8px 20px; font-weight: 600; font-size: .92rem; }
+	@media (max-width: 767px), (pointer: coarse) {
+		.jump { padding-block: 0; row-gap: 0; }
+		.jump a, .layout-choice label, .layout-choice a { display: inline-flex; align-items: center; min-height: 44px; }
+	}
 	.page { gap: 18px; }
 	summary { cursor: pointer; font-weight: 600; }
 	:where(h2, #mission, #overview, #sources) { scroll-margin-top: 76px; }
