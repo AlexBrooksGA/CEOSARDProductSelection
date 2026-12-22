@@ -1,20 +1,32 @@
 import { browser } from '$app/environment';
 
 const prompts = {
-	notice: ['I noticed…', 'Describe patch A in both years.'],
-	think: ['I think… because…', 'Explain what NASA’s account adds.'],
-	check: ['I would check…', 'Name a way to test your explanation.'],
+	notice: ['I noticed', 'Describe patch A in both years.'],
+	think: ['I think', 'Give a reason and where it came from.'],
+	check: ['I would check', 'Name a way to test your explanation.'],
 	beach: ['Your decision and evidence', 'Coastal planner'],
 	readings: ['Your decision and evidence', 'Geologist'],
 	habitat: ['Your decision and evidence', 'Ecologist'],
-	observe: ['What did you observe?', 'Name a place, feature or measurement.'],
-	limit: ['What couldn’t you tell?', 'Identify a limit of the evidence.'],
-	test: ['What would you check next?', 'Suggest a source or measurement.']
+	headline: ['Poster headline', 'Say what happened in a few words.'],
+	question: ['My question for a space agency leader', 'Ask something only they can answer.'],
+	name: ['Signed', 'First name only, or leave it blank.']
 } as const;
 export type Prompt = keyof typeof prompts;
 export const fields = prompts;
 const key = 'true-future.answers.v1';
 const ids = Object.keys(prompts) as Prompt[];
+
+/** A place marked on the Palaw pictures, in image pixels. */
+export type Spot = { x: number; y: number };
+/** Taps, votes and settings. Stored beside the typed answers, under its own name. */
+const choices = () => ({
+	picks: {} as Record<string, string>,
+	sure: 68,
+	spots: [] as Spot[],
+	poster: 'print' as 'print' | 'phone',
+	language: 'en' as 'en' | 'es' | 'no'
+});
+const choicesKey = 'true-future.choices.v1';
 
 const initialPlot = () => [[true, false, false, false], [true, false, false, false]];
 
@@ -24,7 +36,9 @@ export class Workbook {
 	resetPlot() { this.plotted = initialPlot(); }
 
 	answers = $state<Partial<Record<Prompt, string>>>({});
+	choices = $state(choices());
 	temporary = $state(false);
+	started = $derived(Object.values(this.answers).some(Boolean) || this.choices.spots.length > 0 || Object.keys(this.choices.picks).length > 0);
 
 	restore() {
 		if (this.temporary) return;
@@ -34,6 +48,14 @@ export class Workbook {
 			for (const id of ids) {
 				if (typeof data?.[id] === 'string') this.answers[id] = data[id];
 			}
+			const saved = JSON.parse(sessionStorage.getItem(choicesKey) ?? '{}');
+			const next = choices();
+			for (const [name, value] of Object.entries(saved?.picks ?? {})) if (typeof value === 'string') next.picks[name] = value;
+			if (Number.isFinite(saved?.sure)) next.sure = Math.min(100, Math.max(0, saved.sure));
+			if (Array.isArray(saved?.spots)) next.spots = saved.spots.filter((s: Spot) => Number.isFinite(s?.x) && Number.isFinite(s?.y)).slice(0, 5);
+			if (saved?.poster === 'phone') next.poster = 'phone';
+			if (saved?.language === 'es' || saved?.language === 'no') next.language = saved.language;
+			this.choices = next;
 		} catch {
 			this.temporary = true;
 		}
@@ -41,8 +63,21 @@ export class Workbook {
 
 	write(id: Prompt, value: string) {
 		this.answers[id] = value;
+		this.keep(key, this.answers);
+	}
+
+	pick(id: string, value: string) {
+		this.choices.picks[id] = value;
+		this.saveChoices();
+	}
+
+	saveChoices() {
+		this.keep(choicesKey, this.choices);
+	}
+
+	private keep(name: string, value: unknown) {
 		try {
-			sessionStorage.setItem(key, JSON.stringify(this.answers));
+			sessionStorage.setItem(name, JSON.stringify(value));
 			this.temporary = false;
 		} catch {
 			this.temporary = true;
@@ -50,23 +85,20 @@ export class Workbook {
 	}
 
 	clear() {
-		if (!confirm('Clear all nine True Future answers from this tab?')) return;
 		this.answers = {};
+		this.choices = choices();
 		this.resetPlot();
 		try {
 			sessionStorage.removeItem(key);
+			sessionStorage.removeItem(choicesKey);
 		} catch {
 			this.temporary = true;
 		}
 	}
 
-	download() {
-		const text = ids.map(id => prompts[id].join(' · ') + '\n' + (this.answers[id] ?? '')).join('\n\n');
-		const a = document.createElement('a');
-		a.href = URL.createObjectURL(new Blob(['True Future\n\n', text], { type: 'text/plain;charset=utf-8' }));
-		a.download = 'true-future-answers.txt';
-		a.click();
-		setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+	text() {
+		const words = ids.filter((id) => this.answers[id]?.trim()).map((id) => prompts[id][0] + '\n' + this.answers[id]);
+		return ['True Future', ...words].join('\n\n');
 	}
 }
 

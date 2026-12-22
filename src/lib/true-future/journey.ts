@@ -1,138 +1,177 @@
-export const sections = {
-	Start: 'start', Patterns: 'fields', Pixels: 'ice', Change: 'river', Careers: 'careers', 'Go further': 'exit-ticket'
+/** Places reached from the bar at the top of every hub screen. */
+export const hubs = {
+	start: 'Cases',
+	careers: 'Careers',
+	bergen: 'Road to Bergen',
+	teachers: 'For teachers'
+} as const;
+
+/** The steps of each case or job, in order. The bar at the top of a step shows its trail. */
+export const trails = {
+	forest: ['spot', 'trust', 'explain', 'share'],
+	ice: ['ice', 'floes', 'ice-cover'],
+	mountain: ['slope-site', 'radar', 'readings', 'slope-graph'],
+	fields: ['fields', 'pencil', 'irrigation'],
+	beach: ['beach', 'shoreline'],
+	habitat: ['habitat', 'field-check']
 } as const;
 
 export type Step = keyof typeof screens;
+export type Trail = keyof typeof trails;
 export type Screen = {
-	section: keyof typeof sections;
-	tag: string;
+	/** Name in the trail, or in the page title for a screen without one. */
+	name: string;
 	title: string;
+	tag?: string;
 	back?: readonly [Step, string];
 	next?: readonly [Step, string];
-	progress?: readonly [number, number];
 	note?: string;
 };
 
-// In journey order. Return links name their destination even on a direct visit.
 export const screens = {
-	'start': {
-		section: 'Start', tag: 'TRUE FUTURE / GUIDED INVESTIGATION', title: 'What can you tell from space?',
-		next: ['satellite-basics', 'Start with satellite basics']
+	start: { name: 'Start', title: 'Did the forest come back?', tag: 'True Green · Palaw, Myanmar' },
+
+	// The flagship case. Each of these screens has its own component.
+	spot: { name: 'Spot', title: 'What changed?' },
+	trust: { name: 'Trust', title: 'How much of the change was real?' },
+	explain: { name: 'Explain', title: 'What would you tell the scientist?' },
+	share: { name: 'Share', title: 'Put it on the wall.' },
+
+	ice: {
+		name: 'Look',
+		tag: 'True Blue · East Greenland',
+		title: 'Could you count every piece of ice?',
+		next: ['floes', 'Try the ice model']
 	},
-	'satellite-basics': {
-		section: 'Start', tag: 'GETTING STARTED / OPTICAL IMAGES', title: 'How does a satellite make an image?',
-		back: ['start', 'Start'], next: ['fields', 'Investigate the fields'], note: 'Sentinel-2 records 13 bands. This diagram uses three.'
-	},
-	'fields': {
-		section: 'Patterns', tag: 'KANSAS, USA / TRUE GREEN', title: 'Why are these fields round?',
-		back: ['start', 'Start'], next: ['pencil', 'Try the pencil model'], progress: [1, 3], note: 'Kansas, USA'
-	},
-	'pencil': {
-		section: 'Patterns', tag: 'PATTERNS / TRY A MODEL', title: 'Same shape, different colours.',
-		back: ['fields', 'Kansas fields'], next: ['irrigation', 'See how it works'], progress: [2, 3], note: 'Kansas, USA'
-	},
-	'irrigation': {
-		section: 'Patterns', tag: 'PATTERNS / THE EXPLANATION', title: 'A sprinkler draws the circle.',
-		back: ['pencil', 'Pencil model'], next: ['ice', 'Try the ice puzzle'], progress: [3, 3], note: 'Kansas, USA'
-	},
-	'ice': {
-		section: 'Pixels', tag: 'EAST GREENLAND / TRUE BLUE', title: 'Could you count every piece of ice?',
-		back: ['start', 'Start'], next: ['floes', 'Try the ice model'], progress: [1, 3], note: 'East Greenland'
-	},
-	'floes': {
-		section: 'Pixels', tag: 'PIXELS / MAKE A PREDICTION', title: 'What if the ice breaks apart?',
-		back: ['ice', 'Ice question'], next: ['ice-cover', 'Check the result'], progress: [2, 3], note: 'East Greenland'
+	floes: {
+		name: 'Predict',
+		tag: 'Make a prediction',
+		title: 'What if the ice breaks apart?',
+		next: ['ice-cover', 'Check the result']
 	},
 	'ice-cover': {
-		section: 'Pixels', tag: 'PIXELS / THE EXPLANATION', title: 'Same ice cover, different counts.',
-		back: ['floes', 'Ice model'], next: ['river', 'Investigate a river'], progress: [3, 3], note: 'East Greenland'
+		name: 'Check',
+		tag: 'The explanation',
+		title: 'Same ice cover, different counts.',
+		next: ['ship', 'Read a real ice picture']
 	},
-	'river': {
-		section: 'Change', tag: 'PALAW, MYANMAR / MANGROVES', title: 'Has the forest spread?',
-		back: ['start', 'Start'], progress: [1, 6], note: 'Palaw, Myanmar'
-	},
-	'date-clue': {
-		section: 'Change', tag: 'PALAW / A CLUE', title: 'A closer look or an earlier date?',
-		back: ['river', 'Choose a date'], next: ['river', 'Choose again'], note: 'Palaw, Myanmar'
-	},
-	'match': {
-		section: 'Change', tag: 'PALAW / SET UP THE IMAGES', title: 'Two dates. One stretch of river.',
-		back: ['river', 'Choose a date'], next: ['patches', 'Look for change'], progress: [2, 6], note: 'Palaw, Myanmar'
-	},
-	'patches': {
-		section: 'Change', tag: 'PALAW / FOLLOW THE RIVER', title: 'Which patch became darker between 2010 and 2026?',
-		back: ['match', 'Match the images'], next: ['colour-clue', 'Show a clue'], progress: [3, 6], note: 'Palaw, Myanmar'
-	},
-	'colour-clue': {
-		section: 'Change', tag: 'PALAW / A CLOSER LOOK', title: 'Look closely at patch A',
-		back: ['patches', 'Compare patches'], next: ['patches', 'Choose a patch again'], note: 'Palaw, Myanmar'
-	},
-	'evidence': {
-		section: 'Change', tag: 'PALAW / WEIGH THE EVIDENCE', title: 'What can the images tell us?',
-		back: ['patches', 'Compare patches'], next: ['report', 'Write your report'], progress: [4, 6], note: 'Palaw, Myanmar'
-	},
-	'report': {
-		section: 'Change', tag: 'PALAW / YOUR FIELD REPORT', title: 'What would you tell the scientist?',
-		back: ['evidence', 'Evidence'], next: ['example', 'Compare with an example'], progress: [5, 6], note: 'Palaw, Myanmar'
-	},
-	'example': {
-		section: 'Change', tag: 'PALAW / ONE POSSIBLE REPORT', title: 'How does your explanation compare?',
-		back: ['report', 'Your report'], next: ['careers', 'Try a job'], progress: [6, 6], note: 'Palaw, Myanmar'
-	},
-	'careers': {
-		section: 'Careers', tag: 'CAREERS / CHOOSE YOUR ROLE', title: 'Which job would you try?',
-		back: ['start', 'Start'], next: ['exit-ticket', 'Go to exit ticket'], note: 'Based on real projects. The practice data are invented.'
-	},
-	'beach': {
-		section: 'Careers', tag: 'COASTAL PLANNER / GHANA', title: 'Where is the sea getting closer?',
-		back: ['careers', 'Choose a job'], next: ['shoreline', 'Check your decision'], progress: [1, 2], note: 'Ghana'
-	},
-	'shoreline': {
-		section: 'Careers', tag: 'YOUR DECISION / COASTAL PLANNER', title: 'Start at beach A.',
-		back: ['beach', 'Beach distances'], next: ['exit-ticket', 'Finish this job'], progress: [2, 2], note: 'Ghana'
-	},
+
 	'slope-site': {
-		section: 'Careers', tag: 'GEOLOGIST / NORTHERN NORWAY', title: 'Meet the moving mountainside',
-		back: ['careers', 'Choose a job'], next: ['radar', 'See how radar works'], progress: [1, 4], note: 'Photos by H. Bunkholt, NGU via NVE'
+		name: 'Visit',
+		tag: 'Geologist · Northern Norway',
+		title: 'Is this mountain moving?',
+		next: ['radar', 'See how radar works'],
+		note: 'Photos by H. Bunkholt, NGU via NVE'
 	},
-	'radar': {
-		section: 'Careers', tag: 'GEOLOGIST / SATELLITE RADAR', title: 'How can we spot millimetres of movement?',
-		back: ['slope-site', 'Site photos'], next: ['readings', 'Compare the slopes'], progress: [2, 4], note: 'Distance change exaggerated'
+	radar: {
+		name: 'Radar',
+		tag: 'Satellite radar',
+		title: 'How can we spot millimetres of movement?',
+		next: ['readings', 'Compare the slopes'],
+		note: 'Distance change exaggerated'
 	},
-	'readings': {
-		section: 'Careers', tag: 'GEOLOGIST / NORWAY', title: 'Which slope would you check first?',
-		back: ['radar', 'How radar works'], next: ['slope-graph', 'Check your decision'], progress: [3, 4], note: 'Norway'
+	readings: {
+		name: 'Plot',
+		tag: 'Geologist · Norway',
+		title: 'Which slope would you check first?',
+		next: ['slope-graph', 'Check your decision']
 	},
 	'slope-graph': {
-		section: 'Careers', tag: 'YOUR DECISION / GEOLOGIST', title: 'Visit slope B first.',
-		back: ['readings', 'Slope readings'], next: ['exit-ticket', 'Finish this job'], progress: [4, 4], note: 'Norway'
+		name: 'Decide',
+		tag: 'Your decision',
+		title: 'Visit slope B first.',
+		next: ['careers', 'Try another job']
 	},
-	'habitat': {
-		section: 'Careers', tag: 'ECOLOGIST / SURREY, UK', title: 'Which label needs a second look?',
-		back: ['careers', 'Choose a job'], next: ['field-check', 'Check your decision'], progress: [1, 2], note: 'Surrey, UK'
+
+	fields: {
+		name: 'Look',
+		tag: 'Warm-up · Kansas, USA',
+		title: 'Why are these fields round?',
+		next: ['pencil', 'Try the pencil model']
+	},
+	pencil: {
+		name: 'Model',
+		tag: 'Try a model',
+		title: 'Same shape, different colours.',
+		next: ['irrigation', 'See how it works']
+	},
+	irrigation: {
+		name: 'Explain',
+		tag: 'The explanation',
+		title: 'A sprinkler draws the circle.',
+		next: ['spot', 'Take the forest case']
+	},
+
+	'satellite-basics': {
+		name: 'How satellites see',
+		tag: 'How it works',
+		title: 'How does a satellite make an image?',
+		back: ['start', 'All cases'],
+		next: ['spot', 'Take the forest case'],
+		note: 'Sentinel-2 records 13 bands. This diagram uses three.'
+	},
+
+	careers: { name: 'Careers', title: 'Can the ship get through?' },
+	ship: { name: 'Ice analyst', title: 'Where can the ship go?', back: ['careers', 'Careers'] },
+	cloud: { name: 'Forest monitoring analyst', title: 'Was it cut, or was it cloud?', back: ['careers', 'Careers'] },
+	beach: {
+		name: 'Measure',
+		tag: 'Coastal planner · Ghana',
+		title: 'Where is the sea getting closer?',
+		next: ['shoreline', 'Check your decision']
+	},
+	shoreline: {
+		name: 'Decide',
+		tag: 'Your decision',
+		title: 'Start at beach A.',
+		next: ['careers', 'Try another job']
+	},
+	habitat: {
+		name: 'Compare',
+		tag: 'Ecologist · Surrey, UK',
+		title: 'Which label needs a second look?',
+		next: ['field-check', 'Check your decision']
 	},
 	'field-check': {
-		section: 'Careers', tag: 'YOUR DECISION / ECOLOGIST', title: 'Recheck plot B.',
-		back: ['habitat', 'Habitat records'], next: ['exit-ticket', 'Finish this job'], progress: [2, 2], note: 'Surrey, UK'
+		name: 'Decide',
+		tag: 'Your decision',
+		title: 'Recheck plot B.',
+		next: ['careers', 'Try another job']
 	},
-	'exit-ticket': {
-		section: 'Go further', tag: 'EXIT TICKET / ANY ACTIVITY', title: 'What can you tell from space?',
-		back: ['start', 'Start'], next: ['resources', 'Explore more'], note: 'Return to any activity using the menu above.'
+
+	bergen: { name: 'Road to Bergen', title: 'Ask a space agency leader' },
+	teachers: { name: 'For teachers', title: 'Did the forest come back?' },
+	resources: {
+		name: 'Keep exploring',
+		title: 'Where will you look next?',
+		back: ['bergen', 'Road to Bergen'],
+		next: ['sources', 'Sources and credits']
 	},
-	'resources': {
-		section: 'Go further', tag: 'GO FURTHER / PICK YOUR NEXT QUESTION', title: 'Where will you look next?',
-		back: ['exit-ticket', 'Exit ticket'], next: ['sources', 'Sources & credits'], note: 'Choose a resource to open in your browser.'
-	},
-	'sources': {
-		section: 'Go further', tag: 'TRUE FUTURE / SOURCES & CREDITS', title: 'Where did the evidence come from?',
-		back: ['resources', 'More activities'], next: ['start', 'Return to Start']
-	},
-	'teachers': {
-		section: 'Start', tag: 'FOR TEACHERS / YEARS 9–10', title: 'Plan a satellite investigation',
-		back: ['start', 'Start'], next: ['satellite-basics', 'Begin satellite basics'], note: 'Students can type in this tab or use paper.'
+	sources: {
+		name: 'Sources and credits',
+		title: 'Where did the evidence come from?',
+		back: ['start', 'All cases'],
+		next: ['resources', 'Keep exploring']
 	}
 } as const;
 
+/** Addresses from the first version of the lessons, and the screens that replaced them. */
+export const moved: Record<string, Step> = {
+	river: 'spot',
+	'date-clue': 'spot',
+	match: 'spot',
+	patches: 'spot',
+	'colour-clue': 'spot',
+	evidence: 'explain',
+	report: 'explain',
+	example: 'explain',
+	'exit-ticket': 'bergen'
+};
+
 export function isStep(value: string): value is Step {
 	return Object.hasOwn(screens, value);
+}
+
+export function trailOf(step: Step): readonly Step[] | undefined {
+	return Object.values(trails).find((steps) => (steps as readonly Step[]).includes(step));
 }

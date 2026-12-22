@@ -3,7 +3,7 @@ import { page } from '$app/state';
 import { isDiscoveryPath, isSetting } from '$lib/state/addresses';
 import type { Step } from './journey';
 
-function link(path: string) {
+export function link(path: string) {
 	const params = new URLSearchParams();
 	for (const [key, value] of page.url.searchParams) if (!isSetting(key)) params.append(key, value);
 	return base + path + (params.size ? '?' + params : '');

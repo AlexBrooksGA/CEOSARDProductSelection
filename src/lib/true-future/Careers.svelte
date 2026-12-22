@@ -3,17 +3,16 @@
 	import Diagram from './Diagram.svelte';
 	import type { Snippet } from 'svelte';
 	import type { Step } from './journey';
-	import { art, lesson } from './links';
+	import { art } from './links';
 	import { site } from './resources';
 	import Explanation from './Explanation.svelte';
 	import Fields from './Fields.svelte';
+	import { workbook, type Prompt } from './work.svelte';
+	const book = workbook();
+	/** Repeat the student's own decision beside the answer, so they can compare the two. */
+	const decided: Partial<Record<Step, Prompt>> = { shoreline: 'beach', 'slope-graph': 'readings', 'field-check': 'habitat' };
 	let period = $state(0);
 	let { step, heading }: { step: Step; heading: Snippet } = $props();
-	const jobs = [
-		['beach', 'Ghana.svg', 'Ghana', 'Coastal planner', 'Measure a gap', 'Find where the water’s edge has moved closer to a road.'],
-		['slope-site', 'Norway.svg', 'Norway', 'Geologist', 'Plot a trend', 'Compare radar readings to decide which slope needs a closer look.'],
-		['habitat', 'Surrey.svg', 'Surrey, UK', 'Ecologist', 'Check a map', 'Use field notes to decide which habitat label needs another check.']
-	] as const;
 	const tasks = {
 		beach: ['Teams in Ghana compared shorelines from 1991 to 2023. Try it with two imaginary beaches. The tide and scale are the same in all four views.', 'Which beach lost more space between the water and the road? Use both readings to calculate the change in metres.'],
 		readings: ['Select the readings in the table to plot both slopes, or draw them on graph paper. Put visits 1–4 along the bottom and movement in millimetres up the side.', 'Which slope keeps moving towards the satellite? Give two readings in millimetres to support your choice.'],
@@ -43,6 +42,11 @@
 	};
 </script>
 
+{#snippet yours()}
+	{@const words = decided[step] && book.answers[decided[step]]?.trim()}
+	{#if words}<blockquote><span>You decided</span>{words}</blockquote>{/if}
+{/snippet}
+
 {#snippet project(text: string)}
 	<div class="project">
 		<div class="tag">From the real project</div>
@@ -50,22 +54,7 @@
 	</div>
 {/snippet}
 
-{#if step === 'careers'}
-	{@render heading()}
-	<p class="lead">Choose one job. Use the evidence to make a decision and explain it to a partner.</p>
-	<div class="grid three">
-		{#each jobs as [target, picture, place, job, task, prompt]}
-			<a class="job" href={lesson(target)}>
-				<img src={art(picture)} alt="" />
-				<span class="badge">{place}</span>
-				<h2>{job}</h2>
-				<h3>{task}</h3>
-				<p>{prompt}</p>
-				<strong>Try this job →</strong>
-			</a>
-		{/each}
-	</div>
-{:else if step === 'slope-site'}
+{#if step === 'slope-site'}
 	{@render heading()}
 	<div class="grid site">
 		<div class="photos">
@@ -97,6 +86,7 @@
 	<div class="grid">
 		<div class="copy">
 			{@render heading()}
+			{@render yours()}
 			<p>{activity.answer}</p>
 			<div>
 				<img class="landscape" src={art(activity.artwork)} alt="" />
@@ -115,6 +105,7 @@
 	<div class="columns">
 		<div class="copy">
 			{@render heading()}
+			{@render yours()}
 			<p>Slope B moves another 2 mm towards the satellite at each visit. It reaches 6 mm at visit 4. Slope A returns to zero after a small shift.</p>
 			<strong class="ask">Select a visit to compare both readings. Can you calculate a monthly rate without knowing the dates?</strong>
 			{@render project('At Gámanjunni 3, scientists check satellite results against instruments on the slope. A movement map alone cannot predict a landslide.')}
@@ -175,6 +166,8 @@
 {/if}
 
 <style>
+	blockquote { margin: 0; padding: 12px 18px; border-radius: 4px 14px 14px; background: var(--gold); color: #041d2c; font-weight: 600; font-size: 1.1em; line-height: 1.35; white-space: pre-line; overflow-wrap: anywhere; }
+	blockquote span { display: block; font-weight: 400; font-size: 0.85em; }
 	.beach { display: grid; gap: 14px; background: #0a2738; border-radius: var(--radius-panel); padding: clamp(12px, 1.65vw, 30px); }
 	.beach .tag { border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
 	.periods, .beaches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; text-align: center; }
@@ -184,11 +177,7 @@
 	.beaches figcaption { margin: 0 0 8px; font-weight: 600; font-size: 1.1rem; color: white; }
 	.beaches svg { display: block; width: min(100%, 20svh, 240px); margin: auto; overflow: hidden; }
 	.beach p { text-align: center; }
-	.job { position: relative; display: flex; flex-direction: column; color: var(--ink); }
-	.job img, .landscape, .heath img, .photos img, .photos svg { border-radius: 12px; display: block; width: 100%; }
-	.job h2 { font-size: 1.8rem; margin-block: 16px 8px; }
-	.job p { font-weight: 400; margin-bottom: 24px; }
-	.job strong { margin-top: auto; color: var(--link); }
+	.landscape, .heath img, .photos img, .photos svg { border-radius: 12px; display: block; width: 100%; }
 	.site { grid-template-columns: 69fr 29fr; }
 	.photos { display: grid; grid-template-columns: 297fr 574fr; gap: 14px; }
 	.photos figcaption, .heath h3 { font-weight: 600; color: var(--link); }

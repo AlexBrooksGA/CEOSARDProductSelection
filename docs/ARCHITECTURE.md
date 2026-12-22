@@ -116,7 +116,7 @@ A fresh visit to `/` opens an entry screen instead of the catalogue; the rule fo
 | Collections | `domain/collections.ts` | Topic collections and their applications: which products are candidates, and why. |
 | UI | `components/purpose/*` | `Opening` (environment choice and guided questions), `CollectionHeader`, `StudyLimits`, `StudyResults`, `Ways` (method menu), `Versions` (footer dialog for trials) and `scenes.ts` (image choice and credits). |
 
-The **True Future** lessons (`src/lib/true-future`, `/true-future/*`) are separate from the catalogue: `journey.ts` lists the steps, `resources.ts` the sources, and `work.svelte.ts` keeps typed answers in the tab's session.
+The **True Future** lessons (`src/lib/true-future`, `/true-future/*`) are separate from the catalogue: `journey.ts` lists the screens, the steps of each case and the addresses that moved. `work.svelte.ts` keeps typed answers and choices in the tab's session. `Picture.svelte` keeps one place in view at any size and splits two dates with a line. `poster.ts` draws the poster and class pack on a canvas, `pdf.ts` wraps them as a PDF, and `save.ts` hands files over, through the host's own service inside a Claude Artifact. Data sources are in [`docs/true-future/DATA.md`](true-future/DATA.md).
 
 ## Purpose-led entry
 

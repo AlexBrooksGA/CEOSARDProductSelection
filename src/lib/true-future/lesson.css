@@ -1,8 +1,5 @@
 /* These rules apply only inside the True Future route. */
 .tf {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	grid-template-rows: auto 1fr auto;
 	--paper: var(--canvas);
 	--ink: var(--text);
 	--gold: #ffda88;
@@ -10,84 +7,90 @@
 	--link: var(--accent-text);
 	--rule: var(--line-strong);
 	--tint: var(--accent-soft);
+	/* The width that a frame leaves inside the window. Full-width screens line their text up with it. */
+	--trim: min(100vw - 32px, var(--frame-width), var(--content-max, 2600px));
 	background: var(--paper);
 	color: var(--ink);
 	line-height: 1.44;
+	overflow-x: clip;
+}
+/* Every screen fills the window below the header, and has one lead. */
+.tf .stage {
+	position: relative;
+	isolation: isolate;
+	min-height: max(640px, calc(100svh - var(--nav-height) - 1px));
 }
 .tf .night {
 	--ink: #fff;
-	--secondary: #d0dfe6;
+	--secondary: #d3e2e9;
 	--link: var(--gold);
 	--rule: #516977;
-	background: #061e2e;
+	background-color: #041d2c;
 	color: var(--ink);
 }
 .tf a { color: var(--link); font-weight: 600; text-decoration: none; }
 .tf a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .tf :focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
-.tf :is(a, button, textarea) { scroll-margin-block: 130px; }
+.tf :is(a, button, textarea, input) { scroll-margin-block: 100px; }
 .tf .pill {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 14px;
+	min-height: 60px;
+	padding: 10px 30px;
+	border: 0;
+	border-radius: var(--radius-pill);
 	background: var(--accent);
 	color: var(--on-accent);
-	border-radius: var(--radius-pill);
-	padding: 12px 20px;
-	font-size: 1rem;
+	font: 600 1.25rem/1.2 var(--font-sans);
+	letter-spacing: -0.01em;
 	text-align: center;
+	cursor: pointer;
 }
-.tf .night .pill { background: var(--gold); color: #061e2e; }
-.tf .pill:hover { text-decoration: none; box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--link); }
-.tf .heading { display: grid; gap: var(--space-1); }
+.tf .night .pill { background: var(--gold); color: #041d2c; }
+.tf .pill:hover { text-decoration: none; filter: brightness(1.07); }
+.tf .pill:disabled { opacity: 0.6; cursor: progress; }
+.tf .quiet { min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.tf .heading { display: grid; gap: 12px; }
 .tf .tag {
 	display: flex;
 	align-items: center;
 	gap: 10px;
-	font: 700 0.8rem/1.4 var(--font-mono);
-	letter-spacing: 0.05em;
+	font: 700 0.86rem/1.4 var(--font-mono);
+	letter-spacing: 0.06em;
 	color: var(--link);
 	text-transform: uppercase;
 }
-.tf h1 { font-size: clamp(2rem, min(3.25vw, 2rem + 1.6svh), 3.2rem); line-height: 1.08; letter-spacing: -0.045em; }
+.tf .tag.leaf { color: #b5f696; }
+.tf .tag.sea { color: #8beded; }
+.tf h1 { font-size: clamp(2.5rem, min(5.2vw, 10svh), 5.6rem); line-height: 1; letter-spacing: -0.05em; }
+.tf h1.huge, .tf .huge { font-size: clamp(3.4rem, min(8.1vw, 16.4svh), 9.4rem); line-height: 0.95; letter-spacing: -0.052em; }
+.tf .huge em { font-style: normal; color: var(--gold); }
 .tf h2 { font-size: 1.26rem; line-height: 1.25; letter-spacing: -0.02em; }
 .tf h3 { font-size: 1.1rem; }
 .tf p { color: var(--secondary); }
-.tf .lead, .tf .copy { font-size: clamp(1.05rem, 1.49vw, 1.28rem); }
-.tf .lead { margin-top: -10px; max-width: 85ch; }
+.tf .lead, .tf .copy { font-size: clamp(1.05rem, 1.49vw, 1.34rem); }
+.tf .lead { max-width: 60ch; }
 .tf .copy, .tf .stack { display: flex; flex-direction: column; gap: clamp(18px, 2.1vw, 32px); }
-.tf .copy { justify-content: space-between; }
-.tf .copy > strong { font-size: 0.94em; }
+.tf .copy { justify-content: center; }
+.tf .copy > strong { font-size: 1em; }
 .tf .copy h2 { color: var(--link); margin-bottom: 6px; }
 .tf .ask { color: var(--link); font-weight: 600; }
 .tf .columns, .tf .grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: clamp(18px, 2.6vw, 72px);
+	gap: clamp(22px, 3.4vw, 80px);
 }
-.tf .columns { grid-template-columns: 40fr 57fr; }
+.tf .columns { grid-template-columns: 45fr 52fr; }
 .tf .columns > *, .tf .grid > * { min-width: 0; }
-.tf .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .tf img { display: block; width: 100%; }
 .tf figure { margin: 0; }
 .tf .figure { align-self: center; border-radius: var(--radius-panel); }
 .tf figcaption { font-size: 0.88rem; margin-top: 10px; color: var(--secondary); }
-.tf .panel, .tf .hint { padding: clamp(18px, 2vw, 48px); border-radius: var(--radius-panel); display: grid; align-content: center; gap: 14px; }
-.tf .panel { background: #0a2738; }
-.tf .hint { background: var(--tint); font-size: 1.06rem; }
-.tf .badge {
-	position: absolute;
-	top: 12px;
-	left: 12px;
-	padding: 6px 12px;
-	background: #061e2ef5;
-	color: white;
-	border-radius: 7px;
-	font-size: clamp(0.8rem, 1.2vw, 1.06rem);
-	font-weight: 600;
-}
-.tf .numbered { display: flex; flex-direction: column; justify-content: space-around; gap: 20px; }
+.tf .panel, .tf .hint:where(div) { padding: clamp(18px, 2vw, 48px); border-radius: var(--radius-panel); display: grid; align-content: center; gap: 14px; }
+.tf .panel { background: #0a2738; border: 0; }
+.tf .hint:where(div) { background: var(--tint); font-size: 1.06rem; }
+.tf .numbered { display: flex; flex-direction: column; gap: 14px; padding-block: 6px 16px; }
 .tf .numbered section { position: relative; padding-left: 42px; }
 .tf .numbered span {
 	position: absolute;
@@ -102,12 +105,10 @@
 	background: var(--link);
 	font: 700 15px var(--font-mono);
 }
-.tf .numbered p, .tf .three p { margin-top: 5px; font-size: clamp(1rem, 1.35vw, 1.16rem); }
+.tf .numbered p { margin-top: 3px; }
 @media (max-width: 800px) {
 	.tf .columns, .tf .grid { grid-template-columns: minmax(0, 1fr); }
-	.tf .frame { max-width: 680px; }
-	.tf .tag { font-size: 0.78rem; }
-	.tf .heading { gap: 10px; }
-	.tf .pill { padding: 12px 15px; font-size: 0.96rem; }
-	.tf .badge { top: 8px; left: 8px; padding: 4px 8px; }
+	.tf .heading { gap: 8px; }
+	.tf h1.huge, .tf .huge { font-size: clamp(3.1rem, 16.5vw, 5.6rem); }
+	.tf .pill { padding: 10px 20px; font-size: 1.15rem; }
 }

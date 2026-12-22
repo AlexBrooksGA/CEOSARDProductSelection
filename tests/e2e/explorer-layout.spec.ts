@@ -23,7 +23,7 @@ test('collection cards use available space and reflow when filters open', async 
 });
 
 test('product and lesson layouts grow on wide screens with aligned navigation', async ({ page }) => {
-	for (const path of ['/products/opera-rtc-sentinel1', '/true-future', '/true-future/exit-ticket']) {
+	for (const path of ['/products/opera-rtc-sentinel1', '/true-future', '/true-future/teachers']) {
 		await open(page, path);
 		if (path.startsWith('/products')) await page.getByRole('checkbox', { name: /Use new layout/ }).check();
 		const frame = page.locator('main .frame').first();

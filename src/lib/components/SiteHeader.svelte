@@ -40,6 +40,7 @@
 						Shortlist &amp; compare <span class="count mono">({store.explorer.shortlist.length})</span>
 					</a>
 				</li>
+				<li><a href={store.href('/true-future')} aria-current={path.startsWith('/true-future') ? 'page' : undefined}>True Future</a></li>
 			</ul>
 		</nav>
 		<div class="utilities">

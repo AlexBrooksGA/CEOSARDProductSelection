@@ -41,6 +41,8 @@ test('catalogue-wide choice, results history, shortlist, reload and a second tab
 		const link = page.locator('article.card a.details[href*="' + path + '"]').first();
 		await link.scrollIntoViewIfNeeded();
 		await link.click({ force:true });
+		// The results page has a heading too, so wait for the product's own address.
+		await expect(page).toHaveURL(/\/products\//);
 		await expect(page.locator('h1')).toBeVisible();
 	};
 	await visit(alos);

@@ -4,6 +4,9 @@
 	import type { Step } from './journey';
 	import { art, lesson } from './links';
 	import Explanation from './Explanation.svelte';
+	import { workbook } from './work.svelte';
+	const book = workbook();
+	const guesses = ['5%', '25%', '50%', '100%'];
 	let zoom = $state(2);
 	const shades = ['#0a4f6b', '#3c8a9d', '#a1d9df', '#f5fdff'];
 	const sample = [1,2,3,2, 1,3,2,0, 2,2,0,0, 3,1,0,0];
@@ -16,7 +19,7 @@
 		: (wide ? '0 90 1646 784' : '628 312 1016 386')} role="img"
 		aria-label={kansas ? 'A green circular field in an outlined square. Its north-east corner is marked.' : 'Spiralling sea ice off East Greenland. Gold brackets mark the swirl.'}>
 		{#if kansas}
-			<image href={art('kansas.jpg')} width="2400" height="2016" />
+			<image href={art('kansas.webp')} width="2400" height="2016" />
 			<g transform="translate(1813.4 938) rotate(-9)">
 				<rect x="-50" y="-50" width="100" height="100" />
 				<circle cx="50" cy="-50" r={wide ? 7 : 4} />
@@ -27,7 +30,7 @@
 				<text x="80" y="-53">Corner</text>
 			</g>
 		{:else}
-			<image href={art('greenland.jpg')} width="1646" height="1097" />
+			<image href={art('greenland.webp')} width="1646" height="1097" />
 			<g transform={wide ? 'translate(1239 446) scale(1.65)' : 'translate(1239 446)'}>
 				<path d="M-34 -54H-50Q-66 -54 -66 -38V-22M34 -54H50Q66 -54 66 -38V-22M-34 54H-50Q-66 54 -66 38V22M34 54H50Q66 54 66 38V22" />
 				{#if wide}
@@ -86,8 +89,16 @@
 			{:else if step === 'floes'}
 				<p>Each square shows the patch of ocean covered by one pixel. A piece of floating ice, called a floe, covers a quarter of the first square.</p>
 				<p>The floe breaks into four pieces. None of the ice melts or leaves the square.</p>
-				<strong>What changes? What stays the same? Predict the percentage of ice in the second square.</strong>
+				<strong>What changes? What stays the same? How much of the second square is ice?</strong>
+				<div class="guesses" role="group" aria-label="Your prediction">
+					{#each guesses as guess (guess)}
+						<button type="button" aria-pressed={book.choices.picks.floes === guess} onclick={() => book.pick('floes', guess)}>{guess}</button>
+					{/each}
+				</div>
 			{:else}
+				{#if book.choices.picks.floes}
+					<p class="said">{book.choices.picks.floes === '25%' ? 'You said 25%, and you’re right.' : `You said ${book.choices.picks.floes}. It’s still 25%.`}</p>
+				{/if}
 				<p>One floe becomes four. Together they still cover 25% of the square. If you only knew the percentage, you couldn’t tell how many pieces there were.</p>
 				<p>Zooming makes each pixel look bigger. To see smaller pieces, we need an image that recorded finer detail.</p>
 				<strong class="ask">What would you need to find out which way the ice is moving?</strong>
@@ -128,12 +139,17 @@
 	text { fill: white; font-size: 21px; font-weight: 600; text-anchor: middle; }
 	.hero::before {
 		content: ''; position: absolute; inset: 0; z-index: -1;
-		background: linear-gradient(90deg, #021825 4%, #021825f5 31%, #021825b8 47%, transparent 69%),
+		background: linear-gradient(180deg, #021825d9, transparent 17%), linear-gradient(90deg, #021825 4%, #021825f5 31%, #021825b8 47%, transparent 69%),
 			linear-gradient(0deg, #021825ed, transparent 29%);
 	}
 	.hero { display: flex; justify-content: space-between; align-items: end; gap: 18px; }
-	.hero .copy { max-width: 32rem; width: 43%; gap: 34px; }
-	.hero .copy :global(h1) { font-size: clamp(2.4rem, 4vw, 3.6rem); }
+	.hero .copy { max-width: 44rem; width: 48%; gap: 26px; }
+	.hero .copy :global(h1) { font-size: clamp(3rem, min(7vw, 14svh), 7.4rem); }
+	.guesses { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+	.guesses button { min-height: 64px; border: 2px solid var(--rule); border-radius: 12px; background: var(--panel); color: var(--ink); font-size: 1.4rem; font-weight: 600; letter-spacing: -0.03em; cursor: pointer; }
+	.guesses button:hover { border-color: var(--accent); }
+	.guesses [aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+	.said { font-weight: 600; color: var(--link); font-size: 1.3em; }
 	.hero a { padding-block: 10px; }
 	.credit, .eddy figcaption { padding: 9px 13px; color: white; background: #061e2ee8; border-radius: 8px; font-size: 14px; }
 	.eddy { position: relative; }

@@ -127,6 +127,25 @@ patch('src/routes/products/[id]/+page.svelte', [
 	["	import { afterNavigate } from '$app/navigation';", "	import { afterNavigate } from '$app/navigation';\n\timport { base } from '$app/paths';"]
 ]);
 
+// The artifact host passes only a plain #name into the page. Let #trust, or any other step, open that screen.
+patch('src/routes/+layout.svelte', [
+	["	import { afterNavigate } from '$app/navigation';", "	import { afterNavigate, goto } from '$app/navigation';\n	import { base } from '$app/paths';\n	import { isStep } from '$lib/true-future/journey';"],
+	[
+		"	onMount(() => {",
+		`	function openNamedStep() {
+		const name = location.hash.slice(1);
+		if (name === 'true-future' || name === 'start') void goto(base + '/true-future', { replaceState: true });
+		else if (isStep(name)) void goto(base + '/true-future/' + name, { replaceState: true });
+	}
+	onMount(() => {
+		addEventListener('hashchange', openNamedStep);
+		return () => removeEventListener('hashchange', openNamedStep);
+	});
+	onMount(() => {
+		openNamedStep();`
+	]
+]);
+
 // --- no nonce in a static page
 patch('src/app.html', [['<script nonce="%sveltekit.nonce%">', '<script>']]);
 
@@ -157,6 +176,8 @@ export default {
 		// Some static hosts (including Claude Artifacts) reserve names starting with "_".
 		appDir: 'app',
 		paths: { relative: true },
+		// One script and one stylesheet keep the page within the host's limit on files per upload.
+		output: { bundleStrategy: 'single' },
 		prerender: { entries: [] },
 		version: { pollInterval: 0 }
 	}
@@ -171,13 +192,13 @@ execFileSync(process.execPath, [resolve(ROOT, 'node_modules/vite/bin/vite.js'), 
 	env: { ...process.env, MIMS_API_BASE_URL: 'off' }
 });
 
-// --- copy out; make index.html a fragment the artifact host can wrap
+// --- copy out; make index.html a complete page the artifact host can serve
 rmSync(OUT, { recursive: true, force: true });
 cpSync(resolve(WORK, 'artifact-out'), OUT, { recursive: true });
 let html = readFileSync(resolve(OUT, 'index.html'), 'utf8');
 const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1] ?? '';
 const body = html.match(/<body[^>]*>([\s\S]*?)<\/body>/)?.[1] ?? '';
-if (!body.includes('kit.start')) throw new Error('build-artifact: unexpected fallback page shape');
+if (!body.includes('app.start(')) throw new Error('build-artifact: unexpected fallback page shape');
 // The fallback shell is written with absolute paths; make them relative and compute the base at runtime
 // from the page's own location, so the copy works from any folder on any host.
 const relative = (text) =>
@@ -186,13 +207,16 @@ const relative = (text) =>
 		.replaceAll('import("/app/', 'import("./app/')
 		.replaceAll('href="/favicon.svg"', 'href="data:image/svg+xml,' + encodeURIComponent(readFileSync(resolve(OUT, 'favicon.svg'), 'utf8')) + '"')
 		.replace(/base: ""/, 'base: new URL(".", location).pathname.slice(0, -1)');
+const SEARCH =
+	'A prototype for finding, shortlisting and comparing satellite datasets assessed as CEOS Analysis Ready Data. Its True Future section is a satellite detective case for students: slide between two dates, vote on how much change was haze, write three sentences and make a poster. It also has careers puzzles and a lesson plan for teachers.';
 const headTags = relative(head)
 	.replace(/<meta charset="utf-8" \/>|<meta name="viewport"[^>]*>|<title>[^<]*<\/title>/g, '')
 	.trim();
 html = [
-	'<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CEOS-ARD Product Explorer</title>',
+	'<!DOCTYPE html>\n<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CEOS-ARD Product Explorer</title>',
+	`<meta name="claude:search" content="${SEARCH}">`,
 	headTags,
-	`<div data-sveltekit-preload-data="hover" style="display: contents">${relative(body).trim()}</div>`,
+	`</head><body><div data-sveltekit-preload-data="hover" style="display: contents">${relative(body).trim()}</div></body></html>`,
 	''
 ].join('\n');
 if (/(href=|import\()"\/app\//.test(html) || html.includes('base: ""')) throw new Error('build-artifact: absolute paths remain in index.html');
@@ -201,7 +225,7 @@ const { outputFiles } = await build({
 	stdin: {
 		contents: `export { discoveryPaths } from '$lib/state/addresses';
 export { productPath } from '$lib/domain/product-links';
-export { screens } from '$lib/true-future/journey';`,
+export { screens, moved } from '$lib/true-future/journey';`,
 		resolveDir: ROOT
 	},
 	alias: { $lib: resolve(ROOT, 'src/lib') },
@@ -210,7 +234,7 @@ export { screens } from '$lib/true-future/journey';`,
 	format: 'esm',
 	platform: 'node'
 });
-const { discoveryPaths, productPath, screens } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
+const { discoveryPaths, productPath, screens, moved } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
 const products = JSON.parse(readFileSync(resolve(ROOT, 'data/ceos_ard_products.json'), 'utf8'));
 const addresses = new Set([
 	'/shortlist',
@@ -218,7 +242,7 @@ const addresses = new Set([
 	...discoveryPaths(),
 	// Both the public name and the catalogue ID, which older links use.
 	...products.flatMap(({ id }) => [productPath(id), '/products/' + encodeURIComponent(id)]),
-	...Object.keys(screens).map((step) => '/true-future' + (step === 'start' ? '' : '/' + step))
+	...[...Object.keys(screens), ...Object.keys(moved)].map((step) => '/true-future' + (step === 'start' ? '' : '/' + step))
 ]);
 for (const address of addresses) {
 	const route = address.slice(1);

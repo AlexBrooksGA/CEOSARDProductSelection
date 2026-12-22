@@ -117,7 +117,7 @@ try {
 	for (const [link, address, heading] of [
 		['.answer:has-text("True Blue")', 'explore/true-blue', /What are you studying/],
 		['button.browse', 'catalogue', /Find CEOS-ARD data products/],
-		['a.true-future-entry', 'true-future', /What can you tell/]
+		['a.true-future-entry', 'true-future', /Did the forest/]
 	]) {
 		const { page, errors, ready } = await open();
 		await page.goto(base);
@@ -134,6 +134,24 @@ try {
 		await page.close();
 	}
 	console.log('opening links and reloads passed');
+
+	// The artifact host passes only a plain #name into the page.
+	{
+		const { page, errors, ready } = await open();
+		await page.goto(base + '#trust');
+		await ready();
+		await page.waitForURL(base + 'true-future/trust');
+		await page.getByRole('button', { name: 'About half' }).click();
+		assert.equal(await page.locator('h1').innerText(), 'Half.');
+		await page.goto(base + '#true-future');
+		await page.waitForURL(base + 'true-future');
+		await page.goto(base + 'true-future/river/');
+		await page.waitForURL(base + 'true-future/spot');
+		await page.waitForFunction(() => document.querySelector('.view img')?.naturalWidth > 0);
+		assert.deepEqual(errors, []);
+		await page.close();
+		console.log('named steps and moved addresses passed');
+	}
 
 	// Every emitted address opens directly, as a shared link would, and each product page shows its product.
 	const names = new Map(JSON.parse(readFileSync('data/ceos_ard_products.json', 'utf8')).map((product) => [product.id, product.product_name]));

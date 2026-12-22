@@ -25,12 +25,27 @@ export const sources = [
 		credit: 'NASA Earth Observatory, Wanmei Liang. Terra MODIS, 4 June 2024. NASA EOSDIS LANCE and GIBS/Worldview. Story by Lindsey Doermann.'
 	},
 	{
-		title: 'Palaw',
+		title: 'Palaw, 2010 and 2026',
 		links: [
 			['Mangroves in Myanmar', 'https://science.nasa.gov/earth/earth-observatory/a-global-rebound-for-mangroves/'],
-			['Surface reflectance', 'https://www.usgs.gov/landsat-missions/landsat-surface-reflectance']
+			['Landsat surface reflectance', 'https://www.usgs.gov/landsat-missions/landsat-surface-reflectance']
 		],
-		credit: 'NASA Earth Observatory, Michala Garrison, using USGS Landsat 5 and 9 data. The colour grids average pixels from the published pictures.'
+		credit: 'Landsat 5, 14 February 2010, and Landsat 9, 2 February 2026. Collection 2 Level-2, courtesy of USGS. Both use the same colour settings. Greenness is mean NDVI × 100. Patch A is an 840 m square, and your own spots average about 900 m.'
+	},
+	{
+		title: 'Palaw, the haze test',
+		links: [['Sentinel-2 processing', 'https://sentiwiki.copernicus.eu/web/s2-processing']],
+		credit: 'Contains modified Copernicus Sentinel data 2025–2026. Sentinel-2B, 9 December 2025 and 18 April 2026. “Before” is Level-1C and “analysis-ready” is Level-2A. Patch A fell from 66.1 to 54.5 before correction and from 79.7 to 74.0 after. The farmland fell from 50.4 to 32.9 and from 59.9 to 43.1. This is one site and one pair of dates.'
+	},
+	{
+		title: 'Greenland Sea ice',
+		links: [['AMSR2 sea ice maps', 'https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/']],
+		credit: 'Contains modified Copernicus Sentinel data 2026. Sentinel-1C, HH polarisation, 25 January 2026. Coloured blue, evened out across its width and flipped so east is right. Ice cover from the University of Bremen’s AMSR2 product (Spreen et al., 2008).'
+	},
+	{
+		title: 'Bergen',
+		links: [['41st CEOS Plenary', 'https://ceos.org/meetings/41st-ceos-plenary/'], ['CEOS Youth Hub', 'https://ceos.org/youth/']],
+		credit: 'Contains modified Copernicus Sentinel data 2025. Sentinel-2C, 20 May 2025, brightened for display.'
 	},
 	{
 		title: 'Geology',
@@ -51,7 +66,8 @@ export const sources = [
 
 export const priorities = [
 	['Norwegian Space Agency priorities', 'https://romdirektoratet.no/aktuelt/norge-tar-over-formannskapet-i-ceos'],
-	['CEOS-ARD Strategy 2026–2031', 'https://docs.google.com/document/d/1013SY10nNC8287sr_5ldsqJgh750GbW7HDJqpr44CKI']
+	['2027 CEOS Chair priorities', 'https://ceos.org/document_management/Meetings/Plenary/40/Documents/2027%20Norwegian%20CEOS%20Chair%20Priorities.pdf'],
+	['CEOS-ARD Strategy 2026–2031', 'https://ceos.org/ard/files/2026-2031%20CEOS-ARD%20Strategy.pdf']
 ] as const;
 
 export const projects = [
@@ -66,12 +82,13 @@ export const investigations = [
 	['Visit a coastline you know', 'Open NASA Worldview. Choose two clear dates and follow the same river bend.', 'https://worldview.earthdata.nasa.gov/'],
 	['Practise reading an unfamiliar image', 'Try NASA’s five tips. Start by checking scale and looking for repeated shapes.', 'https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-satellite-image/'],
 	['Start a class investigation', 'Browse ESA Climate Detectives. Find a project your group could try locally.', 'https://climatedetectives.esa.int/'],
-	['Try the Explorer’s coastal products', 'Open Coasts and estuaries. Which products cover both 2010 and 2026? Check the dates and coverage.', 'https://ceos-ard-product-explorer.treetime.chatgpt.site/explore/true-blue/coasts-and-estuaries']
+	['Try the Explorer’s coastal products', 'Open Coasts and estuaries. Which products cover both 2010 and 2026? Check the dates and coverage.', '/explore/true-blue/coasts-and-estuaries']
 ] as const;
 
 export const lessons = [
-	['satellite-basics', '1 Start together', 'Ask pairs to spot a repeated shape in Kansas. After satellite basics, let them predict what causes the circles before trying the pencil model.'],
-	['ice', '2 Test an idea', 'Have pairs predict the ice cover after a floe splits. Ask why a larger picture might still hide the number of pieces.'],
-	['river', '3 Write and compare', 'Write the river report independently. Swap answers before revealing the example. Underline a claim that needs another source.'],
-	['careers', '4 Apply the skill', 'Choose one career task. Look for a change in metres, a trend in millimetres or two conflicting labels. Finish with the exit ticket.']
+	['fields', 'Why are these fields round?', 'Ask pairs to spot a repeated shape in Kansas, then predict what causes it before trying the pencil model.'],
+	['ice', 'Could you count every piece of ice?', 'Pairs predict the ice cover after a floe splits. Ask why a larger picture might still hide the number of pieces.'],
+	['slope-site', 'Is this mountain moving?', 'Students plot radar readings and decide which slope to visit. Add graph paper if you have it.'],
+	['careers', 'Six jobs, six decisions', 'Choose one job. Look for a change in metres, a trend in millimetres or two records that disagree.'],
+	['satellite-basics', 'How does a satellite make an image?', 'Follow the light from the Sun to the pixel, then switch colour bands on and off.']
 ] as const;

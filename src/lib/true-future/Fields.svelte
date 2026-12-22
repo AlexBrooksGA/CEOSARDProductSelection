@@ -16,8 +16,6 @@
 
 <style>
 	.fields { display: grid; gap: 12px; }
-	:global(.exit) .fields { gap: clamp(12px, 1.6svh, 26px); }
-	:global(.exit) textarea { min-height: clamp(5rem, 10svh, 9rem); }
 	span { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 12px; flex-wrap: wrap; margin-bottom: 5px; }
 	small { color: var(--secondary); font-size: 0.86em; }
 	textarea {
