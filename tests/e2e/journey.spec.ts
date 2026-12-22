@@ -78,7 +78,7 @@ test('retains four shortlist entries, compares three, keeps work across criteria
 
 	// Bare URL in the same session restores the last state; notes never enter the URL.
 	await open(page, '/shortlist');
-	await expect(page).toHaveURL(/sl=landsat-c2-sr/);
+	await expect(page).toHaveURL(/selected=landsat-collection-2-surface-reflectance/);
 	expect(page.url()).not.toContain('Wetland');
 	await expect(page.locator('li.entry')).toHaveCount(4);
 });

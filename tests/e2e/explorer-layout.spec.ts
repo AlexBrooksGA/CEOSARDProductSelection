@@ -3,6 +3,42 @@ import { browse, open } from './helpers';
 
 const ids = 'landsat-c2-sr,sentinel2-level2a,enmap-l2a';
 
+test('collection cards use available space and reflow when filters open', async ({ page }) => {
+	await open(page, '/?v=1&way=env&explore=coasts');
+	await page.evaluate(() => document.fonts.ready);
+	const grid = page.locator('.grid:has(article.card)').first();
+	for (const [width, height, columns] of [[390,844,1], [1366,768,3], [1920,1080,4], [2560,1440,5], [3440,1300,6]] as const) {
+		await page.setViewportSize({ width, height });
+		await expect(grid).toBeVisible();
+		expect(await grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(columns);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+		expect((await grid.boundingBox())!.width).toBe((await page.locator('.header-inner').boundingBox())!.width);
+	}
+	await page.getByRole('button', { name: 'Advanced filters' }).click();
+	await expect(page.locator('.criteria')).toBeVisible();
+	expect(await grid.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(5);
+	await page.setViewportSize({ width: 1366, height: 768 });
+	expect(await page.locator('article.card, .card-actions').evaluateAll(cards =>
+		cards.every(card => card.scrollWidth <= card.clientWidth + 1))).toBe(true);
+});
+
+test('product and lesson layouts grow on wide screens with aligned navigation', async ({ page }) => {
+	for (const path of ['/products/opera-rtc-sentinel1', '/true-future', '/true-future/exit-ticket']) {
+		await open(page, path);
+		if (path.startsWith('/products')) await page.getByRole('checkbox', { name: /Use new layout/ }).check();
+		const frame = page.locator('main .frame').first();
+		let previous = 0;
+		for (const [width, height] of [[1366,768], [2560,1440], [3440,1300]] as const) {
+			await page.setViewportSize({ width, height });
+			const box = (await frame.boundingBox())!;
+			expect(box.width).toBeGreaterThan(Math.max(previous, width * 0.6));
+			expect(box.x).toBe((await page.locator('.header-inner').boundingBox())!.x);
+			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+			previous = box.width;
+		}
+	}
+});
+
 test('compact comparison and independent shortlist', async ({ page }) => {
 	await page.setViewportSize({width:1280,height:720});
 	await open(page, '/shortlist?v=1&sl=' + ids);
@@ -81,10 +117,10 @@ test('card navigation, MIM link and return to themes', async ({page}) => {
 	await card.locator('.card-actions button').click();
 	await expect(card.locator('.card-actions button')).toHaveAttribute('aria-pressed','true');
 	await card.locator('.extent').click({force:true});
-	await expect(page).toHaveURL(/products\/landsat-c2-sr/);
+	await expect(page).toHaveURL(/products\/landsat-collection-2-surface-reflectance$/);
 	await expect(page.getByRole('link',{name:/View MIM record/})).toHaveAttribute('href','https://ceos-capabilities.org/product/46');
 	await page.locator('.brand-mark').click();
 	await expect(page.getByRole('button',{name:/True Blue/})).toBeVisible();
 	await expect(page.getByRole('button',{name:/True Green/})).toBeVisible();
-	await expect(page).toHaveURL(/sl=landsat-c2-sr/);
+	await expect(page).toHaveURL(/selected=landsat-collection-2-surface-reflectance/);
 });

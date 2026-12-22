@@ -217,7 +217,9 @@
 	}
 	.grid {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(min(100%, max(265px, 30%)), 1fr));
+		/* Three compact cards still fit beside filters on a laptop.
+		   Once a card reaches 20rem the grid can add more columns. */
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(265px, 30%, 20rem)), 1fr));
 		gap: var(--space-2);
 	}
 </style>

@@ -261,6 +261,17 @@
 							</button>
 						{/each}
 					</div>
+					{#if quick && first && !subcategories && q.key === 'priority'}
+						<a class="true-future-entry" href={store.href('/true-future')}>
+							<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+								<path d="M16 8Q10 4 2 6V25Q10 23 16 27Q22 23 30 25V6Q22 4 16 8V27" />
+							</svg>
+							<span><strong>True Future</strong> <small>Students and teachers</small>
+								<span class="description">Read satellite images and investigate a changing coast</span>
+							</span>
+							<span class="arrow" aria-hidden="true">→</span>
+						</a>
+					{/if}
 				{:else}
 					{#if gap}
 						<p class="intro">
@@ -1016,6 +1027,45 @@
 		color: var(--tone);
 		font-size: 1.33em;
 		letter-spacing: -0.025em;
+	}
+	.true-future-entry {
+		display: flex;
+		align-items: center;
+		gap: 18px;
+		margin-top: 1.1em;
+		max-width: 510px;
+		padding: 0.7em 6px;
+		border: 1px solid #ffda88;
+		border-radius: var(--radius-panel);
+		background: #0a2738cc;
+		color: #ffda88;
+		--soft: #f5faff;
+		text-decoration: none;
+		font-size: clamp(17px, 1.38vw, 21px);
+		line-height: 1.25;
+	}
+	.true-future-entry:hover { background: #193d4d; }
+	.true-future-entry:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+	.true-future-entry svg { flex: none; width: 32px; }
+	.true-future-entry strong { font-size: 1.33em; letter-spacing: -0.025em; }
+	.true-future-entry small {
+		display: inline-block;
+		vertical-align: middle;
+		color: inherit;
+		margin: 0 0 0.3em 0.5em;
+		padding-left: 0.8em;
+		border-left: 1px solid #ffda8888;
+		font-size: 11px;
+	}
+	.paper .true-future-entry { max-width: none; background: #0a2738; }
+	@media (min-width: 1500px) and (min-height: 850px) {
+		.true-future-entry { font-size: 1.3em; max-width: calc(33em / 1.3); }
+		.true-future-entry svg { width: 1.6em; }
+	}
+	@media (max-width: 760px) {
+		.true-future-entry { gap: 12px; margin-top: 12px; }
+		.true-future-entry svg { width: 26px; }
+		.true-future-entry small { display: block; margin: 4px 0; padding: 0; border: 0; }
 	}
 	.quick .description {
 		display: block;

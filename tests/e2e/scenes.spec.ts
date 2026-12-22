@@ -129,7 +129,7 @@ test('touch commits directly without hover', async ({ browser, baseURL }) => {
 	}
 });
 
-test('wide pilot scales with the display and keeps catalogue width independent', async ({ page }) => {
+test('wide pilot and catalogue scale with the display and align with the header', async ({ page }) => {
 	await page.setViewportSize({ width: 2560, height: 1440 });
 	await open(page, '/?v=1&way=env&look=a');
 	await page.evaluate(() => document.fonts.ready);
@@ -156,6 +156,7 @@ test('wide pilot scales with the display and keeps catalogue width independent',
 	}
 	await page.setViewportSize({ width: 1920, height: 1080 });
 	await page.getByRole('button', { name: 'Browse all products' }).click();
-	await expect(page.locator('.frame.page')).toHaveCSS('width', '1200px');
-	await expect(page.locator('.header-inner')).toHaveCSS('width', '1200px');
+	const catalogue = (await page.locator('.frame.page').boundingBox())!;
+	expect(catalogue.width).toBeGreaterThan(1500);
+	expect(catalogue.width).toBe((await page.locator('.header-inner').boundingBox())!.width);
 });

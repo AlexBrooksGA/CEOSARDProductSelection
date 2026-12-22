@@ -312,7 +312,9 @@
 		{/if}
 		{#if access?.url}<p><ExternalLink href={access.url}>{access.label}</ExternalLink></p>{/if}
 	</div>
-	<section class="panel stack"><h2>Sources &amp; access</h2>
+	{#key product.id}
+	<details class="panel provenance">
+		<summary><h2>Sources &amp; access</h2></summary>
 		<div id="disclosure-detail-provenance" class="stack">
 			<FactList
 				facts={[
@@ -342,7 +344,8 @@
 				</table>
 			{/if}
 		</div>
-	</section>
+	</details>
+	{/key}
 	{#if (mim || mimSummary) && store.mimSource}<MimFootnote source={store.mimSource} />{/if}
 {/snippet}
 
@@ -358,17 +361,20 @@
 </div>
 
 <style>
+	.provenance summary { cursor:pointer; }
+	.provenance summary h2 { display:inline; margin:0; }
+	.provenance[open] summary { margin-bottom:1rem; }
 	.product-record { container: record / inline-size; }
 	.hero { padding:0; overflow:hidden; }
 	.illustrated { display:grid; grid-template-columns:minmax(0,1.36fr) minmax(0,1fr); }
-	.intro { padding:clamp(20px,2vw,32px); align-self:center; }
+	.intro { padding:clamp(20px,2.5cqi,54px); align-self:center; }
 	.meta { color:var(--text-secondary); font-size:.88rem; font-weight:600; }
 	.meta span + span { border-left:1px solid var(--line-strong); padding-left:12px; }
 	.agency { width:76px; height:40px; object-fit:contain; padding:3px; border-radius:4px; background:#fffdf8; }
 	.agency.monochrome { background:transparent; filter:brightness(0); }
 	:global([data-theme='dark']) .agency.monochrome { filter:brightness(0) invert(1); }
 	h2:not(.label) { font-size:clamp(1.4rem,1.9vw,1.7rem); letter-spacing:-.025em; }
-	h1 { font-size:clamp(2rem,2.7vw,2.65rem); line-height:1.08; letter-spacing:-.044em; text-wrap:balance; margin:18px 0 22px; }
+	h1 { font-size:clamp(2rem,3.4cqi,3rem); line-height:1.08; letter-spacing:-.044em; text-wrap:balance; margin:18px 0 22px; }
 	.actions { gap:9px; }
 	.actions :global(.button) { font-size:.94rem; padding-inline:13px; }
 	.mobile { display:none; }
@@ -382,7 +388,7 @@
 	.stamp small { display:block; text-decoration:underline; }
 	.tick { object-fit:contain; flex:none; }
 	.summary { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); margin:0; padding:0 18px; }
-	.summary > div { display:grid; grid-template-columns:104px 1fr; align-items:baseline; padding:12px 12px 12px 0; font-size:.93rem; }
+	.summary > div { display:grid; grid-template-columns:6.5rem minmax(0,1fr); align-items:baseline; padding:12px 12px 12px 0; font-size:.93rem; }
 	.summary > div:nth-child(n+3) { border-top:1px solid var(--line); }
 	dd { margin:0; }
 	.result { display:flex; align-items:center; gap:18px; padding:18px 20px; border-radius:var(--radius-panel) var(--radius-panel) 0 0; }
@@ -395,6 +401,13 @@
 	.evidence-table { width:100%; border-collapse:collapse; font-size:.88rem; }
 	.evidence-table caption { text-align:left; font-weight:600; padding-bottom:6px; }
 	.evidence-table :is(th, td) { padding:7px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+	@container record (min-width:1400px) {
+		.illustrated { min-height:clamp(280px, min(18cqi, 32svh), 410px); }
+		.stats { padding-block:1.35rem; }
+		.stats > div { padding-inline:1.25rem; }
+		.summary { padding-inline:1.25rem; }
+		.summary > div { padding-block:0.9rem; grid-template-columns:8rem minmax(0,1fr); }
+	}
 	@container record (max-width:1068px) {
 		.stats { grid-template-columns:repeat(4,minmax(0,1fr)); padding-bottom:0; }
 		.stats > div:last-of-type { border:none; }

@@ -94,11 +94,12 @@
 	
 	.card {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: subgrid;
 		grid-row: span 10;
 		row-gap: 0;
 		min-width: 0;
-		padding: 0 12px 12px;
+		padding: 0 0.75rem 0.75rem;
 		background: var(--panel);
 		border: 1px solid var(--line);
 		border-top: 3px solid var(--line-strong);
@@ -111,8 +112,8 @@
 		grid-template-rows: subgrid;
 		grid-row: span 9;
 		row-gap: 6px;
-		margin-inline: -12px;
-		padding: 12px;
+		margin-inline: -0.75rem;
+		padding: 0.75rem;
 	}
 	.card-title a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-card); }
 	.card-title a:focus-visible::after { outline: 2px solid var(--accent); }
@@ -159,8 +160,8 @@
 		color: var(--text-secondary);
 	}
 	.card-actions {
-		display: grid;
-		grid-template-columns: auto auto auto;
+		display: flex;
+		flex-wrap: wrap;
 		gap: 5px;
 		grid-row: 10;
 		align-content: start;
@@ -168,6 +169,7 @@
 		border-top: 1px solid var(--line);
 	}
 	.card-actions :global(.button) {
+		flex: 1 0 auto;
 		padding-inline: 3px;
 		border-radius: var(--radius-pill);
 		gap: 3px;
@@ -178,7 +180,7 @@
 	.card-actions .details:hover { background: var(--accent); color: var(--on-accent); }
 	
 	.card-actions .muted { white-space: normal; }
-	.card-actions .hint { grid-column: 1 / -1; }
+	.card-actions .hint { flex-basis: 100%; }
 	.card-top :global(.family-mark) { min-width: 0; overflow-wrap: anywhere; }
 	.card-top :global(.family-icon) { white-space: nowrap; flex-shrink: 0; }
 </style>

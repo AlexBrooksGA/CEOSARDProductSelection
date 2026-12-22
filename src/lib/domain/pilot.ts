@@ -46,12 +46,12 @@ const labels = {
 export type Key = keyof typeof labels;
 export type Study = Partial<Record<Key, string>> & { subject?: CaseId };
 // Public study schema 1. Keep the order stable, even when reordering the questions.
-const keys: Key[] = ['priority', 'topic', 'subject', 'focus', 'task', 'output', 'continuity', 'validation', 'constraint', 'signal', 'limit'];
+export const studyKeys: readonly Key[] = ['priority', 'topic', 'subject', 'focus', 'task', 'output', 'continuity', 'validation', 'constraint', 'signal', 'limit'];
 export const label = (k: Key, id: string) => (labels[k] as Record<string, string>)[id];
 export function encode(s: Study) {
 	return (
 		'1.' +
-		keys
+		studyKeys
 			.map((k) => s[k] || '')
 			.join('.')
 			.replace(/\.+$/, '')
@@ -59,11 +59,11 @@ export function encode(s: Study) {
 }
 export function decode(code?: string): Study {
 	const [version, ...values] = (code ?? '').split('.');
-	if (version !== '1' || values.length > keys.length) return {};
+	if (version !== '1' || values.length > studyKeys.length) return {};
 	const out: Partial<Record<Key, string>> = {};
 	for (const [i, value] of values.entries()) {
 		if (!value) continue;
-		const k = keys[i]!;
+		const k = studyKeys[i]!;
 		if (!Object.hasOwn(labels[k], value)) return {};
 		out[k] = value;
 	}

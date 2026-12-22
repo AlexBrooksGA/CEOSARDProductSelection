@@ -175,7 +175,7 @@
 	}
 	.banner .frame {
 		position: relative;
-		padding-block: 7px 24px;
+		padding-block: clamp(7px, 2svh - 10px, 24px) clamp(24px, 4svh - 10px, 52px);
 	}
 	nav {
 		display: flex;
@@ -211,7 +211,7 @@
 	h1 {
 		margin: 4px 0 6px;
 		color: inherit;
-		font-size: clamp(30px, 3.1vw, 48px);
+		font-size: clamp(1.875rem, 3.1vw, 3.3rem);
 		letter-spacing: -0.04em;
 		line-height: 1.08;
 	}
@@ -219,7 +219,7 @@
 		outline: none;
 	}
 	.banner p {
-		font-size: 17px;
+		font-size: 1.0625rem;
 		color: inherit;
 	}
 	.credit {
@@ -261,8 +261,8 @@
 	.controls button.advanced {
 		border: 1px solid var(--line-strong);
 		border-radius: 30px;
-		padding: 0 16px;
-		font-size: 15px;
+		padding: 0 1rem;
+		font-size: 0.9375rem;
 	}
 	.controls .apps button {
 		min-width: 44px;
@@ -286,7 +286,7 @@
 	summary {
 		cursor: pointer;
 		width: fit-content;
-		font-size: 15px;
+		font-size: 0.9375rem;
 		font-weight: 600;
 		color: var(--accent-text);
 		padding-block: 12px;

@@ -87,7 +87,7 @@
 </div>
 
 <style>
-	.detail { display:grid; grid-template-columns: 228px minmax(0, 1fr); gap: 28px; align-items:start; overflow-wrap:anywhere; }
+	.detail { display:grid; grid-template-columns: clamp(228px, 16cqi, 300px) minmax(0, 1fr); gap: clamp(28px, 2.3cqi, 54px); align-items:start; overflow-wrap:anywhere; }
 	aside { position:sticky; top:calc(var(--header-edge) + 20px); max-height:calc(100dvh - var(--header-edge) - 30px); overflow:auto; }
 	.eyebrow { margin:6px 12px 12px; }
 	nav, .resources { display:grid; gap:3px; }

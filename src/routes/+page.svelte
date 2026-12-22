@@ -126,7 +126,7 @@
 	}
 	.discover {
 		display: grid;
-		grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+		grid-template-columns: minmax(280px, 21.25rem) minmax(0, 1fr);
 		gap: var(--space-4);
 		align-items: start;
 	}

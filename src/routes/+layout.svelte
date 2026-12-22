@@ -73,6 +73,14 @@ import SiteHeader from '$lib/components/SiteHeader.svelte';
 	main:focus {
 		outline: none;
 	}
+	@media (min-width: 1400px) {
+		.site-footer .frame {
+			grid-template-columns: 1.2fr 1fr 1.1fr;
+			column-gap: clamp(32px, 3vw, 80px);
+			row-gap: 1rem;
+		}
+		.site-footer .frame > div { grid-column: 1 / -1; }
+	}
 	.session-issues {
 		padding-top: var(--space-2);
 		display: grid;

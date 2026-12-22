@@ -2,7 +2,7 @@
 
 Public URL: https://ceos-ard-product-explorer.treetime.chatgpt.site/
 
-The application source, catalogue and browser assets match published Sites version 3 (Sites source commit `1557610793b25b83d3c76ffc8036f1b2775258a6`). That commit belongs to the separate Sites repository; it is recorded here for traceability. The GitHub repository retains the rebuild's original history and adds the hosting configuration to the same source tree.
+The application source, catalogue and browser assets match published Sites version 18. The corresponding commit in the separate Sites repository is `7936ebc416973cafd2a407ffe3bb071b4b331157`. The GitHub repository retains the rebuild's original history and supports both Node.js and Sites builds.
 
 ## Build and check
 

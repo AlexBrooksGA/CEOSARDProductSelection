@@ -4,6 +4,7 @@
 	import { page } from '$app/state';
 	import { app } from '$lib/state/app.svelte';
 	import { queryString } from '$lib/state/url';
+	import ceosLogo from './ceos-logo.png';
 	import GlossaryDialog from './GlossaryDialog.svelte';
 
 	const store = app();
@@ -27,13 +28,13 @@
 <header class="site-header">
 	<div class="frame header-inner">
 		<a class="brand" href={startHref} title="Return to True Blue and True Green">
-			<span class="brand-mark" aria-hidden="true"></span>
+			<img class="brand-mark" src={ceosLogo} width="566" height="226" alt="" />
 			<span>CEOS-ARD Product Explorer</span>
 			<span class="prototype mono">Prototype</span>
 		</a>
 		<nav aria-label="Main">
 			<ul>
-				<li><a href={store.href('/')} aria-current={path === '/' || path.startsWith('/products') ? 'page' : undefined}>Discover</a></li>
+				<li><a href={store.href('/')} aria-current={page.route.id === '/' || path.startsWith('/products') ? 'page' : undefined}>Discover</a></li>
 				<li>
 					<a href={store.href('/shortlist')} aria-current={path === '/shortlist' ? 'page' : undefined}>
 						Shortlist &amp; compare <span class="count mono">({store.explorer.shortlist.length})</span>
@@ -76,11 +77,9 @@
 		text-decoration: none;
 	}
 	.brand-mark {
-		width: 22px;
-		height: 22px;
-		border-radius: 50%;
-		border: 2px solid var(--accent);
-		box-shadow: inset -6px -3px 0 -2px var(--accent);
+		width: 90px;
+		height: auto;
+		flex: none;
 	}
 	.prototype {
 		padding: 1px 8px;
@@ -135,8 +134,13 @@
 			display: none;
 		}
 		.brand {
-			font-size: 15px;
+			font-size: clamp(13px, 4vw, 15px);
 			min-height: 40px;
+			max-width: calc(100% - 48px);
+			gap: 7px;
+		}
+		.brand-mark {
+			width: clamp(54px, 17vw, 76px);
 		}
 		.theme-label {
 			position: absolute;

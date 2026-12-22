@@ -2,7 +2,7 @@
 
 **Public application:** [CEOS-ARD Product Explorer](https://ceos-ard-product-explorer.treetime.chatgpt.site/).
 
-This repository includes the application published as Sites version 3, with its guided purpose journey and hosting compatibility fix. One source tree supports the standard Node.js build (`npm run build`) and the Sites Worker build (`npm run build:sites`). See [Sites deployment](docs/SITES_DEPLOYMENT.md).
+This repository includes the application published as Sites version 18, including the True Future lessons and direct links to products and collections. One source tree supports the standard Node.js build (`npm run build`) and the Sites Worker build (`npm run build:sites`). See [Sites deployment](docs/SITES_DEPLOYMENT.md).
 
 A web application for discovering, shortlisting and comparing Earth observation data products assessed against a CEOS Analysis Ready Data (CEOS-ARD) Product Family Specification (PFS). It bundles a researched catalogue of 28 assessed products and can optionally load product records from the CEOS Missions, Instruments and Measurements (MIM) database.
 

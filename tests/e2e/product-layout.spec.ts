@@ -5,9 +5,9 @@ import { browse, open, useTheme } from './helpers';
 
 const key = 'ceos-ard:product-layout:v1';
 const checkbox = (page: Page) => page.getByRole('checkbox', { name: 'Use new layout for all products' });
-const landsat = '/products/landsat-c2-sr';
-const alos = '/products/alos2-palsar2-25m-scansar-nrb';
-const sentinel = '/products/sentinel2-level2a';
+const landsat = '/products/landsat-collection-2-surface-reflectance';
+const alos = '/products/alos-2-palsar-2-25m-scansar-nrb';
+const sentinel = '/products/sentinel-2-level-2a';
 const current = 'nav[aria-label="Product sections"] [aria-current="location"]';
 
 test('every bundled product switches in place and preserves links and section targets', async ({ page }) => {

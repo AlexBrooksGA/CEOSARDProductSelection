@@ -73,7 +73,7 @@ test('a fresh visit shows the purpose entry; the preview is live but changes not
 	await page.getByLabel('Years (optional)').fill('2019–2024');
 	await page.getByLabel('Years (optional)').press('Enter');
 	await expect(journeyHeading(page)).toBeVisible();
-	expect(new URL(page.url()).search).not.toContain('fam=');
+	expect(new URL(page.url()).search).not.toContain('family=');
 });
 
 test('the theme menu ties each theme to its CEOS home and shortens what you can ask for', async ({ page }) => {
@@ -122,9 +122,9 @@ test('applies exactly once, lands on the purpose summary, keeps private text out
 	await describeWetlandPurpose(page, 'Okavango Delta');
 	await find(page).click();
 	await expect(page.getByRole('heading', { name: 'Your purpose' })).toBeFocused();
-	await expect(page).toHaveURL(/fam=sr-sar/);
-	await expect(page).toHaveURL(/pu=water(~|%7E)water(~|%7E)change/);
-	await expect(page).toHaveURL(/gv=2/);
+	await expect(page).toHaveURL(/family=surface-reflectance-and-radar/);
+	await expect(page).toHaveURL(/purpose=water(~|%7E)water(~|%7E)change/);
+	await expect(page).toHaveURL(/guidance-version=2/);
 	expect(page.url()).not.toMatch(/Okavango|rev=/);
 	const summary = page.getByRole('region', { name: 'Your purpose' });
 	await expect(summary.getByText(SENTENCE)).toBeVisible();
@@ -153,10 +153,10 @@ test('applies exactly once, lands on the purpose summary, keeps private text out
 
 	// Clear purpose keeps filters; undo brings the purpose back.
 	await page.getByRole('button', { name: 'Clear purpose' }).click();
-	await expect(page).not.toHaveURL(/pu=/);
+	await expect(page).not.toHaveURL(/purpose=/);
 	await expect(page.getByLabel('Measurement family')).toHaveValue('Surface Reflectance');
 	await page.getByRole('region', { name: 'Start with your purpose' }).getByRole('button', { name: /Undo: Cleared your purpose/ }).click();
-	await expect(page).toHaveURL(/pu=/);
+	await expect(page).toHaveURL(/purpose=/);
 	await expect(page.getByRole('region', { name: 'Your purpose' })).toBeVisible();
 });
 
@@ -164,7 +164,7 @@ test('a shared purpose link carries only the public purpose; private details sta
 	await open(page, '/?v=1&way=v2');
 	await describeWetlandPurpose(page, 'Okavango Delta');
 	await find(page).click();
-	await expect(page).toHaveURL(/pu=/);
+	await expect(page).toHaveURL(/purpose=/);
 	const shared = page.url();
 	const other = await browser.newContext();
 	const recipient = await other.newPage();
@@ -370,7 +370,7 @@ test('scale and period are quick choices with private, readable wording', async 
 	const summary = page.getByRole('region', { name: 'Your purpose' });
 	await expect(summary.getByText('My work is about cities and infrastructure, needing to see ground movement and structure, within one country over a long record (20 years or more).')).toBeVisible();
 	// Scale orders by coverage; the period is never in the link.
-	await expect(page).toHaveURL(/cov=/);
+	await expect(page).toHaveURL(/coverage=/);
 	expect(page.url()).not.toMatch(/country|record|long/i);
 });
 

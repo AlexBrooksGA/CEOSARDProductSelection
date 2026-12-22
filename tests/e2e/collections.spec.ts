@@ -29,7 +29,7 @@ for (const [key, theme] of Object.entries(chair.priorities)) {
 			await page.goBack();
 			await expect(page.locator('#collection-heading')).toHaveText(title);
 			await page.goBack();
-			await expect(page).toHaveURL(new RegExp('explore=' + key));
+			await expect(page).toHaveURL(new RegExp('/explore/true-' + key));
 			await expect(row).toBeVisible();
 			await page.goBack();
 			await expect(page.locator('.answer')).toHaveCount(2);
@@ -84,6 +84,6 @@ test('direct link to results keeps a required limit and works without imagery', 
 	await expect(page.locator('.banner')).toContainText('meet requirements');
 	await expect(page.getByRole('heading', { name: /Need evidence/ })).toBeVisible();
 	await page.getByRole('button', { name: 'Recovery' }).click();
-	await expect(page).toHaveURL(/rev=req%3A5/);
+	await expect(page).toHaveURL(/revisit-days=required-5/);
 	await expect(page.locator('.banner img')).toHaveCount(0);
 });

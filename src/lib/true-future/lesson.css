@@ -1,0 +1,113 @@
+/* These rules apply only inside the True Future route. */
+.tf {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto 1fr auto;
+	--paper: var(--canvas);
+	--ink: var(--text);
+	--gold: #ffda88;
+	--secondary: var(--text-secondary);
+	--link: var(--accent-text);
+	--rule: var(--line-strong);
+	--tint: var(--accent-soft);
+	background: var(--paper);
+	color: var(--ink);
+	line-height: 1.44;
+}
+.tf .night {
+	--ink: #fff;
+	--secondary: #d0dfe6;
+	--link: var(--gold);
+	--rule: #516977;
+	background: #061e2e;
+	color: var(--ink);
+}
+.tf a { color: var(--link); font-weight: 600; text-decoration: none; }
+.tf a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tf :focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+.tf :is(a, button, textarea) { scroll-margin-block: 130px; }
+.tf .pill {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	background: var(--accent);
+	color: var(--on-accent);
+	border-radius: var(--radius-pill);
+	padding: 12px 20px;
+	font-size: 1rem;
+	text-align: center;
+}
+.tf .night .pill { background: var(--gold); color: #061e2e; }
+.tf .pill:hover { text-decoration: none; box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--link); }
+.tf .heading { display: grid; gap: var(--space-1); }
+.tf .tag {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font: 700 0.8rem/1.4 var(--font-mono);
+	letter-spacing: 0.05em;
+	color: var(--link);
+	text-transform: uppercase;
+}
+.tf h1 { font-size: clamp(2rem, min(3.25vw, 2rem + 1.6svh), 3.2rem); line-height: 1.08; letter-spacing: -0.045em; }
+.tf h2 { font-size: 1.26rem; line-height: 1.25; letter-spacing: -0.02em; }
+.tf h3 { font-size: 1.1rem; }
+.tf p { color: var(--secondary); }
+.tf .lead, .tf .copy { font-size: clamp(1.05rem, 1.49vw, 1.28rem); }
+.tf .lead { margin-top: -10px; max-width: 85ch; }
+.tf .copy, .tf .stack { display: flex; flex-direction: column; gap: clamp(18px, 2.1vw, 32px); }
+.tf .copy { justify-content: space-between; }
+.tf .copy > strong { font-size: 0.94em; }
+.tf .copy h2 { color: var(--link); margin-bottom: 6px; }
+.tf .ask { color: var(--link); font-weight: 600; }
+.tf .columns, .tf .grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(18px, 2.6vw, 72px);
+}
+.tf .columns { grid-template-columns: 40fr 57fr; }
+.tf .columns > *, .tf .grid > * { min-width: 0; }
+.tf .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tf img { display: block; width: 100%; }
+.tf figure { margin: 0; }
+.tf .figure { align-self: center; border-radius: var(--radius-panel); }
+.tf figcaption { font-size: 0.88rem; margin-top: 10px; color: var(--secondary); }
+.tf .panel, .tf .hint { padding: clamp(18px, 2vw, 48px); border-radius: var(--radius-panel); display: grid; align-content: center; gap: 14px; }
+.tf .panel { background: #0a2738; }
+.tf .hint { background: var(--tint); font-size: 1.06rem; }
+.tf .badge {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	padding: 6px 12px;
+	background: #061e2ef5;
+	color: white;
+	border-radius: 7px;
+	font-size: clamp(0.8rem, 1.2vw, 1.06rem);
+	font-weight: 600;
+}
+.tf .numbered { display: flex; flex-direction: column; justify-content: space-around; gap: 20px; }
+.tf .numbered section { position: relative; padding-left: 42px; }
+.tf .numbered span {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	width: 29px;
+	height: 29px;
+	color: var(--paper);
+	background: var(--link);
+	font: 700 15px var(--font-mono);
+}
+.tf .numbered p, .tf .three p { margin-top: 5px; font-size: clamp(1rem, 1.35vw, 1.16rem); }
+@media (max-width: 800px) {
+	.tf .columns, .tf .grid { grid-template-columns: minmax(0, 1fr); }
+	.tf .frame { max-width: 680px; }
+	.tf .tag { font-size: 0.78rem; }
+	.tf .heading { gap: 10px; }
+	.tf .pill { padding: 12px 15px; font-size: 0.96rem; }
+	.tf .badge { top: 8px; left: 8px; padding: 4px 8px; }
+}

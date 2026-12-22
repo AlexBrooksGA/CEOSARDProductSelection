@@ -1,3 +1,4 @@
+import { productId } from '$lib/domain/product-links';
 import { relatedQuality } from '$lib/domain/cqas-sidecars';
 import { PRODUCT_ID_PATTERN } from '$lib/domain/catalogue';
 import { bundledData } from '$lib/server/catalogue';
@@ -7,7 +8,7 @@ import type { PageServerLoad } from './$types';
 
 /** Provenance for curated records, and a cached MIM record when the server already holds one (never fetches upstream). */
 export const load: PageServerLoad = async ({ params }) => {
-	const id = params.id;
+	const id = productId(params.id);
 	if (!PRODUCT_ID_PATTERN.test(id)) return { id, valid: false, provenance: null, mimProduct: null, mimDetails: null, missionVisuals: {}, cqasReport: null, cqasV3Reports: [], cqasSeries: [], cqasAlerts: [] };
 	const result = bundledData();
 	const provenance = 'data' in result ? (result.data.provenance[id] ?? null) : null;

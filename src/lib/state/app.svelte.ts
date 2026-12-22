@@ -12,7 +12,9 @@ import { getContext, setContext } from 'svelte';
 import { base } from '$app/paths';
 import { decode, discoveryTopic, encode, proposeStudy, type Study, type Way, type Method } from '$lib/domain/pilot';
 import { candidates, collectionFor, entryStage, application } from '$lib/domain/collections';
-import { KNOWN_PARAMS } from './url';
+import { productId, productPath } from '$lib/domain/product-links';
+import { addressParams, isSetting, publicAddress } from './addresses';
+
 import { goto } from '$app/navigation';
 import { page } from '$app/state';
 import { deduplicateProducts } from '$lib/domain/catalogue';
@@ -85,6 +87,13 @@ export interface LayoutPayload {
 	mim: MimStatusView;
 }
 
+function localPath(path: string) {
+	return !import.meta.env.SSR && base && path.startsWith(base + '/') ? path.slice(base.length) : path;
+}
+function currentParams() {
+	return addressParams(localPath(page.url.pathname), page.url.searchParams);
+}
+
 export type History = 'push' | 'replace';
 
 const KEY = Symbol('ceos-ard-app');
@@ -129,18 +138,31 @@ export class AppStore {
 		this.notFound = payload.notFound;
 		this.mimStatus = payload.mim;
 		// Server rendering and first paint: the entry journey shows only on a URL without meaningful state.
-		const initial = parseUrlState(page.url.searchParams);
+		const initial = parseUrlState(currentParams());
 		this.journeyOpen = !!initial.state.guide || entryStage(initial.state.explore) || !hasMeaningfulState(initial);
 	}
 
 	// ------------------------------------------------------------ public URL state
-	parsed = $derived(parseUrlState(page.url.searchParams));
+	// A product identifies the page. Keep the originating search in this tab.
+	private standalone = $derived(page.route.id === '/monitoring' || page.route.id?.startsWith('/true-future'));
+	private onProduct = $derived(page.route.id === '/products/[id]');
+	parsed = $derived.by(() => {
+		const params = currentParams();
+		if ((!this.onProduct && !this.standalone) || params.has('v') || !this.session.lastQuery) return parseUrlState(params);
+		const saved = new URLSearchParams(this.session.lastQuery);
+		if (params.has('cqas')) saved.set('cqas', params.get('cqas')!);
+		return parseUrlState(saved);
+	});
 	explorer = $derived(this.parsed.state);
 	urlIssues = $derived(this.parsed.issues);
 
 	/** Navigate to a new public state. `replace` for ongoing edits, `push` for deliberate actions. */
 	async setExplorer(next: ExplorerState, history: History = 'replace', path = page.url.pathname): Promise<void> {
 		const query = queryString(next);
+		if (this.onProduct && localPath(path) === localPath(page.url.pathname)) {
+			this.session.lastQuery = query;
+			this.persist();
+		}
 		const target = this.navigation(path, query);
 		if (target === `${page.url.pathname}${page.url.search}`) return;
 		await goto(target, { replaceState: history === 'replace', keepFocus: true, noScroll: true });
@@ -159,12 +181,22 @@ export class AppStore {
 	}
 
 	// Always stay under the host mount. Passthrough values belong to navigation only.
-	navigation(path: string, query: string) {
-		const params = new URLSearchParams(query);
-		for (const [k, v] of page.url.searchParams) if (!KNOWN_PARAMS.has(k)) params.append(k, v);
+	navigation(path: string, query: string, passthrough = true) {
+		path = localPath(path);
+		const product = path.startsWith('/products/');
+		const { path: destination, params } = publicAddress(path, product || path === '/monitoring' || path.startsWith('/true-future') ? '' : query);
+		path = destination;
+		if (product) {
+			const id = this.onProduct && path === localPath(page.url.pathname)
+				? productId(page.params.id!)
+				: decodeURIComponent(path.slice('/products/'.length));
+			path = productPath(id);
+			if (new URLSearchParams(query).get('cqas') === 'advanced') params.set('quality-view', 'advanced');
+		}
+		if (passthrough) for (const [k, v] of page.url.searchParams) if (!isSetting(k)) params.append(k, v);
 		const mount = import.meta.env.SSR ? '' : base;
 		const local = mount && !path.startsWith(mount + '/') ? mount + path : path;
-		return local + '?' + params;
+		return params.size ? local + '?' + params : local;
 	}
 
 	collection = $derived(collectionFor(this.explorer.explore));
@@ -740,7 +772,7 @@ else if (this.study) this.saveStudy(this.study.answers);
 		this.adapter = createSessionAdapter(browserStorage());
 		const { data, issues } = this.adapter.read();
 		this.persistent = this.adapter.persistent;
-		const parsed = parseUrlState(page.url.searchParams);
+		const parsed = parseUrlState(currentParams());
 		const differentLink = parsed.explicit && queryString(parsed.state) !== data.lastQuery;
 		if (differentLink && parsed.state.way && !hasMeaningfulState(parsed) && !parsed.state.guide) {
 			// A version link starts at its own first question, including in a reused tab.
@@ -767,7 +799,13 @@ else if (this.study) this.saveStudy(this.study.answers);
 		this.journeyOpen =
 			Boolean(parsed.state.guide || restored?.state.guide || entryStage(parsed.state.explore ?? restored?.state.explore)) ||
 			(!meaningful && (Boolean(versionLink) || (!data.purpose.skipped && !data.purpose.applied && data.customProfiles.length === 0)));
-		if (!parsed.explicit && data.lastQuery) {
+		if (this.onProduct || (page.route.id && parsed.explicit && !parsed.issues.length)) {
+			if ((this.onProduct || this.standalone) && parsed.explicit) this.rememberQuery();
+			const target = this.href(page.url.pathname);
+			if (target !== page.url.pathname + page.url.search) {
+				await goto(target + page.url.hash, { replaceState: true, keepFocus: true, noScroll: true });
+			}
+		} else if (!parsed.explicit && data.lastQuery && !this.standalone && page.route.id === '/') {
 			await goto(this.navigation(page.url.pathname, data.lastQuery), { replaceState: true, keepFocus: true, noScroll: true });
 		}
 	}

@@ -31,12 +31,12 @@ test('header badge and quality-evidence link jump to the section; Advanced is li
 	await expect(badge).toBeVisible();
 	await badge.click();
 	await expect(section(page)).toBeFocused();
-	await expect(page).toHaveURL(/\?v=1#cqas$/);
+	await expect(page).toHaveURL(/surface-reflectance#cqas$/);
 	await expect(section(page)).toBeInViewport();
 	await expect(page.getByRole('link', { name: /See C-QAS quality checks/ })).toBeVisible();
 
 	await section(page).getByRole('radio', { name: 'Advanced' }).check();
-	await expect(page).toHaveURL(/[?&]cqas=advanced/);
+	await expect(page).toHaveURL(/[?&]quality-view=advanced/);
 	await expect(section(page).getByRole('heading', { name: 'PFS findings — checked requirements' })).toBeVisible();
 	await page.reload();
 	await expect(section(page).getByRole('radio', { name: 'Advanced' })).toBeChecked();
@@ -158,7 +158,6 @@ test('comparison shows a C-QAS row for both products, one line per test, and lin
 	await expect(row).toContainText('report DEMO-S2-L2A-001');
 	await expect(row).toContainText('different scenes and sites');
 	await row.getByRole('link', { name: 'See C-QAS quality checks for Landsat Collection 2 Surface Reflectance' }).click();
-	// The shortlist and comparison survive in the link.
-	await expect(page).toHaveURL(/\/products\/landsat-c2-sr\?v=1&sl=landsat-c2-sr%2Csentinel2-level2a&cmp=landsat-c2-sr%2Csentinel2-level2a#cqas$/);
+	await expect(page).toHaveURL(/\/products\/landsat-collection-2-surface-reflectance#cqas$/);
 	await expect(page.locator('section#cqas')).toBeInViewport();
 });

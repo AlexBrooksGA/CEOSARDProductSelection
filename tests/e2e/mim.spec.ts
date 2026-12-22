@@ -28,7 +28,7 @@ test('loading MIM never relaxes filters; hidden records are explained with an ex
 	await page.getByRole('button', { name: 'Load MIM products' }).click();
 	await expect(page.getByText(/30 MIM product records loaded/).first()).toBeVisible();
 	await expect(page.getByLabel('Catalogue scope')).toHaveValue('CEOS-ARD assessed only');
-	await expect(page).toHaveURL(/res=pref(%3A|:)30/);
+	await expect(page).toHaveURL(/resolution-metres=preferred-30/);
 	await expect(page.getByText('28 of 30 loaded MIM records are hidden by the current scope or filters', { exact: false })).toBeVisible();
 	// Two MIM products carry both CEOS-ARD link status and certification evidence.
 	await expect(cards(page)).toHaveCount(30);

@@ -60,7 +60,7 @@
 	.uncropped .enlarge img { position:static; height:auto; object-fit:contain; max-height:245px; z-index:auto; }
 	.uncropped .enlarge::after { display:none; }
 	.uncropped .caption { margin-top:10px; }
-	dialog { width:min(92vw, 960px); max-height:92dvh; padding:18px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:var(--radius-panel); }
+	dialog { width:min(92vw, max(960px, 105svh), 1600px); max-height:92dvh; padding:18px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:var(--radius-panel); }
 	dialog::backdrop { background:rgba(3,10,24,.78); }
 	.full { display:block; object-fit:contain; width:100%; max-height:64dvh; margin:12px 0; }
 	dialog p + p { margin-top:5px; }

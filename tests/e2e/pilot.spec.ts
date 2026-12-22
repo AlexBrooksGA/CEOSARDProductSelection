@@ -38,14 +38,14 @@ for (const look of ['a', 'b']) {
 			if (way === 'task') await answer(page, 'Monitor', 'Coastal mangrove', 'Both open', 'A finished', 'Past and future', 'No preference');
 			if (way === 'measure') await answer(page, 'Mangrove', 'Both open', 'and radar', 'Require revisit');
 			await apply(page);
-			await expect(page).toHaveURL(/fam=sr-sar/);
+			await expect(page).toHaveURL(/family=surface-reflectance-and-radar/);
 			await expect(page).toHaveURL(/host=preview/);
 			if (way === 'measure') {
 				await expect(page.getByRole('heading', { name: /Need evidence/ })).toBeVisible();
 				await page.getByRole('button', { name: /Relax/ }).click();
-				await expect(page).toHaveURL(/rev=pref/);
+				await expect(page).toHaveURL(/revisit-days=preferred-/);
 				await page.locator('.page-head').getByText(/Undo/).click();
-				await expect(page).toHaveURL(/rev=req/);
+				await expect(page).toHaveURL(/revisit-days=required-/);
 			}
 			if (way === 'task') await expect(page.getByText('Finished result gap')).toBeVisible();
 			if (way === 'env') await expect(page.getByText(look === 'a' ? /Start with inundation/ : /Start with vegetation/)).toBeVisible();
@@ -75,7 +75,7 @@ test('changing the method before applying keeps technical edits and asks only mi
 	await expect(page.locator('.plan')).toContainText('12 m · Required');
 	await page.reload();
 	await apply(page);
-	await expect(page).toHaveURL(/res=req%3A12/);
+	await expect(page).toHaveURL(/resolution-metres=required-12/);
 	await expect(page.locator('.page-head')).toContainText('Plan field validation');
 });
 test('failed imagery still allows the ocean route and unfiltered catalogue', async ({ page }) => {
@@ -116,10 +116,10 @@ test('switch and undo with comparison, notes, restart and summary', async ({ pag
 	await switchWay(page, /Start with my task/);
 	await answer(page, 'Inputs I', 'No preference');
 	await apply(page);
-	await expect(page).toHaveURL(/way=task/);
+	await expect(page).toHaveURL(/method=task/);
 	await page.locator('.page-head').getByText(/Undo/).click();
-	await expect(page).toHaveURL(/way=env/);
-	await expect(page).toHaveURL(/look=b/);
+	await expect(page).toHaveURL(/method=environment/);
+	await expect(page).toHaveURL(/layout=question-first/);
 	await page.getByRole('button', { name: 'Try versions' }).click();
 	await page.getByText('Restart guided questions').click();
 	await expect(page.locator('.answer').first()).toBeVisible();
@@ -139,8 +139,8 @@ test('wetland, forest and aquatic results use actual evidence', async ({ page })
 	await open(page, '/?v=1&way=task');
 	await answer(page, 'Monitor', 'Seasonal', 'Inputs I', 'consistent archive', 'Regional');
 	await apply(page);
-	await expect(page).toHaveURL(/res=pref%3A30/);
-	await expect(page).toHaveURL(/cov=pref%3Acontinental/);
+	await expect(page).toHaveURL(/resolution-metres=preferred-30/);
+	await expect(page).toHaveURL(/coverage=preferred-continental/);
 	await expect(page.getByText(/annual mosaic blends/)).toBeVisible();
 	await page.getByRole('button', { name: 'Try versions' }).click();
 	await page.getByText('Restart guided questions').click();
@@ -160,7 +160,7 @@ test('wetland, forest and aquatic results use actual evidence', async ({ page })
 	await expect(cards(page).first()).toBeInViewport();
 	await expect(cards(page)).toHaveCount(28);
 	await expect(page.getByText(/No assessed Aquatic Reflectance/)).toBeVisible();
-	await expect(page).toHaveURL(/fam=ar/);
+	await expect(page).toHaveURL(/family=aquatic-reflectance/);
 });
 
 test('picker, presets and coverage work on a phone, including undo', async ({ page }) => {
@@ -194,7 +194,7 @@ test('picker, presets and coverage work on a phone, including undo', async ({ pa
 	await expect(page.locator('.plan')).not.toContainText('National');
 	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 	await page.getByRole('button', { name: 'View catalogue products' }).click();
-	await expect(page).toHaveURL(/study=1.green.farms/);
+	await expect(page).toHaveURL(/study-priority=green&study-topic=farms/);
 	await expect(cards(page)).toHaveCount(28);
 	await cards(page)
 		.first()

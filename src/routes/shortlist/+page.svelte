@@ -31,7 +31,7 @@
 		managing = false;
 	}
 	let copyStatus = $state('');
-	let shareUrl = $derived(`${page.url.origin}${page.url.pathname}?${store.query}`);
+	let shareUrl = $derived(`${page.url.origin}${store.navigation('/shortlist', store.query, false)}`);
 	let longUrl = $derived(shareUrl.length > SHARE_URL_SOFT_LIMIT);
 	let anyUnresolvedMim = $derived(explorer.shortlist.some((id) => id.startsWith('mim-product:') && !store.productsById[id]));
 
@@ -277,6 +277,8 @@
 	}
 	.shortlist {
 		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 38rem), 1fr));
+		align-items: start;
 		gap: var(--space-1);
 		margin: 0;
 		padding: 0;

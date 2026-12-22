@@ -15,7 +15,8 @@
 	--space-3: 20px;
 	--space-4: 24px;
 	--space-6: 48px;
-	--content-max: 1200px;
+	/* Give data grids most of the window, with wider gutters as the display grows. */
+	--frame-width: clamp(1200px, 70vw + 260px, 2600px);
 	--nav-height: 55px;
 	--target-min: 44px;
 	--focus-width: 2px;
@@ -118,6 +119,7 @@
 }
 
 html {
+	font-size: clamp(100%, 87.5% + 0.14vw, 120%);
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
 }
@@ -128,7 +130,7 @@ body {
 	background: var(--canvas);
 	color: var(--text);
 	font-family: var(--font-sans);
-	font-size: 16px;
+	font-size: 1rem;
 	line-height: 1.5;
 	overflow-wrap: break-word;
 }
@@ -212,14 +214,38 @@ textarea {
 
 /* ----------------------------------------------------------------- layout */
 
+@media screen {
+	body {
+		display: flex;
+		flex-direction: column;
+		min-height: 100svh;
+	}
+	main { flex: 1 0 auto; }
+	main:has(> .tf) { display: grid; grid-template-columns: minmax(0, 1fr); }
+}
+
 .frame {
-	width: min(100% - 2 * var(--space-2), var(--content-max));
+	width: min(100% - 2 * var(--space-2), var(--frame-width), var(--content-max, 2600px));
 	margin-inline: auto;
 }
 
-/* Keep the header aligned with the wider pilot without widening the catalogue. */
-body:has(main > .opening) {
-	--content-max: clamp(1200px, 80vw, 1800px);
+/* Text and image pairs need a shorter measure than a full catalogue.
+   Set the cap on the body so the navigation and footer share the same edges. */
+body:has(main .layout-choice, main .tf, main .opening, main .journey-inner) {
+	--content-max: min(40vw + 860px, var(--height-limit, 2240px));
+}
+
+/* Stop lesson illustrations growing too tall on shallow, wide windows. */
+body:has(main .tf) {
+	--height-limit: clamp(1200px, 800px + 105svh, 2240px);
+}
+
+@media (min-width: 1500px) {
+	:root {
+		--space-2: 1rem;
+		--space-3: 1.25rem;
+		--space-4: 1.5rem;
+	}
 }
 
 .page {
@@ -236,7 +262,7 @@ body:has(main > .opening) {
 .eyebrow,
 .label {
 	font-family: var(--font-mono);
-	font-size: 12px;
+	font-size: 0.75rem;
 	line-height: 1.2;
 	font-weight: 700;
 	letter-spacing: 0.04em;
