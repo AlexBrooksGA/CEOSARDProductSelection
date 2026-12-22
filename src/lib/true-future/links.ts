@@ -1,7 +1,7 @@
 import { base } from '$app/paths';
 import { page } from '$app/state';
 import { isDiscoveryPath, isSetting } from '$lib/state/addresses';
-import type { Step } from './journey';
+import { stepPath, type Step } from './journey';
 
 export function link(path: string) {
 	const params = new URLSearchParams();
@@ -10,7 +10,7 @@ export function link(path: string) {
 }
 
 export function lesson(step: Step) {
-	return link('/true-future' + (step === 'start' ? '' : '/' + step));
+	return link(stepPath(step));
 }
 
 export const art = (name: string) => base + '/true-future/' + name;

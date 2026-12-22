@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** Every story starts from one of these pictures. */
+	/** The opening screen. Every story starts from one of these pictures. */
 	import { art, lesson } from './links';
 	import { gallery, puzzles } from './stories';
 	import Bar from './Bar.svelte';

@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { readFile } from 'node:fs/promises';
 import { open, useTheme } from './helpers';
-import { moved, screens } from '../../src/lib/true-future/journey';
+import { moved, screens, stepPath, type Step } from '../../src/lib/true-future/journey';
 
 const home = '/true-future';
 const environment = '/?v=1&way=env&explore=themes';
@@ -22,7 +22,7 @@ test('only the initial environment screen offers the lesson, including keyboard 
 		await page.keyboard.press('Tab');
 		await expect(entry).toBeFocused();
 		await page.keyboard.press('Enter');
-		await expect(lesson(page)).toHaveAttribute('data-step', 'start');
+		await expect(lesson(page)).toHaveAttribute('data-step', 'pictures');
 		await page.reload();
 		await expect(page.locator('body[data-hydrated]')).toBeAttached();
 		await lesson(page).getByRole('link', { name: /Discover/ }).click();
@@ -41,7 +41,8 @@ test('deep links use paths only and retain the Explorer query and shortlist', as
 	await open(page, original);
 	const canonical = page.url();
 	await page.locator('.true-future-entry').click();
-	await click(page, /Go closer/, 'closer');
+	await click(page, /What on Earth made this/, 'start');
+	await click(page, /Go closer →/, 'closer');
 	await page.reload();
 	await expect(page.locator('body[data-hydrated]')).toBeAttached();
 	await expect(page.getByRole('link', { name: /Shortlist.*\(1\)/ })).toBeVisible();
@@ -57,14 +58,14 @@ test('deep links use paths only and retain the Explorer query and shortlist', as
 
 test('direct access to all steps, earlier addresses, unknown paths and teacher shortcuts', async ({ page, request }) => {
 	for (const [name, screen] of Object.entries(screens)) {
-		const res = await request.get(name === 'start' ? home : home + '/' + name);
+		const res = await request.get(stepPath(name as Step));
 		expect(res.status()).toBe(200);
 		expect(await res.text(), name).toContain(screen.title.replaceAll('&', '&amp;'));
 	}
-	for (const [old, step] of Object.entries(moved)) {
+	for (const [old, step] of [...Object.entries(moved), ['pictures', 'pictures'] as const]) {
 		const res = await request.get(home + '/' + old + '?host=pilot', { maxRedirects: 0 });
 		expect(res.status()).toBe(308);
-		expect(res.headers().location).toBe(home + (step === 'start' ? '' : '/' + step) + '?host=pilot');
+		expect(res.headers().location).toBe(stepPath(step) + '?host=pilot');
 	}
 	await open(page, home + '/teachers');
 	for (const [name, step] of [['^Guess', 'start'], ['^Spot', 'spot'], ['^Trust', 'trust'], ['^Explain', 'explain'], ['^Share', 'share'], ['Is this mountain moving', 'slope-site'], ['Pick a strange picture', 'pictures'], ['Ask anything →', 'ask']] as const) {
@@ -80,6 +81,7 @@ test('direct access to all steps, earlier addresses, unknown paths and teacher s
 
 test('explore: guess, go closer, find out what made it and keep a question', async ({ page }) => {
 	await open(page, home);
+	await click(page, /What on Earth made this/, 'start');
 	await page.getByRole('button', { name: 'Something grows there' }).click();
 	await expect(page.getByRole('button', { name: 'Something grows there' })).toHaveAttribute('aria-pressed', 'true');
 	await click(page, /Go closer →/, 'closer');
@@ -105,7 +107,7 @@ test('explore: guess, go closer, find out what made it and keep a question', asy
 });
 
 test('every picture opens a story that ends in its own questions', async ({ page }) => {
-	await open(page, home + '/pictures');
+	await open(page, home);
 	await expect(page.locator('.wall a')).toHaveCount(5);
 	for (const [question, step] of [['What on Earth made this', 'start'], ['Could you count every piece', 'ice'], ['Did the forest come back', 'spot'], ['Can the ship get through', 'ship'], ['Is this mountain moving', 'slope-site'], ['Was it cut, or was it cloud', 'cloud'], ['How does a satellite make', 'satellite-basics']] as const) {
 		await click(page, new RegExp(question), step);
@@ -358,7 +360,7 @@ test('two real pictures reply to the choice made', async ({ page }) => {
 		['ship', 'A', 'A is packed with broken ice.', 'C', 'Open water at C.'],
 		['cloud', 'C', 'C is bare ground beside a road.', 'B', 'B is cloud.']
 	] as const) {
-		await open(page, home + '/pictures');
+		await open(page, home);
 		await click(page, step === 'ship' ? /Can the ship get through/ : /Was it cut, or was it cloud/, step);
 		await expect(lesson(page)).not.toContainText(verdict);
 		await page.getByRole('button', { name: 'Place ' + wrong }).click();
@@ -392,7 +394,7 @@ test('a Claude Artifact host saves files through its own service', async ({ page
 });
 
 test('all three jobs have separate decisions, evidence, checks and exits', async ({ page }) => {
-	await open(page, home + '/pictures');
+	await open(page, home);
 	for (const [name, task, answer, title] of [
 		['Where is the sea getting closer', 'beach', 'shoreline', 'Start at beach A.'],
 		['Is this mountain moving', 'readings', 'slope-graph', 'Visit slope B first.'],
@@ -442,7 +444,7 @@ test('blocked storage uses memory during navigation', async ({ page }) => {
 });
 
 const main = {
-	explore: ['', '/pictures', '/closer', '/sprinkler', '/wonder', '/floes', '/ice-cover', '/wonder-ice'],
+	explore: ['', '/start', '/closer', '/sprinkler', '/wonder', '/floes', '/ice-cover', '/wonder-ice'],
 	ask: ['/ask', '/examples', '/shape', '/find-out', '/compare', '/count', '/share'],
 	carried: ['/spot', '/trust', '/explain', '/ship', '/cloud', '/bergen', '/teachers', '/sources']
 };

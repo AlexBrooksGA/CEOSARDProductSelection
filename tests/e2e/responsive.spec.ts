@@ -12,7 +12,7 @@ test('small laptops show products and lesson controls without scrolling', async 
 		await page.setViewportSize({ width, height });
 		await open(page, '/catalogue');
 		await expect(page.locator('article.card h3').first()).toBeInViewport({ ratio: 1 });
-		await open(page, '/true-future');
+		await open(page, '/true-future/start');
 		await expect(page.getByRole('button', { name: 'No idea yet' })).toBeInViewport({ ratio: 1 });
 		await expect(page.getByRole('link', { name: 'Show me a different picture' })).toBeInViewport({ ratio: 1 });
 	}

@@ -9,7 +9,7 @@
 	const posterFrom = { circles: ['count', 'Find out'], forest: ['explain', 'Explain'], own: ['find-out', 'Find out'] } as const;
 	let poster = $derived(book.choices.posterOf ?? (book.answers.asked ? 'own' : 'circles'));
 	let screen: Screen = $derived(screens[step]);
-	let hub = $derived<Step | undefined>(step === 'pictures' ? 'start' : step === 'examples' ? 'ask' : step in hubs ? step : undefined);
+	let hub = $derived<Step | undefined>(step === 'examples' ? 'ask' : step in hubs ? step : undefined);
 	// The finished example, and any poster but the student's own, borrow the four steps without linking back through them.
 	let borrowed = $derived(example.includes(step) || (step === 'share' && poster !== 'own'));
 	let trail = $derived<readonly Step[] | undefined>(hub ? undefined : example.includes(step) ? trails.question : trailOf(step));

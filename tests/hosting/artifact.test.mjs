@@ -117,7 +117,7 @@ try {
 	for (const [link, address, heading] of [
 		['.answer:has-text("True Blue")', 'explore/true-blue', /What are you studying/],
 		['button.browse', 'catalogue', /Find CEOS-ARD data products/],
-		['a.true-future-entry', 'true-future', /What on Earth/]
+		['a.true-future-entry', 'true-future', /Pick a strange picture/]
 	]) {
 		const { page, errors, ready } = await open();
 		await page.goto(base);
@@ -146,9 +146,9 @@ try {
 		await page.goto(base + '#true-future');
 		await page.waitForURL(base + 'true-future');
 		await page.goto(base + '#careers');
-		await page.waitForURL(base + 'true-future/pictures');
+		await page.waitForURL(base + 'true-future');
 		await page.goto(base + 'true-future/fields/');
-		await page.waitForURL((url) => url.pathname === new URL(base + 'true-future').pathname);
+		await page.waitForURL(base + 'true-future/start');
 		await page.goto(base + 'true-future/river/');
 		await page.waitForURL(base + 'true-future/spot');
 		await page.waitForFunction(() => document.querySelector('.view img')?.naturalWidth > 0);

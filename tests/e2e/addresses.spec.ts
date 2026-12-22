@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { open } from './helpers';
 import { topics } from '../../src/lib/domain/chair';
 import { collectionFor } from '../../src/lib/domain/collections';
-import { screens } from '../../src/lib/true-future/journey';
+import { screens, stepPath, type Step } from '../../src/lib/true-future/journey';
 import { productPath } from '../../src/lib/domain/product-links';
 import products from '../../data/ceos_ard_products.json' with { type: 'json' };
 
@@ -12,7 +12,7 @@ test('all public pages support direct visits', async ({ request }) => {
 		'/explore/true-blue', '/explore/true-green',
 		...['environment','questions','task','measurement'].flatMap(method => ['/guide/' + method, '/explore/by-' + method]),
 		...products.map(p => productPath(p.id)),
-		...Object.keys(screens).map(key => key === 'start' ? '/true-future' : '/true-future/' + key)];
+		...Object.keys(screens).map(key => stepPath(key as Step))];
 	for (const id of Object.keys(topics)) {
 		const item = collectionFor(id)!;
 		const prefix = '/explore/true-' + item.priority + '/' + item.title.toLowerCase().replaceAll(' ', '-');

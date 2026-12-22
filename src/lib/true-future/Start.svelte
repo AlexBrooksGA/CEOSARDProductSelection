@@ -1,5 +1,5 @@
 <script lang="ts">
-	/** Kansas, first look. The first thing a student sees is a puzzle that anyone can guess at. */
+	/** Kansas, first look. The first story opens on a puzzle that anyone can guess at. */
 	import { lesson } from './links';
 	import { workbook } from './work.svelte';
 	import Bar from './Bar.svelte';

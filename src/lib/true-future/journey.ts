@@ -1,6 +1,6 @@
 /** Places reached from the bar at the top of every hub screen. */
 export const hubs = {
-	start: 'Explore',
+	pictures: 'Explore',
 	ask: 'Ask anything',
 	bergen: 'Road to Bergen',
 	teachers: 'For teachers'
@@ -31,9 +31,9 @@ export type Screen = {
 };
 
 export const screens = {
-	// Explore. The first screen is also the first step of the Kansas story.
-	start: { name: 'Guess', title: 'What on Earth made this?' },
+	// Explore. The gallery opens True Future, and the Kansas story is its first picture.
 	pictures: { name: 'Explore', title: 'Pick a strange picture.' },
+	start: { name: 'Guess', title: 'What on Earth made this?' },
 	closer: { name: 'Go closer', title: 'Look for the thin line.' },
 	sprinkler: { name: 'What made it', title: 'A sprinkler draws the circle.' },
 	wonder: { name: 'Wonder', title: 'What’s bugging you now?' },
@@ -161,6 +161,13 @@ export const moved: Record<string, Step> = {
 	irrigation: 'sprinkler',
 	careers: 'pictures'
 };
+
+/** The screen at /true-future itself. */
+export const opening: Step = 'pictures';
+
+export function stepPath(step: Step) {
+	return '/true-future' + (step === opening ? '' : '/' + step);
+}
 
 export function isStep(value: string): value is Step {
 	return Object.hasOwn(screens, value);

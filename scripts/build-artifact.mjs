@@ -134,7 +134,7 @@ patch('src/routes/+layout.svelte', [
 		"	onMount(() => {",
 		`	function openNamedStep() {
 		const name = location.hash.slice(1);
-		if (name === 'true-future' || name === 'start') void goto(base + '/true-future', { replaceState: true });
+		if (name === 'true-future') void goto(base + '/true-future', { replaceState: true });
 		else if (isStep(name) || Object.hasOwn(moved, name)) void goto(base + '/true-future/' + name, { replaceState: true });
 	}
 	onMount(() => {
@@ -208,7 +208,7 @@ const relative = (text) =>
 		.replaceAll('href="/favicon.svg"', 'href="data:image/svg+xml,' + encodeURIComponent(readFileSync(resolve(OUT, 'favicon.svg'), 'utf8')) + '"')
 		.replace(/base: ""/, 'base: new URL(".", location).pathname.slice(0, -1)');
 const SEARCH =
-	'A prototype for finding, shortlisting and comparing satellite datasets assessed as CEOS Analysis Ready Data. Its True Future section is for students: guess what made a strange satellite picture, go closer to find out, then ask any question, shape it into one they can check and make a poster. It also has five picture stories, quick puzzles and a lesson plan for teachers.';
+	'A prototype for finding, shortlisting and comparing satellite datasets assessed as CEOS Analysis Ready Data. Its True Future section is for students: pick one of five strange satellite pictures, guess what it shows, go closer to find out, then ask any question, shape it into one they can check and make a poster. It also has quick puzzles and a lesson plan for teachers.';
 const headTags = relative(head)
 	.replace(/<meta charset="utf-8" \/>|<meta name="viewport"[^>]*>|<title>[^<]*<\/title>/g, '')
 	.trim();
@@ -242,7 +242,8 @@ const addresses = new Set([
 	...discoveryPaths(),
 	// Both the public name and the catalogue ID, which older links use.
 	...products.flatMap(({ id }) => [productPath(id), '/products/' + encodeURIComponent(id)]),
-	...[...Object.keys(screens), ...Object.keys(moved)].map((step) => '/true-future' + (step === 'start' ? '' : '/' + step))
+	'/true-future',
+	...[...Object.keys(screens), ...Object.keys(moved)].map((step) => '/true-future/' + step)
 ]);
 for (const address of addresses) {
 	const route = address.slice(1);
