@@ -9,12 +9,14 @@
  *   universal load functions; there are no server routes, so live MIM loading is off.
  * - Client-side rendering only, relative asset paths, internal links prefixed with the runtime base,
  *   and no Content Security Policy meta (the host sets its own).
- * The output's index.html is a single-page shell; navigation happens in the page.
+ * The output's index.html is a single-page shell; navigation happens in the page. The same shell is
+ * written at every public address, so reloads and shared links work on hosts without SPA rewrites.
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build } from 'esbuild';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const WORK = resolve(ROOT, '.artifact-work');
@@ -82,10 +84,11 @@ export const load: LayoutLoad = () => {
 
 writeFileSync(
 	path('src/routes/products/[id]/+page.ts'),
-	`import { productPayload } from '$lib/data/catalogue';
+	`import { productId } from '$lib/domain/product-links';
+import { productPayload } from '$lib/data/catalogue';
 import type { PageLoad } from './$types';
 
-export const load: PageLoad = ({ params }) => ({ ...productPayload(params.id), mimProduct: null });
+export const load: PageLoad = ({ params }) => ({ ...productPayload(productId(params.id)), mimProduct: null });
 `
 );
 
@@ -106,7 +109,20 @@ patch('src/lib/components/purpose/depth-scene.ts', [
 		"import { assets } from '$app/paths';\nexport const IMAGE_BASE = `${assets}/images/purpose-journey`;"
 	]
 ]);
+// Match addresses without the runtime base, and without the trailing slash that directory hosts add.
+patch('src/hooks.ts', [
+	["import { isDiscoveryPath } from '$lib/state/addresses';", "import { base } from '$app/paths';\nimport { isDiscoveryPath } from '$lib/state/addresses';"],
+	[
+		"export const reroute: Reroute = ({ url }) => isDiscoveryPath(url.pathname.replace(/\\/$/, '')) ? '/' : undefined;",
+		`export const reroute: Reroute = ({ url }) => {
+	const path = url.pathname.slice(base.length).replace(/\\/$/, '') || '/';
+	return base + (isDiscoveryPath(path) ? '/' : path);
+};`
+	]
+]);
 patch('src/routes/products/[id]/+page.svelte', [
+	// Without server rendering, a page opened directly has a previous page with no address.
+	['if (from?.url.pathname !== to?.url.pathname)', 'if (from?.url?.pathname !== to?.url?.pathname)'],
 	["		cameFromResults = from?.url?.pathname === '/';", '		cameFromResults = from?.url?.pathname === `${base}/`;'],
 	["	import { afterNavigate } from '$app/navigation';", "	import { afterNavigate } from '$app/navigation';\n\timport { base } from '$app/paths';"]
 ]);
@@ -180,9 +196,32 @@ html = [
 	''
 ].join('\n');
 if (/(href=|import\()"\/app\//.test(html) || html.includes('base: ""')) throw new Error('build-artifact: absolute paths remain in index.html');
-// Plain directory hosts have no SPA rewrite. Emit a shell at every bundled deep link.
-const catalogue = JSON.parse(readFileSync(resolve(ROOT, 'data/ceos_ard_products.json'), 'utf8'));
-for (const route of ['shortlist', 'monitoring', ...(catalogue.products ?? catalogue).map((p) => 'products/' + encodeURIComponent(p.id))]) {
+// Plain directory hosts have no SPA rewrite. Emit a shell at every public address, read from the app's own route tables.
+const { outputFiles } = await build({
+	stdin: {
+		contents: `export { discoveryPaths } from '$lib/state/addresses';
+export { productPath } from '$lib/domain/product-links';
+export { screens } from '$lib/true-future/journey';`,
+		resolveDir: ROOT
+	},
+	alias: { $lib: resolve(ROOT, 'src/lib') },
+	bundle: true,
+	write: false,
+	format: 'esm',
+	platform: 'node'
+});
+const { discoveryPaths, productPath, screens } = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
+const products = JSON.parse(readFileSync(resolve(ROOT, 'data/ceos_ard_products.json'), 'utf8'));
+const addresses = new Set([
+	'/shortlist',
+	'/monitoring',
+	...discoveryPaths(),
+	// Both the public name and the catalogue ID, which older links use.
+	...products.flatMap(({ id }) => [productPath(id), '/products/' + encodeURIComponent(id)]),
+	...Object.keys(screens).map((step) => '/true-future' + (step === 'start' ? '' : '/' + step))
+]);
+for (const address of addresses) {
+	const route = address.slice(1);
 	const prefix = '../'.repeat(route.split('/').length);
 	mkdirSync(resolve(OUT, route), { recursive: true });
 	writeFileSync(

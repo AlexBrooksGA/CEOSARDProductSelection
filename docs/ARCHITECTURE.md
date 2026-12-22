@@ -66,7 +66,7 @@ At server start it then:
 
 An unusable catalogue produces a clear 500 page naming the problem.
 
-`layoutPayload` and `productPayload` in the same file decide what each page receives. The static artifact build (`scripts/build-artifact.mjs`) uses the same two functions in universal load functions, so both builds carry the same data.
+`layoutPayload` and `productPayload` in the same file decide what each page receives. The static artifact build (`scripts/build-artifact.mjs`) uses the same two functions in universal load functions, so both builds carry the same data. It also reads the app's own route tables (`discoveryPaths`, `productPath` and the lesson `screens`) and writes a page at each address, so a new topic, product or lesson step needs no change to the script.
 
 Field-level provenance reaches the browser in two parts. A compact *not-found* index ships with the page, so missing values read "Not found in the sources checked (catalogue checked …)" consistently on cards, details and comparison. Full rows load on demand from `/api/provenance`. Catalogue checking dates are labelled as checking dates, not observation dates.
 
@@ -189,5 +189,5 @@ C-QAS results describe one input scene and, where given, a series of scenes at c
 | `tests/unit/purpose.test.ts` | Guidance validation, wording and keys, mapping version 2 (no invented thresholds; typed values only), retained constraints, adjustment detection, the unchanged *Monitor Change Over Time* profile, URL privacy, meaningful state, session validation, comparison and summary purpose content. |
 | `tests/unit/pilot.test.ts`, `collections.test.ts`, `scenes.test.ts`, `product-layout.test.ts` | Guided studies and their keys, topic collections, opening imagery, and the new product layout's facts, images and timeline. |
 | `tests/unit/cqas*.test.ts`, `mim-snapshot.test.ts` | C-QAS report, series and alert validation, and the MIM snapshot. |
-| `tests/hosting/*.mjs` | The built Sites Worker with the default cache blocked (`npm run test:hosting`), and the static artifact at a nested address on a plain file server (run directly with `node`). |
+| `tests/hosting/*.mjs` | The built Sites Worker with the default cache blocked (`npm run test:hosting`), and the static artifact in a subfolder on a plain file server: the main journeys, the opening links, and every address opened directly (run `npm run build:artifact`, then `node tests/hosting/artifact.test.mjs`). |
 | `tests/e2e/*.spec.ts` | Playwright against `node build`: the purpose entry (`purpose.spec.ts`: entry and skip, link bypass, apply once, edit/re-apply/undo, shared-link privacy, details/comparison/summary, custom and not-sure routes, version mismatch, image failure, reduced motion, storage failure, axe in both themes, 390 px), journeys, profiles, URL and history behaviour, storage failure, MIM behaviour against a mock API, and axe checks in both themes. Also covers keyboard use, narrow screens, 200% zoom and request isolation (no third-party or FedEO requests). |

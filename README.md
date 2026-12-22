@@ -62,7 +62,7 @@ Keys and credentials are read only on the server, never sent to the browser, put
 | `npm run verify` | `check`, `test`, `build` and `test:e2e`, in that order. |
 | `npm run build:sites` | Sites Worker build into `dist/`. See [Sites deployment](docs/SITES_DEPLOYMENT.md). |
 | `npm run test:hosting` | Runs the Sites Worker with the default cache blocked, as Sites does (run `npm run build:sites` first). |
-| `npm run build:artifact` | Static, server-free copy for a Claude Artifact or any static host (`artifact-build/`): bundled data only, live MIM loading off. The repository app is not changed. |
+| `npm run build:artifact` | Static, server-free copy for a Claude Artifact or any static host (`artifact-build/`): bundled data only, live MIM loading off. Every public address gets its own page, so reloads and shared links work without server rewrites, at a domain root or in a subfolder. The repository app is not changed. |
 | `npm run validate:data` | Only the unit tests that validate the catalogue and research log, for a quick check after editing `data/`. |
 | `npm run parity:fixtures` | Regenerate parity fixtures from the legacy Python reference (development only). |
 

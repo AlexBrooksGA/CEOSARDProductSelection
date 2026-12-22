@@ -1,7 +1,7 @@
 // Exercise the real artifact at a nested mount on a plain static host with no SPA rewrites.
 import { chromium } from '@playwright/test';
 import { createServer } from 'node:http';
-import { readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve, extname, sep } from 'node:path';
 import assert from 'node:assert/strict';
 
@@ -35,7 +35,7 @@ const browser = await chromium.launch({ executablePath: process.env.PW_CHROMIUM_
 try {
 	await new Promise((done) => server.listen(0, '127.0.0.1', done));
 	const base = 'http://127.0.0.1:' + server.address().port + '/preview/';
-	for (const way of ['v2', 'env']) {
+	const open = async () => {
 		const page = await browser.newPage({ reducedMotion: 'reduce' });
 		page.setDefaultTimeout(8000);
 		const errors = [];
@@ -43,29 +43,30 @@ try {
 		page.on('response', (r) => {
 			if (r.status() >= 400) errors.push(r.status() + ' ' + r.url());
 		});
-		const ready = () => page.waitForSelector('body[data-hydrated=true]');
+		return { page, errors, ready: () => page.waitForSelector('body[data-hydrated=true]') };
+	};
+	for (const way of ['v2', 'env']) {
+		const { page, errors, ready } = await open();
 		await page.goto(base + '?host=artifact&embed=1&v=1&way=' + way);
 		await ready();
 		if (way === 'env') {
 			await page.locator('.answer').first().hover();
 			await page.waitForSelector('.scene:not([data-scene="coast"]) img');
 			await page.locator('.scene img').evaluate((img) => img.decode());
-			await page.mouse.move(1,1);
+			await page.mouse.move(1, 1);
 			await page.waitForSelector('.scene[data-scene="coast"] img');
-			for (const choice of ['Oceans', 'Coasts and estuaries'])
- await page.locator('.answer').filter({hasText:choice}).click();
- await page.waitForURL(/explore=coasts/);
- await page.locator('article.card h3 a').first().click();
- await page.waitForURL(/products\//);
- await page.reload();
- await ready();
- assert.equal(new URL(page.url()).searchParams.get('host'),'artifact');
- await page.goBack();
- await page.waitForSelector('#collection-heading');
- await page.getByText('How these datasets were selected').click();
- await page.getByText('Refine with guided questions').click();
- for (const choice of ['Coastal mangrove', 'Both open', 'Map extent'])
-				await page.locator('.answer').filter({ hasText: choice }).click();
+			for (const choice of ['Oceans', 'Coasts and estuaries']) await page.locator('.answer').filter({ hasText: choice }).click();
+			await page.waitForURL(/\/explore\/true-blue\/coasts-and-estuaries\?/);
+			await page.locator('article.card h3 a').first().click();
+			await page.waitForURL(/products\//);
+			await page.reload();
+			await ready();
+			assert.equal(new URL(page.url()).searchParams.get('host'), 'artifact');
+			await page.goBack();
+			await page.waitForSelector('#collection-heading');
+			await page.getByText('How these datasets were selected').click();
+			await page.getByText('Refine with guided questions').click();
+			for (const choice of ['Coastal mangrove', 'Both open', 'Map extent']) await page.locator('.answer').filter({ hasText: choice }).click();
 		} else {
 			for (const [question, answer] of [
 				['What is your work', 'water and wetlands'],
@@ -76,16 +77,12 @@ try {
 			}
 		}
 		await page.getByRole('button', { name: 'Find candidate products' }).click();
-		await page.waitForURL((url) => url.searchParams.get('fam') === 'sr-sar');
-		const check = () => {
+		const family = 'surface-reflectance-and-radar';
+		await page.waitForURL((url) => url.searchParams.get('family') === family);
+		const check = (filters = { family }) => {
 			const url = new URL(page.url());
 			assert.ok(url.href.startsWith(base));
-			for (const [k, v] of [
-				['host', 'artifact'],
-				['embed', '1'],
-				['fam', 'sr-sar']
-			])
-				assert.equal(url.searchParams.get(k), v);
+			for (const [k, v] of Object.entries({ host: 'artifact', embed: '1', ...filters })) assert.equal(url.searchParams.get(k), v);
 		};
 		check();
 		await page.reload();
@@ -95,13 +92,15 @@ try {
 		await page.waitForURL(/products\//);
 		await page.reload();
 		await ready();
-		check();
+		// A product address names only the product; the search it came from stays in the tab.
+		check({ family: null });
 		assert.match(await page.locator('h1').innerText(), /ALOS/);
 		await page
 			.locator('nav')
 			.getByRole('link', { name: /Shortlist/ })
 			.click();
 		await page.waitForURL(/shortlist/);
+		check();
 		await page.reload();
 		await ready();
 		check();
@@ -113,6 +112,57 @@ try {
 		console.log(way + ' nested artifact, product, shortlist and monitoring passed');
 		await page.close();
 	}
+
+	// Links from the opening screen move within the page, and what they open survives a reload.
+	for (const [link, address, heading] of [
+		['.answer:has-text("True Blue")', 'explore/true-blue', /What are you studying/],
+		['button.browse', 'catalogue', /Find CEOS-ARD data products/],
+		['a.true-future-entry', 'true-future', /What can you tell/]
+	]) {
+		const { page, errors, ready } = await open();
+		await page.goto(base);
+		await ready();
+		await page.evaluate(() => (window.sameDocument = true));
+		await page.locator(link).click();
+		await page.waitForURL(base + address);
+		assert.match(await page.locator('h1').innerText(), heading);
+		assert.equal(await page.evaluate(() => window.sameDocument), true, address + ' reloaded the page');
+		await page.reload();
+		await ready();
+		assert.match(await page.locator('h1').innerText(), heading);
+		assert.deepEqual(errors, []);
+		await page.close();
+	}
+	console.log('opening links and reloads passed');
+
+	// Every emitted address opens directly, as a shared link would, and each product page shows its product.
+	const names = new Map(JSON.parse(readFileSync('data/ceos_ard_products.json', 'utf8')).map((product) => [product.id, product.product_name]));
+	const addresses = readdirSync(root, { recursive: true })
+		.map((file) => file.split(sep).join('/'))
+		.filter((file) => file.endsWith('/index.html'))
+		.map((file) => file.slice(0, -'index.html'.length));
+	const shown = new Set();
+	let opened = 0;
+	await Promise.all(
+		[0, 1, 2, 3].map(async () => {
+			const { page, errors, ready } = await open();
+			for (let address; (address = addresses.pop()); opened += 1) {
+				await page.goto(base + address);
+				await ready();
+				const heading = await page.locator('h1').first().innerText();
+				assert.ok(heading, address + ' shows no content');
+				assert.doesNotMatch(heading, /unavailable|not available|\b404\b/i, address);
+				if (address.startsWith('products/')) shown.add(heading);
+				assert.deepEqual(errors, [], address);
+				// Later addresses must not inherit a search remembered from an earlier one.
+				await page.evaluate(() => sessionStorage.clear());
+			}
+			await page.close();
+		})
+	);
+	for (const name of names.values()) assert.ok(shown.has(name), name + ' has no page');
+	for (const id of names.keys()) assert.ok(existsSync(resolve(root, 'products', id, 'index.html')), id + ' has no page at its catalogue ID');
+	console.log(opened + ' addresses opened directly');
 } finally {
 	await browser.close();
 	server.close();

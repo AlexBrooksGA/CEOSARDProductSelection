@@ -36,6 +36,8 @@ for (const [way, name] of methods) {
 }
 routes.set('/results', {});
 export const isDiscoveryPath = (path: string) => routes.has(path);
+/** Every discovery address; the static artifact build emits a page for each. */
+export const discoveryPaths = () => [...routes.keys()];
 
 /** Compact parameter name → public name. */
 const keys = new Map(
