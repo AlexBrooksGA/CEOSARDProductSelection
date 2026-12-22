@@ -53,7 +53,6 @@
 	--neutral-fg: #4a5468;
 	--danger-fg: #9b2c2c;
 	--danger-bg: #f6e1dc;
-	--diff-bg: #fbf2dc;
 	--diff-bar: #c49a3a;
 	--cat-sr: #3f6b44;
 	--cat-st: #8c472b;
@@ -96,7 +95,6 @@
 	--neutral-fg: #a8b6d0;
 	--danger-fg: #fca5a5;
 	--danger-bg: #3a1414;
-	--diff-bg: #2a2410;
 	--diff-bar: #fbbf24;
 	--cat-sr: #8bc79a;
 	--cat-st: #f0a27f;
@@ -338,12 +336,6 @@ body:has(main .tf) {
 	padding: var(--space-2);
 }
 
-.divider {
-	border: 0;
-	border-top: 1px solid var(--line);
-	margin: var(--space-1) 0;
-}
-
 /* ----------------------------------------------------------------- controls */
 
 .button {
@@ -568,10 +560,6 @@ fieldset {
 .chip button:hover {
 	background: var(--raised);
 	color: var(--text);
-}
-
-.chip.static {
-	padding-right: 10px;
 }
 
 .badge {
@@ -834,7 +822,6 @@ fieldset {
 }
 
 @media print {
-	.no-print,
 	.site-header nav,
 	.skip-link {
 		display: none !important;

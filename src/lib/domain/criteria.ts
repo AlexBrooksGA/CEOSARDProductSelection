@@ -126,14 +126,6 @@ export function activeCriteria(criteria: Criteria): [CriterionName, CriterionSet
 	}).map((definition) => [definition.name, criteria[definition.name]!]);
 }
 
-export function hasActiveCriteria(criteria: Criteria): boolean {
-	return activeCriteria(criteria).length > 0;
-}
-
-export function hasRequiredCriteria(criteria: Criteria): boolean {
-	return activeCriteria(criteria).some(([, setting]) => setting.mode === 'required');
-}
-
 export function formatNumber(value: number): string {
 	return formatG(value);
 }
@@ -151,34 +143,11 @@ export function describeCriterion(name: CriterionName, setting: CriterionSetting
 	return `${definition.label} ${describeTarget(name, setting.value)} · ${mode}`;
 }
 
-/**
- * A complete four-criterion object for profiles and the matcher: every criterion present
- * (unset ones as Ignore with the default value), in the canonical order used by the
- * built-in profiles so summary wording order is stable.
- */
-export function completeCriteria(criteria: Criteria): Criteria {
-	const complete: Criteria = {};
-	for (const definition of CRITERIA) {
-		const setting = criteria[definition.name];
-		complete[definition.name] = setting
-			? { mode: setting.mode ?? 'not_used', value: setting.value ?? definition.defaultValue }
-			: { mode: 'not_used', value: definition.defaultValue };
-	}
-	return complete;
-}
-
 /** Stable text fingerprint of the active criteria (used to flag stale rationale). */
 export function criteriaFingerprint(criteria: Criteria): string {
 	return activeCriteria(criteria)
 		.map(([name, setting]) => `${name}=${setting.mode}:${String(setting.value)}`)
 		.join('|');
-}
-
-export function clampCriterionValue(name: CriterionName, value: number): number {
-	const definition = CRITERION_BY_NAME[name];
-	if (definition.kind !== 'number') return value;
-	const bounded = Math.min(definition.max, Math.max(definition.min, value));
-	return definition.integer ? Math.round(bounded) : bounded;
 }
 
 export function nearestPreset(value: number, options: number[]): number {

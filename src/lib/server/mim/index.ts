@@ -26,8 +26,3 @@ export function getMimService(): MimService {
 	});
 	return service;
 }
-
-/** Test hook: replace the singleton (used by the end-to-end mock server configuration). */
-export function resetMimService(): void {
-	service = null;
-}

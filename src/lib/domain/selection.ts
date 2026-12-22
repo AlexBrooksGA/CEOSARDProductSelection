@@ -52,15 +52,3 @@ export function addToCompare(selection: Selection, id: string): SelectionOutcome
 export function removeFromCompare(selection: Selection, id: string): Selection {
 	return { shortlist: selection.shortlist, compare: selection.compare.filter((item) => item !== id) };
 }
-
-/** Keep comparison IDs unique, capped, and members of the shortlist (shortlist gains any missing ID). */
-export function normaliseSelection(selection: Selection): Selection {
-	const shortlist = [...new Set(selection.shortlist)];
-	const compare: string[] = [];
-	for (const id of selection.compare) {
-		if (compare.includes(id) || compare.length >= COMPARE_MAX) continue;
-		compare.push(id);
-		if (!shortlist.includes(id)) shortlist.push(id);
-	}
-	return { shortlist, compare };
-}

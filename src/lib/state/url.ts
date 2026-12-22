@@ -5,7 +5,7 @@
  */
 import { collectionFor, entryStage, application } from '$lib/domain/collections';
 import { isWay, decode, encode, unanswered, isDiscoveryCode, discoveryTopic } from '$lib/domain/pilot';
-import { COVERAGE_LEVELS, CRITERION_BY_NAME } from '$lib/domain/criteria';
+import { CRITERION_BY_NAME } from '$lib/domain/criteria';
 import { NEUTRAL_STATE, cloneState, type ExplorerState } from '$lib/domain/explorer';
 import { ALL_FAMILIES } from '$lib/domain/filters';
 import { OPTIONAL_GROUP_IDS } from '$lib/domain/comparison';
@@ -323,5 +323,3 @@ export function serialiseUrlState(state: ExplorerState): URLSearchParams {
 export function queryString(state: ExplorerState): string {
 	return serialiseUrlState(state).toString();
 }
-
-export { COVERAGE_LEVELS };

@@ -5,7 +5,7 @@
  * prototype's `set_profile_defaults` set (criteria, family, assessment scope, unreported
  * values); every other constraint and all selections are retained.
  */
-import { CRITERIA, CRITERION_BY_NAME, NO_COVERAGE_REQUIREMENT, describeTarget, isActiveMode, MODE_LABELS } from './criteria';
+import { CRITERIA, NO_COVERAGE_REQUIREMENT, describeTarget, isActiveMode, MODE_LABELS } from './criteria';
 import { cloneState, type ExplorerState } from './explorer';
 import { ALL_FAMILIES, CEOS_FILTERS, OPTICAL_AND_RADAR, familyMembers } from './filters';
 import { casefold, collapseWhitespace } from './text';
@@ -325,5 +325,3 @@ export function validateStoredProfile(value: unknown): Profile | null {
 export function newCustomProfileId(random: () => string = () => crypto.randomUUID().replaceAll('-', '').slice(0, 10)): string {
 	return `custom-${random()}`;
 }
-
-export const CRITERION_LABEL = (name: CriterionName) => CRITERION_BY_NAME[name].label;

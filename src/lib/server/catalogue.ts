@@ -22,7 +22,7 @@ import {
 	type ProductVisual
 } from '$lib/domain/mim';
 import { buildProvenanceIndex } from '$lib/domain/provenance';
-import type { Product, Profile, ProvenanceIndex } from '$lib/domain/types';
+import type { Profile, ProvenanceIndex } from '$lib/domain/types';
 
 const jsonFiles = import.meta.glob('/data/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 const csvFiles = import.meta.glob('/data/*.csv', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
@@ -179,9 +179,4 @@ export function bundledData(): { data: BundledData } | { error: string } {
 		}
 	}
 	return cached;
-}
-
-export function productById(id: string): Product | undefined {
-	const result = bundledData();
-	return 'data' in result ? result.data.catalogue.products.find((product) => product.id === id) : undefined;
 }

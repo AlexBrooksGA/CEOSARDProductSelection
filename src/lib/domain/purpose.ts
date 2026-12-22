@@ -446,14 +446,6 @@ export function measurementNote(g: Guidance, answers: PurposeAnswers, key: strin
 	return null;
 }
 
-/** The note for the family the need proposes ("both" for optical and radar together). */
-export function needNote(g: Guidance, answers: PurposeAnswers): string | null {
-	const need = byId(g.needs, answers.need);
-	if (!need) return null;
-	const key = need.families.length === 0 ? 'decide' : need.families.length > 1 ? 'both' : need.families[0]!;
-	return measurementNote(g, answers, key);
-}
-
 const FAMILY_TO_CODE: Record<string, string> = {
 	'Surface Reflectance': 'sr',
 	'Synthetic Aperture Radar': 'sar',

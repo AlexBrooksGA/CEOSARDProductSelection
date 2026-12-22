@@ -2,7 +2,7 @@
  * The public explorer state (what a shareable link reproduces) and its mapping onto the
  * domain filter and matching inputs. Pure: no URL, storage or framework dependencies.
  */
-import { CRITERIA, NO_COVERAGE_REQUIREMENT, isActiveMode } from './criteria';
+import { CRITERIA, NO_COVERAGE_REQUIREMENT } from './criteria';
 import { ALL_FAMILIES, activeFromCriteria, type MetadataFilterState } from './filters';
 import type { Way } from './pilot';
 import type { CeosFilter, Criteria, CriterionMode, CriterionName } from './types';
@@ -98,10 +98,6 @@ export function toFilterState(state: ExplorerState): MetadataFilterState {
 		showUnknown: !state.hideUnknown,
 		active: activeFromCriteria(matchingCriteria(state))
 	};
-}
-
-export function countActiveCriteria(state: ExplorerState): number {
-	return Object.values(state.criteria).filter((setting) => setting && isActiveMode(setting.mode)).length;
 }
 
 /** Search, family and technical restrictions (not the catalogue/assessment scope). */

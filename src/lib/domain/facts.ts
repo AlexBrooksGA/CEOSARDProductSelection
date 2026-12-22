@@ -196,11 +196,6 @@ export function listFact(product: Product, label: string, field: 'missions' | 'i
 	return { label, value, missing: value ? null : missingState(product, field) };
 }
 
-export function missionText(product: Product): string | null {
-	if (isMimRecord(product)) return null;
-	return product.mission_name || (product.missions.length ? product.missions.join(', ') : null);
-}
-
 /** Accuracy/uncertainty evidence with metric, value, unit and source kind kept together. */
 export interface QualityEvidence {
 	kind: 'geometric' | 'radiometric';

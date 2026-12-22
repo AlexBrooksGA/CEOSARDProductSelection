@@ -11,7 +11,6 @@ import type { CriterionState, MatchResult, Product, Profile } from './types';
 export const GROUP_STRONG = 'Closer profile matches';
 export const GROUP_ELIGIBLE = 'Other products meeting required profile criteria';
 export const GROUP_NEAR = 'Manual task check';
-export const GROUP_ORDER = [GROUP_STRONG, GROUP_ELIGIBLE, GROUP_NEAR] as const;
 
 export const COVERAGE_SCALE: Record<string, number> = {
 	Unknown: -1,

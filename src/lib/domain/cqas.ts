@@ -589,11 +589,6 @@ export function thresholdHeadline(report: CqasReport): string {
 	return parts.join(' / ');
 }
 
-/** Requirements that have a Threshold level among those checked ("Not required" rows excluded). */
-export function thresholdRowsChecked(report: CqasReport): number {
-	return report.findings.filter((finding) => finding.threshold !== 'Not required').length;
-}
-
 export function geometricMetres(report: CqasReport, valuePx = report.geometric.radial_rmse_px): number {
 	return valuePx * report.geometric.pixel_size_m;
 }

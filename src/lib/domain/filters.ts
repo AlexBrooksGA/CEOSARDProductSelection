@@ -45,18 +45,6 @@ export interface MetadataFilterState {
 	legacyLaunchYear?: number;
 }
 
-export const NEUTRAL_FILTERS: MetadataFilterState = {
-	family: ALL_FAMILIES,
-	search: '',
-	ceosFilter: 'CEOS-ARD assessed only',
-	providers: [],
-	sensor: '',
-	operationalStatuses: [],
-	sources: [],
-	showUnknown: true,
-	active: { spatial: false, revisit: false, bitDepth: false, coverage: false }
-};
-
 export function activeFromCriteria(criteria: Criteria): MetadataFilterState['active'] {
 	const on = (name: string) => {
 		const mode = criteria[name]?.mode;
