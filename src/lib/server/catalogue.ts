@@ -5,8 +5,8 @@
  * no data directory at runtime. File *presence* still decides precedence exactly as the
  * prototype did: the researched catalogue wins; demo + status overlay is a fallback only.
  */
-import { CatalogueError, loadCatalogue, loadProfiles, type CatalogueLoadResult } from '$lib/domain/catalogue';
-import { loadSidecars, type Series, type Alerts } from '$lib/domain/cqas-sidecars';
+import { CatalogueError, loadCatalogue, loadProfiles, PRODUCT_ID_PATTERN, type CatalogueLoadResult } from '$lib/domain/catalogue';
+import { loadSidecars, relatedQuality, type Series, type Alerts } from '$lib/domain/cqas-sidecars';
 import { loadReportsV3, type ReportV3 } from '$lib/domain/cqas-v3';
 import { cqasSummary, loadCqasReports, type CqasReport, type CqasSummary } from '$lib/domain/cqas';
 import {
@@ -179,4 +179,59 @@ export function bundledData(): { data: BundledData } | { error: string } {
 		}
 	}
 	return cached;
+}
+
+/**
+ * What the layout sends to every page, apart from the live MIM status. The static artifact build
+ * (scripts/build-artifact.mjs) uses this too, so both builds always carry the same data.
+ */
+export function layoutPayload(data: BundledData) {
+	return {
+		products: data.catalogue.products,
+		profiles: data.profiles,
+		agencyMarks: data.agencyMarks,
+		cqasSummaries: data.cqasSummaries,
+		mimSummaries: data.mimSummaries,
+		productVisuals: data.productVisuals,
+		mimSource: data.mimSnapshot?.source ?? null,
+		// Compact missing-state evidence so cards use the same wording as details: field → date checked.
+		notFound: Object.fromEntries(
+			Object.entries(data.provenance).map(([id, fields]) => [
+				id,
+				Object.fromEntries(
+					Object.values(fields)
+						.filter((row) => row.confidence === 'not_found')
+						.map((row) => [row.field_name, row.date_checked])
+				)
+			])
+		) as Record<string, Record<string, string>>,
+		catalogueSource: data.catalogue.source
+	};
+}
+
+/** Everything bundled about one product, for its page (also used by the static artifact build). */
+export function productPayload(id: string) {
+	const valid = PRODUCT_ID_PATTERN.test(id);
+	const result = bundledData();
+	const data = valid && 'data' in result ? result.data : null;
+	// Full CEOS MIM database details for a curated product (snapshot; never fetched live here).
+	const mimDetails = data ? mimDetailsFor(data.mimSnapshot, id) : null;
+	const missionVisuals: Record<string, MissionVisual> = {};
+	for (const { mission_id } of mimDetails?.missions ?? []) {
+		const visual = data?.missionVisuals[String(mission_id)];
+		if (visual) missionVisuals[String(mission_id)] = visual;
+	}
+	const cqasSeries = data?.cqasSeries[id] ?? [];
+	return {
+		id,
+		valid,
+		provenance: data?.provenance[id] ?? null,
+		mimDetails,
+		missionVisuals,
+		// The full C-QAS report is sent with its product page only; other pages get a short summary.
+		cqasReport: data?.cqasReports[id] ?? null,
+		cqasV3Reports: data?.cqasV3Reports[id] ?? [],
+		cqasSeries,
+		cqasAlerts: (data?.cqasAlerts ?? []).filter((snapshot) => snapshot.quality_alerts.some((alert) => relatedQuality(alert.series_id, cqasSeries, snapshot)))
+	};
 }

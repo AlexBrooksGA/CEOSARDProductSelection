@@ -46,7 +46,7 @@ rmSync(path('src/routes/api'), { recursive: true, force: true });
 writeFileSync(
 	path('src/routes/+layout.ts'),
 	`import { error } from '@sveltejs/kit';
-import { bundledData } from '$lib/data/catalogue';
+import { bundledData, layoutPayload } from '$lib/data/catalogue';
 import type { LayoutLoad } from './$types';
 
 export const ssr = false;
@@ -74,44 +74,18 @@ const MIM_OFFLINE = {
 export const load: LayoutLoad = () => {
 	const result = bundledData();
 	if ('error' in result) error(500, \`The bundled catalogue could not be loaded: \${result.error}\`);
-	const { data } = result;
-	(globalThis as Record<string, unknown>).__ARTIFACT_PROVENANCE__ = data.provenance;
-	return {
-		products: data.catalogue.products,
-		profiles: data.profiles,
-		agencyMarks: data.agencyMarks,
-		cqasSummaries: data.cqasSummaries,
-		mimSummaries: data.mimSummaries,
-		productVisuals: data.productVisuals,
-		mimSource: data.mimSnapshot?.source ?? null,
-		notFound: Object.fromEntries(
-			Object.entries(data.provenance).map(([id, fields]) => [id, Object.fromEntries(Object.values(fields).filter((row) => row.confidence === 'not_found').map((row) => [row.field_name, row.date_checked]))])
-		) as Record<string, Record<string, string>>,
-		catalogueSource: data.catalogue.source,
-		mim: MIM_OFFLINE
-	};
+	(globalThis as Record<string, unknown>).__ARTIFACT_PROVENANCE__ = result.data.provenance;
+	return { ...layoutPayload(result.data), mim: MIM_OFFLINE };
 };
 `
 );
 
 writeFileSync(
 	path('src/routes/products/[id]/+page.ts'),
-	`import { PRODUCT_ID_PATTERN } from '$lib/domain/catalogue';
-import { mimDetailsFor } from '$lib/domain/mim';
-import { bundledData } from '$lib/data/catalogue';
+	`import { productPayload } from '$lib/data/catalogue';
 import type { PageLoad } from './$types';
 
-export const load: PageLoad = ({ params }) => {
-	const id = params.id;
-	if (!PRODUCT_ID_PATTERN.test(id)) return { id, valid: false, provenance: null, mimProduct: null, mimDetails: null, missionVisuals: {}, cqasReport: null };
-	const result = bundledData();
-	const provenance = 'data' in result ? (result.data.provenance[id] ?? null) : null;
-	const cqasReport = 'data' in result ? (result.data.cqasReports[id] ?? null) : null;
-	const mimDetails = 'data' in result ? mimDetailsFor(result.data.mimSnapshot, id) : null;
-	const allVisuals = 'data' in result ? result.data.missionVisuals : {};
-	const missionVisuals = Object.fromEntries((mimDetails?.missions ?? []).filter((m) => allVisuals[String(m.mission_id)]).map((m) => [String(m.mission_id), allVisuals[String(m.mission_id)]!]));
-	return { id, valid: true, provenance, mimProduct: null, mimDetails, missionVisuals, cqasReport };
-};
+export const load: PageLoad = ({ params }) => ({ ...productPayload(params.id), mimProduct: null });
 `
 );
 
@@ -119,17 +93,6 @@ export const load: PageLoad = ({ params }) => {
 const monitor = 'src/routes/monitoring/+page.server.ts';
 writeFileSync(path('src/routes/monitoring/+page.ts'), readFileSync(path(monitor), 'utf8').replace('$lib/server/catalogue', '$lib/data/catalogue'));
 rmSync(path(monitor));
-patch('src/routes/products/[id]/+page.ts', [
-	['import { mimDetailsFor }', "import { relatedQuality } from '$lib/domain/cqas-sidecars';\nimport { mimDetailsFor }"],
-	['cqasReport: null }', 'cqasReport: null, cqasSeries: [], cqasAlerts: [], cqasV3Reports: [] }'],
-	[
-		'return { id, valid: true',
-		`const cqasSeries = 'data' in result ? result.data.cqasSeries[id] ?? [] : [];
-	const cqasV3Reports = 'data' in result ? result.data.cqasV3Reports[id] ?? [] : [];
-	const cqasAlerts = 'data' in result ? result.data.cqasAlerts.filter(a=>a.quality_alerts.some(q=>relatedQuality(q.series_id,cqasSeries,a))) : [];
-	return { cqasSeries, cqasAlerts, cqasV3Reports, id, valid: true`
-	]
-]);
 // The store handles the runtime base for both links and programmatic navigation.
 patch('src/lib/state/app.svelte.ts', [
 	[
@@ -207,11 +170,15 @@ const relative = (text) =>
 		.replaceAll('import("/app/', 'import("./app/')
 		.replaceAll('href="/favicon.svg"', 'href="data:image/svg+xml,' + encodeURIComponent(readFileSync(resolve(OUT, 'favicon.svg'), 'utf8')) + '"')
 		.replace(/base: ""/, 'base: new URL(".", location).pathname.slice(0, -1)');
-html = `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CEOS-ARD Product Explorer</title>\n${relative(
-	head
-)
+const headTags = relative(head)
 	.replace(/<meta charset="utf-8" \/>|<meta name="viewport"[^>]*>|<title>[^<]*<\/title>/g, '')
-	.trim()}\n<div data-sveltekit-preload-data="hover" style="display: contents">${relative(body).trim()}</div>\n`;
+	.trim();
+html = [
+	'<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CEOS-ARD Product Explorer</title>',
+	headTags,
+	`<div data-sveltekit-preload-data="hover" style="display: contents">${relative(body).trim()}</div>`,
+	''
+].join('\n');
 if (/(href=|import\()"\/app\//.test(html) || html.includes('base: ""')) throw new Error('build-artifact: absolute paths remain in index.html');
 // Plain directory hosts have no SPA rewrite. Emit a shell at every bundled deep link.
 const catalogue = JSON.parse(readFileSync(resolve(ROOT, 'data/ceos_ard_products.json'), 'utf8'));
